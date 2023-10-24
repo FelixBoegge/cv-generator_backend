@@ -8,6 +8,6 @@ import com.fdmgroup.CVGenerator.model.SkillSet;
 
 public interface SkillSetRepository extends JpaRepository<SkillSet, Integer> {
 	
-	Optional<SkillSet> findBySkillCategory(String category);
+	Optional<SkillSet> findBySkillName(String skillName);
 
 }

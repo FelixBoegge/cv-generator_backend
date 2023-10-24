@@ -34,8 +34,8 @@ public class SkillSetService {
 	}
 	
 	
-	public SkillSet getSkillSetByCategory(String category) {
-		Optional<SkillSet> optSkillSet = repo.findBySkillCategory(category);
+	public SkillSet getSkillSetByName(String skillName) {
+		Optional<SkillSet> optSkillSet = repo.findBySkillName(skillName);
 		if (optSkillSet.isEmpty()) {
 			// throws ResourceNotFoundException
 		}
@@ -44,7 +44,7 @@ public class SkillSetService {
 	
 	
 	public SkillSet addSkillSet(SkillSet skillSet) {
-		Optional<SkillSet> optSkillSet = repo.findBySkillCategory(skillSet.getSkillCategory());
+		Optional<SkillSet> optSkillSet = repo.findBySkillName(skillSet.getSkillName());
 		if (optSkillSet.isPresent()) {
 			// throw ResourceAlreadyExistsExpection
 		}
@@ -53,7 +53,7 @@ public class SkillSetService {
 	
 	
 	public SkillSet updateSkillSet(SkillSet skillSet, int id) {
-		Optional<SkillSet> optSkillSet = repo.findBySkillCategory(skillSet.getSkillCategory());
+		Optional<SkillSet> optSkillSet = repo.findBySkillName(skillSet.getSkillName());
 		if (optSkillSet.isPresent()) {
 			// throw ResourceAlreadyExistsExpection
 		}

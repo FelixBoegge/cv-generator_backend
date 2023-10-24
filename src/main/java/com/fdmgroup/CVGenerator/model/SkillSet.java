@@ -22,16 +22,16 @@ public class SkillSet {
 	private int id;
 	
 	@NotBlank(message = "provide a category name for the skill set")
-	@Column(name = "Skill Category", unique = true, nullable = false)
-	private String skillCategory;
+	@Column(name = "Skill Name", unique = true, nullable = false)
+	private String skillName;
 	
 	@Column(name = "Skills")
 	private List<String> skills;
 	
 	public SkillSet() {}
 
-	public SkillSet(String skillCategory, List<String> skills) {
-		this.skillCategory = skillCategory;
+	public SkillSet(String skillName, List<String> skills) {
+		this.skillName = skillName;
 		this.skills = skills;
 	}
 
@@ -43,12 +43,12 @@ public class SkillSet {
 		this.id = id;
 	}
 
-	public String getSkillCategory() {
-		return skillCategory;
+	public String getSkillName() {
+		return skillName;
 	}
 
-	public void setSkillCategory(String skillCategory) {
-		this.skillCategory = skillCategory;
+	public void setSkillName(String skillName) {
+		this.skillName = skillName;
 	}
 
 	public List<String> getSkills() {
@@ -61,7 +61,7 @@ public class SkillSet {
 
 	@Override
 	public String toString() {
-		return "SkillSet " + skillCategory;
+		return "SkillSet: " + skillName;
 	}
 	
 	

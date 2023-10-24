@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -51,9 +52,9 @@ public class SkillSetController {
 	}
 	
 	
-	@GetMapping("/category/{category}")
-	public ResponseEntity<SkillSet> getSkillSetByCategory(@PathVariable String category) {
-		SkillSet skillSet = service.getSkillSetByCategory(category);
+	@GetMapping("/skill-name/{skillName}")
+	public ResponseEntity<SkillSet> getSkillSetByCategory(@PathVariable String skillName) {
+		SkillSet skillSet = service.getSkillSetByName(skillName);
 		if (skillSet != null) {
 			return ResponseEntity
 					.status(HttpStatus.OK)
@@ -83,8 +84,18 @@ public class SkillSetController {
 				.build();
 	}
 	
-	//to do PutMapping
 	
+	@PutMapping("/{id}")
+	public ResponseEntity<SkillSet> updateSkillSet(@RequestBody SkillSet skillSet, @PathVariable int id) {
+		SkillSet updatedSkillSet = service.updateSkillSet(skillSet, id);
+		if (updatedSkillSet != null) {
+			return ResponseEntity
+					.ok(updatedSkillSet);
+		}
+		return ResponseEntity
+				.status(HttpStatus.NOT_FOUND)
+				.build();
+	}
 	
 	
 	@DeleteMapping("/{id}")
