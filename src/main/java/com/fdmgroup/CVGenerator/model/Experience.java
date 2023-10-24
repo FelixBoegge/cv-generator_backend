@@ -3,11 +3,13 @@ package com.fdmgroup.CVGenerator.model;
 import java.util.Date;
 import java.util.List;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Experience {
@@ -15,11 +17,16 @@ public class Experience {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "experiencegen")
 	@SequenceGenerator(name = "experiencegen", sequenceName = "experience_id_seq", allocationSize = 1)
+	@Column(name = "Experience id.")
+	private int id;
+	@NotBlank(message = "Please provide a position for the box with experience.")
 	private String position;
 	private Date startDate;
 	private Date endDate;
+	@NotBlank(message = "Please provide a description.")
 	private String description;
 	private List<String> positionsFeatures;
+	@NotBlank(message = "Please provide a company name.")
 	private String companyName;
 	
 	public Experience(String position, Date startDate, Date endDate, String description, List<String> positionsFeatures,
@@ -31,6 +38,14 @@ public class Experience {
 		this.description = description;
 		this.positionsFeatures = positionsFeatures;
 		this.companyName = companyName;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
 	}
 
 	public String getPosition() {

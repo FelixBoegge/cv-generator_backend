@@ -3,11 +3,13 @@ package com.fdmgroup.CVGenerator.model;
 import java.util.Date;
 import java.util.List;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Education {
@@ -15,7 +17,11 @@ public class Education {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "educationgen")
 	@SequenceGenerator(name = "educationgen", sequenceName = "education_id_seq", allocationSize = 1)
+	@Column(name = "Education id.")
+	private int id;
+	@NotBlank(message = "Please provide a degree.")
 	private String degree;
+	@NotBlank(message = "Please provide a university name.")
 	private String universityName;
 	private Date startDate;
 	private Date endDate;
@@ -32,6 +38,15 @@ public class Education {
 		this.degreeThesis = degreeThesis;
 		this.mainCourses = mainCourses;
 	}
+	
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
 	public String getDegree() {
 		return degree;
 	}
