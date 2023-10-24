@@ -34,6 +34,12 @@ public class SkillSet {
 		this.skillName = skillName;
 		this.skills = skills;
 	}
+	
+	public void addSkill(String skill) {
+		if (!this.getSkills().contains(skill)) {
+			this.getSkills().add(skill);
+		}
+	}
 
 	public int getId() {
 		return id;

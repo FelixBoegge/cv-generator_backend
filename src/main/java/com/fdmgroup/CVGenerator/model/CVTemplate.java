@@ -3,11 +3,15 @@ package com.fdmgroup.CVGenerator.model;
 import java.awt.Image;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -40,15 +44,19 @@ public abstract class CVTemplate {
 	@Column(name = "Profile")
 	private String profileText;
 	
-	@Column(name = "Experiences")
+	@OneToMany(cascade = CascadeType.ALL)
+	@JoinColumn(name = "Experience")
 	private List<Experience> experience;
 	
-	@Column(name = "FDM Training")
+	@OneToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "FDM Training")
 	private FDMTraining fdmTraining;
 	
-	@Column(name = "Education")
+	@OneToMany(cascade = CascadeType.ALL)
+	@JoinColumn(name = "Education")
 	private List<Education> education;
 	
+	@OneToMany(cascade = CascadeType.ALL)
 	@Column(name = "Skills")
 	private List<SkillSet> skills;
 	
