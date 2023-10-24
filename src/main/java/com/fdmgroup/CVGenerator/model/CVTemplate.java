@@ -37,7 +37,7 @@ public abstract class CVTemplate {
 	
 	@NotBlank(message = "provide stream")
 	@Column(name = "Stream")
-	private Enum stream;
+	private Enum<?> stream;
 	
 	@NotBlank(message = "provide a profile text")
 	@Size(min = 2, max = 1024, message = "Profile text must have 2-1024 characters")
@@ -70,7 +70,7 @@ public abstract class CVTemplate {
 	
 	public CVTemplate() {}
 
-	public CVTemplate(String firstName, String lastName, Enum stream, String profileText, List<Experience> experience,
+	public CVTemplate(String firstName, String lastName, Enum<?> stream, String profileText, List<Experience> experience,
 			FDMTraining fdmTraining, List<Education> education, List<SkillSet> skills, String hobby,
 			Image profilePicture) {
 		this.firstName = firstName;
@@ -113,11 +113,11 @@ public abstract class CVTemplate {
 		this.lastName = lastName;
 	}
 
-	public Enum getStream() {
+	public Enum<?> getStream() {
 		return stream;
 	}
 
-	public void setStream(Enum stream) {
+	public void setStream(Enum<?> stream) {
 		this.stream = stream;
 	}
 

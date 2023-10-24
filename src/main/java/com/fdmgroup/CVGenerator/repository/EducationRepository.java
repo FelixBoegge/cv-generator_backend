@@ -6,9 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.fdmgroup.CVGenerator.model.Education;
 
-
 public interface EducationRepository extends JpaRepository<Education, Integer> {
 
-	Optional<Education> findEducationByUniversityName (String name);
+	Optional<Education> findEducationByUniversityName(String name);
 
 }

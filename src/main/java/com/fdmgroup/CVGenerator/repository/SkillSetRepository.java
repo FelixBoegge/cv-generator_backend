@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.fdmgroup.CVGenerator.model.SkillSet;
 
 public interface SkillSetRepository extends JpaRepository<SkillSet, Integer> {
-	
+
 	Optional<SkillSet> findByName(String name);
 
 }

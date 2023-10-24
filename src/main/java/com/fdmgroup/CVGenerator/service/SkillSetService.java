@@ -11,20 +11,19 @@ import com.fdmgroup.CVGenerator.repository.SkillSetRepository;
 
 @Service
 public class SkillSetService {
-	
-	@Autowired private SkillSetRepository repo;
+
+	@Autowired
+	private SkillSetRepository repo;
 
 	public SkillSetService(SkillSetRepository repo) {
 		this.repo = repo;
 	}
-	
-	
+
 	public List<SkillSet> getAllSkillSets() {
 		List<SkillSet> skillSets = repo.findAll();
 		return skillSets;
 	}
-	
-	
+
 	public SkillSet getSkillSetById(int id) {
 		Optional<SkillSet> optSkillSet = repo.findById(id);
 		if (optSkillSet.isEmpty()) {
@@ -32,8 +31,7 @@ public class SkillSetService {
 		}
 		return optSkillSet.get();
 	}
-	
-	
+
 	public SkillSet getSkillSetByName(String name) {
 		Optional<SkillSet> optSkillSet = repo.findByName(name);
 		if (optSkillSet.isEmpty()) {
@@ -41,8 +39,7 @@ public class SkillSetService {
 		}
 		return optSkillSet.get();
 	}
-	
-	
+
 	public SkillSet addSkillSet(SkillSet skillSet) {
 		Optional<SkillSet> optSkillSet = repo.findByName(skillSet.getName());
 		if (optSkillSet.isPresent()) {
@@ -50,8 +47,7 @@ public class SkillSetService {
 		}
 		return repo.save(skillSet);
 	}
-	
-	
+
 	public SkillSet updateSkillSet(SkillSet skillSet, int id) {
 		Optional<SkillSet> optSkillSet = repo.findByName(skillSet.getName());
 		if (optSkillSet.isPresent()) {
@@ -64,8 +60,7 @@ public class SkillSetService {
 		skillSet.setId(id);
 		return repo.save(skillSet);
 	}
-	
-	
+
 	public void deleteSkillSetById(int id) {
 		Optional<SkillSet> optSkillSet = repo.findById(id);
 		if (optSkillSet.isEmpty()) {
@@ -73,7 +68,5 @@ public class SkillSetService {
 		}
 		repo.deleteById(id);
 	}
-	
-	
 
 }
