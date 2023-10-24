@@ -21,7 +21,7 @@ public class SkillSet {
 	@Column(name = "Skill Set ID")
 	private int id;
 	
-	@NotBlank(message = "provide a category name for the skill set")
+	@NotBlank(message = "provide a name for the skill set")
 	@Column(name = "Skill Name", unique = true, nullable = false)
 	private String skillName;
 	
