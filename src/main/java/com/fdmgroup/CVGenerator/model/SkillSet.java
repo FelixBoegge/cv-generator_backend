@@ -7,18 +7,20 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
-@Table(name = "Skill Sets")
+@Table(name = "Skill_Sets")
 public class SkillSet {
 	
 	@Id
 	@SequenceGenerator(name = "skillSet_id_gen", sequenceName = "skillSet_id_seq", allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "skillSet_id_gen")
-	@Column(name = "Skill Set ID")
+	@Column(name = "Skill_Set_ID")
 	private int id;
 	
 	@NotBlank(message = "provide a name for the skill set")
@@ -27,6 +29,10 @@ public class SkillSet {
 	
 	@Column(name = "Skills")
 	private List<String> skills;
+	
+	@ManyToOne
+	@JoinColumn(name = "cvTemplate_id", insertable= false, updatable = false)
+	private CVTemplate cvTemplate;
 	
 	public SkillSet() {}
 
