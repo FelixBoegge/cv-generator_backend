@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.TechnicalCV;
 import com.fdmgroup.CVGenerator.repository.TechnicalCVRepository;
 
@@ -27,7 +28,7 @@ public class TechnicalCVService {
 	public TechnicalCV getTechnicalCVById(int id) {
 		Optional<TechnicalCV> optTechnicalCV = repo.findById(id);
 		if (optTechnicalCV.isEmpty()) {
-			// throw ResourceNotFoundException
+			throw new ResourceNotFoundException("TechnicalCV with id '" + id + "' not found");
 		}
 		return optTechnicalCV.get();
 	}
@@ -35,7 +36,7 @@ public class TechnicalCVService {
 	public TechnicalCV getTechnicalCVByFirstNameAndLastName(String firstName, String lastName) {
 		Optional<TechnicalCV> optTechnicalCV = repo.findByFirstNameAndLastName(firstName, lastName);
 		if (optTechnicalCV.isEmpty()) {
-			// throw ResourceNotFoundException
+			throw new ResourceNotFoundException("TechnicalCV with first name '" + firstName + "' and last name '" + lastName + "' not found");
 		}
 		return optTechnicalCV.get();
 	}
@@ -47,7 +48,7 @@ public class TechnicalCVService {
 	public TechnicalCV updateTechnicalCV(TechnicalCV technicalCv, int id) {
 		Optional<TechnicalCV> optTechnicalCV = repo.findById(id);
 		if (optTechnicalCV.isEmpty()) {
-			// throw ResourceNotFoundException
+			throw new ResourceNotFoundException("TechnicalCV with id '" + id + "' not found");
 		}
 		technicalCv.setId(id);
 		return repo.save(technicalCv);
@@ -56,7 +57,7 @@ public class TechnicalCVService {
 	public void deleteTechnicalCV(int id) {
 		Optional<TechnicalCV> optTechnicalCV = repo.findById(id);
 		if (optTechnicalCV.isEmpty()) {
-			// throw ResourceNotFoundException
+			throw new ResourceNotFoundException("TechnicalCV with id '" + id + "' not found");
 		}
 		repo.deleteById(id);
 	}
