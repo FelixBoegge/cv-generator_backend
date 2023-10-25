@@ -51,7 +51,6 @@ public class EducationService {
 			educationRepo.deleteById(id);
 		}
 	    
-		
 		public Education findEducationByUniversityName (String name) {
 	        Optional<Education> educationOptional = educationRepo.findEducationByUniversityName(name);
 	        if(educationOptional.isEmpty()) {

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fdmgroup.CVGenerator.model.Education;
 import com.fdmgroup.CVGenerator.model.Experience;
 import com.fdmgroup.CVGenerator.service.ExperienceService;
 
@@ -42,6 +43,13 @@ public class ExperienceController {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(experienceService.getExperienceById(id));
+    }
+    
+    @GetMapping("findExperienceByCompanyName/{name}") //api/v1/experience/findExperienceByCompanyName/{name}
+    private ResponseEntity<Experience> getExperienceCompanyName(@PathVariable String name) {
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(experienceService.findExperienceByCompanyName(name));
     }
     
     @PostMapping

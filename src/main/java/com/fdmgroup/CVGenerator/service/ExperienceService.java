@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.fdmgroup.CVGenerator.model.Education;
 import com.fdmgroup.CVGenerator.model.Experience;
 import com.fdmgroup.CVGenerator.repository.ExperienceRepository;
 
@@ -50,5 +51,13 @@ public class ExperienceService {
 			}
 			experienceRepo.deleteById(id);
 		}
+		
+		public Experience findExperienceByCompanyName (String name) {
+	        Optional<Experience> experienceOptional = experienceRepo.findExperienceByCompanyName(name);
+	        if(experienceOptional.isEmpty()) {
+	            //throw new Resource Not Found Exception
+	        }
+	        return experienceOptional.get();
+	    }
 	    	    
 }
