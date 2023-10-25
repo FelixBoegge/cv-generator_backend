@@ -9,4 +9,5 @@ import com.fdmgroup.CVGenerator.model.Experience;
 public interface ExperienceRepository extends JpaRepository<Experience, Integer> {
 
 	Optional<Experience> findExperienceByCompanyName(String name);
+	
 }

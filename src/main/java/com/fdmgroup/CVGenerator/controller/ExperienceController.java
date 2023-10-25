@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.fdmgroup.CVGenerator.model.Education;
 import com.fdmgroup.CVGenerator.model.Experience;
 import com.fdmgroup.CVGenerator.service.ExperienceService;
 

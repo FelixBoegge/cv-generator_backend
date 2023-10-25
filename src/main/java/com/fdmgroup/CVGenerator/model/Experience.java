@@ -8,8 +8,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Experience {
@@ -17,16 +23,38 @@ public class Experience {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "experiencegen")
 	@SequenceGenerator(name = "experiencegen", sequenceName = "experience_id_seq", allocationSize = 1)
-	@Column(name = "Experience id.")
+	
+	@Column(name = "experience_id")
 	private int id;
+	
+	@ManyToOne
+    @JoinColumn(name = "cv_template_id")
+	private CVTemplate cvTemplate;
+	
 	@NotBlank(message = "Please provide a position for the box with experience.")
+	@Size(min = 2, max = 80, message = "Position must have 2-80 characters.")
 	private String position;
+	
+	@Column(name = "start_date", nullable = false)
+	@NotNull(message = "Start date cannot be null.")
+	@Temporal(TemporalType.DATE)
 	private Date startDate;
+	
+	@Column(name = "end_date", nullable = false)
+	@NotNull(message = "Start date cannot be null.")
+	@Temporal(TemporalType.DATE)
 	private Date endDate;
+	
 	@NotBlank(message = "Please provide a description.")
+	@Size(min = 2, max = 250, message = "Description must have 2-250 characters.")
 	private String description;
+	
+	@Column(name = "positions_features")
 	private List<String> positionsFeatures;
+	
 	@NotBlank(message = "Please provide a company name.")
+	@Size(min = 2, max = 40, message = "Company name must have 2-40 characters.")
+	@Column(name = "company_name", nullable = false)
 	private String companyName;
 	
 	public Experience(String position, Date startDate, Date endDate, String description, List<String> positionsFeatures,

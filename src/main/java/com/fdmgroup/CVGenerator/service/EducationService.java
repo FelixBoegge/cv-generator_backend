@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.Education;
 import com.fdmgroup.CVGenerator.repository.EducationRepository;
 
@@ -24,7 +25,7 @@ public class EducationService {
 	    public Education getEducationById(int id) {
 	        Optional<Education> educationOptional = educationRepo.findById(id);
 	        if (educationOptional.isEmpty()) {
-	            // throws ResourceNotFoundException
+	        	throw new ResourceNotFoundException("Education with id: " + id + " not found.");
 	        }
 	        return educationOptional.get();
 	    }
@@ -36,9 +37,8 @@ public class EducationService {
 	    public Education updateEducationById (Education education, int id) {
 	        Optional<Education> educationOptional = educationRepo.findById(id);
 	        if (educationOptional.isEmpty()) {
-	            // throw ResourceNotFoundException
+	        	throw new ResourceNotFoundException("Education with id: " + id + " not found.");
 	        }
-
 	        education.setId(id);
 	        return educationRepo.save(education);
 	    }
@@ -46,7 +46,7 @@ public class EducationService {
 		public void deleteEducationById(int id) {
 			Optional<Education> educationOptional = educationRepo.findById(id);
 			if (educationOptional.isEmpty()) {
-				// throw ResourceNotFoundException
+				throw new ResourceNotFoundException("Education with id: " + id + " not found.");
 			}
 			educationRepo.deleteById(id);
 		}
@@ -54,7 +54,7 @@ public class EducationService {
 		public Education findEducationByUniversityName (String name) {
 	        Optional<Education> educationOptional = educationRepo.findEducationByUniversityName(name);
 	        if(educationOptional.isEmpty()) {
-	            //throw new Resource Not Found Exception
+	        	throw new ResourceNotFoundException("Education not found with university name: " + name);
 	        }
 	        return educationOptional.get();
 	    }

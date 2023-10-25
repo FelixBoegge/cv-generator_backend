@@ -8,8 +8,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Education {
@@ -17,15 +23,40 @@ public class Education {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "educationgen")
 	@SequenceGenerator(name = "educationgen", sequenceName = "education_id_seq", allocationSize = 1)
-	@Column(name = "Education id.")
+	
+	@Column(name = "education_id")
 	private int id;
+	
+	@ManyToOne
+    @JoinColumn(name = "cv_template_id")
+	private CVTemplate cvTemplate;
+	
 	@NotBlank(message = "Please provide a degree.")
+	@Size(min = 2, max = 20, message = "Degree must have 2-20 characters.")
+	@Column(name = "degree", nullable = false)
 	private String degree;
+	
 	@NotBlank(message = "Please provide a university name.")
+	@Size(min = 2, max = 20, message = "University name must have 2-20 characters.")
+	@Column(name = "university_name", nullable = false)
 	private String universityName;
+	
+	@Column(name = "start_date", nullable = false)
+	@NotNull(message = "Start date cannot be null.")
+	@Temporal(TemporalType.DATE)
 	private Date startDate;
+	
+	@Column(name = "end_date", nullable = false)
+	@NotNull(message = "Start date cannot be null.")
+	@Temporal(TemporalType.DATE)
 	private Date endDate;
+	
+	@NotBlank(message = "Please provide a degree thesis.")
+	@Size(min = 2, max = 200, message = "Degree thesis must have 2-200 characters.")
+	@Column(name = "degree_thesis", nullable = false)
 	private String degreeThesis;
+	
+	@Column(name = "main_courses")
 	private List<String> mainCourses;
 
 	public Education(String degree, String universityName, Date startDate, Date endDate, String degreeThesis,

@@ -5,7 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
-import com.fdmgroup.CVGenerator.model.Education;
+import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.Experience;
 import com.fdmgroup.CVGenerator.repository.ExperienceRepository;
 
@@ -25,7 +25,7 @@ public class ExperienceService {
 	    public Experience getExperienceById(int id) {
 	        Optional<Experience> experienceOptional = experienceRepo.findById(id);
 	        if (experienceOptional.isEmpty()) {
-	            // throws ResourceNotFoundException
+	        	throw new ResourceNotFoundException("Experience with id: " + id + " not found.");
 	        }
 	        return experienceOptional.get();
 	    }
@@ -37,9 +37,8 @@ public class ExperienceService {
 	    public Experience updateExperienceById (Experience experience, int id) {
 	        Optional<Experience> experienceOptional = experienceRepo.findById(id);
 	        if (experienceOptional.isEmpty()) {
-	            // throw ResourceNotFoundException
+	        	throw new ResourceNotFoundException("Experience with id: " + id + " not found.");
 	        }
-
 	        experience.setId(id);
 	        return experienceRepo.save(experience);
 	    }
@@ -47,7 +46,7 @@ public class ExperienceService {
 		public void deleteExperienceById(int id) {
 			Optional<Experience> experienceOptional = experienceRepo.findById(id);
 			if (experienceOptional.isEmpty()) {
-				// throw ResourceNotFoundException
+				throw new ResourceNotFoundException("Experience with id: " + id + " not found.");
 			}
 			experienceRepo.deleteById(id);
 		}
@@ -55,7 +54,7 @@ public class ExperienceService {
 		public Experience findExperienceByCompanyName (String name) {
 	        Optional<Experience> experienceOptional = experienceRepo.findExperienceByCompanyName(name);
 	        if(experienceOptional.isEmpty()) {
-	            //throw new Resource Not Found Exception
+	        	throw new ResourceNotFoundException("Experience not found with company name: " + name);
 	        }
 	        return experienceOptional.get();
 	    }
