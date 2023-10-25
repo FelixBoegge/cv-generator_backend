@@ -3,6 +3,7 @@ package com.fdmgroup.CVGenerator.model;
 import java.sql.Date;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,10 +12,12 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
-@Table(name = "FDM Training")
+@Table(name = "FDM_Training")
 public class FDMTraining {
 	
 	@SequenceGenerator(name = "fdmTraining_id_gen", sequenceName = "fdmTraining_id_seq", allocationSize = 1)
@@ -26,15 +29,19 @@ public class FDMTraining {
 	@Column(name = "Name", unique = true, nullable = false)
 	private String name;
 	
+	@Temporal(TemporalType.DATE)
+	@Column(name = "Start_Month", nullable = false)
 	private Date startDate;
 	
+	@Temporal(TemporalType.DATE)
+	@Column(name = "End_Month", nullable = false)
 	private Date endDate;
 	
 	@Column(name = "Training_Content")
 	private List<String> features;
 	
-	@OneToOne
-	@JoinColumn(name = "cvTemplate_id")
+	@OneToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "CV_ID")
 	private CVTemplate cvTemplate;
 
 	public FDMTraining() {}

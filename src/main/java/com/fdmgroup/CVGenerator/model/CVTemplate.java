@@ -44,28 +44,24 @@ public abstract class CVTemplate {
 	@Column(name = "Profile")
 	private String profileText;
 	
-	@OneToMany(cascade = CascadeType.ALL)
-	@JoinColumn(name = "cvTemplate_id")
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	private List<Experience> experience;
 	
-	@OneToOne(cascade = CascadeType.ALL)
-	@JoinColumn(name = "cvTemplate_id")
-	private FDMTraining fdmTraining;
-	
-	@OneToMany(cascade = CascadeType.ALL)
-	@JoinColumn(name = "cvTemplate_id")
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	private List<Education> education;
 	
-	@OneToMany(cascade = CascadeType.ALL)
-	@JoinColumn(name = "cvTemplate_id")
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	private List<SkillSet> skills;
+	
+	@OneToOne(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	private FDMTraining fdmTraining;
 	
 	@NotBlank(message = "provide some hobbies or interests")
 	@Size(min = 2, max = 512, message = "Hobbies must have 2-512 characters")
 	@Column(name = "Hobby")
 	private String hobby;
 	
-	@Column(name = "Profile Picture")
+	@Column(name = "Profile_Picture")
 	private Image profilePicture;
 	
 	public CVTemplate() {}

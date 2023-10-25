@@ -3,6 +3,7 @@ package com.fdmgroup.CVGenerator.model;
 import java.util.Date;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -27,8 +28,8 @@ public class Experience {
 	@Column(name = "experience_id")
 	private int id;
 	
-	@ManyToOne
-    @JoinColumn(name = "cv_template_id")
+	@ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "CV_ID")
 	private CVTemplate cvTemplate;
 	
 	@NotBlank(message = "Please provide a position for the box with experience.")

@@ -2,6 +2,7 @@ package com.fdmgroup.CVGenerator.model;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -30,8 +31,8 @@ public class SkillSet {
 	@Column(name = "Skills")
 	private List<String> skills;
 	
-	@ManyToOne
-	@JoinColumn(name = "cvTemplate_id", insertable= false, updatable = false)
+	@ManyToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "CV_ID")
 	private CVTemplate cvTemplate;
 	
 	public SkillSet() {}
