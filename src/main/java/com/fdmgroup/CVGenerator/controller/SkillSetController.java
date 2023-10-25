@@ -19,6 +19,8 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import com.fdmgroup.CVGenerator.model.SkillSet;
 import com.fdmgroup.CVGenerator.service.SkillSetService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping(value = "/api/v1/skillsets")
 public class SkillSetController {
@@ -67,7 +69,7 @@ public class SkillSetController {
 	
 	
 	@PostMapping
-	public ResponseEntity<SkillSet> addSkillSet(@RequestBody SkillSet skillSet) {
+	public ResponseEntity<SkillSet> addSkillSet(@Valid @RequestBody SkillSet skillSet) {
 		SkillSet addedSkillSet = service.addSkillSet(skillSet);
 		if (addedSkillSet != null) {
 			URI location = ServletUriComponentsBuilder
@@ -86,7 +88,7 @@ public class SkillSetController {
 	
 	
 	@PutMapping("/{id}")
-	public ResponseEntity<SkillSet> updateSkillSet(@RequestBody SkillSet skillSet, @PathVariable int id) {
+	public ResponseEntity<SkillSet> updateSkillSet(@Valid @RequestBody SkillSet skillSet, @PathVariable int id) {
 		SkillSet updatedSkillSet = service.updateSkillSet(skillSet, id);
 		if (updatedSkillSet != null) {
 			return ResponseEntity
