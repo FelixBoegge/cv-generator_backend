@@ -16,36 +16,36 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.fdmgroup.CVGenerator.model.BusinessCV;
-import com.fdmgroup.CVGenerator.service.BusinessCVService;
+import com.fdmgroup.CVGenerator.model.CVTemplate;
+import com.fdmgroup.CVGenerator.service.CVTemplateService;
 
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/v1/business-cv")
-public class BusinessCVController {
-
+@RequestMapping("/api/v1/technical-cv")
+public class CVTemplateController {
+	
 	@Autowired
-	private BusinessCVService service;
+	private CVTemplateService service;
 
-	public BusinessCVController(BusinessCVService service) {
+	public CVTemplateController(CVTemplateService service) {
 		this.service = service;
 	}
 
 	@GetMapping
-	public ResponseEntity<List<BusinessCV>> getBusinessCVs() {
+	public ResponseEntity<List<CVTemplate>> getCVTemplates() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
-				.body(service.getAllBusinessCV());
+				.body(service.getAllCVTemplate());
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<BusinessCV> getBusinessCVById(@PathVariable int id) {
-		BusinessCV businessCv = service.getBusinessCVById(id);
-		if (businessCv != null) {
+	public ResponseEntity<CVTemplate> getCVTemplateById(@PathVariable int id) {
+		CVTemplate CVTemplate = service.getCVTemplateById(id);
+		if (CVTemplate != null) {
 			return ResponseEntity
 					.status(HttpStatus.OK)
-					.body(businessCv);
+					.body(CVTemplate);
 		}
 		return ResponseEntity
 				.status(HttpStatus.NOT_FOUND)
@@ -53,13 +53,13 @@ public class BusinessCVController {
 	}
 
 	@PostMapping
-	public ResponseEntity<BusinessCV> addBusinessCV(@Valid @RequestBody BusinessCV businessCv) {
-		BusinessCV addedBusinessCv = service.addBusinessCV(businessCv);
-		if (addedBusinessCv != null) {
+	public ResponseEntity<CVTemplate> addCVTemplate(@Valid @RequestBody CVTemplate CVTemplate) {
+		CVTemplate addedCVTemplate = service.addCVTemplate(CVTemplate);
+		if (addedCVTemplate != null) {
 			URI location = ServletUriComponentsBuilder
 					.fromCurrentRequest()
 					.path("/{id}")
-					.buildAndExpand(addedBusinessCv.getId())
+					.buildAndExpand(addedCVTemplate.getId())
 					.toUri();
 			return ResponseEntity
 					.created(location)
@@ -71,11 +71,11 @@ public class BusinessCVController {
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<BusinessCV> updateBusinessCV(@Valid @RequestBody BusinessCV businessCv, @PathVariable int id) {
-		BusinessCV updatedBusinessCv = service.updateBusinessCV(businessCv, id);
-		if (updatedBusinessCv != null) {
+	public ResponseEntity<CVTemplate> updateCVTemplate(@Valid @RequestBody CVTemplate CVTemplate, @PathVariable int id) {
+		CVTemplate updatedCVTemplate = service.updateCVTemplate(CVTemplate, id);
+		if (updatedCVTemplate != null) {
 			return ResponseEntity
-					.ok(updatedBusinessCv);
+					.ok(updatedCVTemplate);
 		}
 		return ResponseEntity
 				.status(HttpStatus.NOT_FOUND)
@@ -83,8 +83,8 @@ public class BusinessCVController {
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteBusinessCV(@PathVariable int id) {
-		service.deleteBusinessCV(id);
+	public ResponseEntity<Void> deleteCVTemplate(@PathVariable int id) {
+		service.deleteCVTemplate(id);
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.build();

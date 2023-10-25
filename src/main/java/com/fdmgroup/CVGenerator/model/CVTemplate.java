@@ -5,18 +5,18 @@ import java.util.List;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.MappedSuperclass;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-@MappedSuperclass
-public abstract class CVTemplate {
+@Entity
+public class CVTemplate {
 	
 	@Id
 	@SequenceGenerator(name = "CVTemplate_id_gen", sequenceName = "CVTemplate_id_seq", allocationSize = 1)
@@ -60,8 +60,8 @@ public abstract class CVTemplate {
 	@Column(name = "Hobby")
 	private String hobby;
 	
-	@Column(name = "Profile_Picture")
-	private Image profilePicture;
+//	@Column(name = "Profile_Picture")
+//	private Image profilePicture;
 	
 	public CVTemplate() {}
 
@@ -77,7 +77,7 @@ public abstract class CVTemplate {
 		this.education = education;
 		this.skills = skills;
 		this.hobby = hobby;
-		this.profilePicture = profilePicture;
+//		this.profilePicture = profilePicture;
 	}
 
 	public void generateWord() {}
@@ -164,13 +164,13 @@ public abstract class CVTemplate {
 		this.hobby = hobby;
 	}
 
-	public Image getProfilePicture() {
-		return profilePicture;
-	}
-
-	public void setProfilePicture(Image profilePicture) {
-		this.profilePicture = profilePicture;
-	}
+//	public Image getProfilePicture() {
+//		return profilePicture;
+//	}
+//
+//	public void setProfilePicture(Image profilePicture) {
+//		this.profilePicture = profilePicture;
+//	}
 
 	@Override
 	public String toString() {
