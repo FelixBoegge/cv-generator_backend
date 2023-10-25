@@ -7,6 +7,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
@@ -17,7 +19,7 @@ public class FDMTraining {
 	
 	@SequenceGenerator(name = "fdmTraining_id_gen", sequenceName = "fdmTraining_id_seq", allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "fdmTraining_id_gen")
-	@Column(name = "FDM Training ID")
+	@Column(name = "FDM_Training_ID")
 	private int id;
 	
 	@NotBlank(message = "provide a name for the FDM training")
@@ -28,8 +30,12 @@ public class FDMTraining {
 	
 	private Date endDate;
 	
-	@Column(name = "Training Content")
+	@Column(name = "Training_Content")
 	private List<String> features;
+	
+	@OneToOne
+	@JoinColumn(name = "cvTemplate_id")
+	private CVTemplate cvTemplate;
 
 	public FDMTraining() {}
 

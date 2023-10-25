@@ -22,17 +22,17 @@ public abstract class CVTemplate {
 	@Id
 	@SequenceGenerator(name = "CVTemplate_id_gen", sequenceName = "CVTemplate_id_seq", allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "CVTemplate_id_gen")
-	@Column(name = "CV ID")
+	@Column(name = "CV_ID")
 	private int id;
 	
 	@NotBlank(message = "provide first name")
 	@Size(min = 2, max = 64, message = "First name must have 2-64 characters")
-	@Column(name = "First Name", nullable = false)
+	@Column(name = "First_Name", nullable = false)
 	private String firstName;
 	
 	@NotBlank(message = "provide last name")
 	@Size(min = 2, max = 64, message = "Last name must have 2-64 characters")
-	@Column(name = "Last Name", nullable = false)
+	@Column(name = "Last_Name", nullable = false)
 	private String lastName;
 	
 	@NotBlank(message = "provide stream")
@@ -45,19 +45,19 @@ public abstract class CVTemplate {
 	private String profileText;
 	
 	@OneToMany(cascade = CascadeType.ALL)
-	@JoinColumn(name = "Experience")
+	@JoinColumn(name = "cvTemplate_id")
 	private List<Experience> experience;
 	
 	@OneToOne(cascade = CascadeType.ALL)
-	@JoinColumn(name = "FDM Training")
+	@JoinColumn(name = "cvTemplate_id")
 	private FDMTraining fdmTraining;
 	
 	@OneToMany(cascade = CascadeType.ALL)
-	@JoinColumn(name = "Education")
+	@JoinColumn(name = "cvTemplate_id")
 	private List<Education> education;
 	
 	@OneToMany(cascade = CascadeType.ALL)
-	@Column(name = "Skills")
+	@JoinColumn(name = "cvTemplate_id")
 	private List<SkillSet> skills;
 	
 	@NotBlank(message = "provide some hobbies or interests")
