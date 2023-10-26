@@ -1,9 +1,6 @@
 package com.fdmgroup.CVGenerator.model;
 
-import java.util.Date;
 import java.util.List;
-
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
@@ -17,8 +14,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -49,27 +44,23 @@ public class Education {
 	
 	@Column(name = "start_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
-	@Temporal(TemporalType.DATE)
-	@JsonFormat(pattern = "MM/yyyy")
-	private Date startDate;
+	private String startDate;
 	
 	@Column(name = "end_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
-	@Temporal(TemporalType.DATE)
-	@JsonFormat(pattern = "MM/yyyy")
-	private Date endDate;
+	private String endDate;
 	
 	@NotBlank(message = "Please provide a degree thesis.")
 	@Size(min = 2, max = 200, message = "Degree thesis must have 2-200 characters.")
 	@Column(name = "degree_thesis", nullable = false)
 	private String degreeThesis;
 	
-//	@ElementCollection(targetClass = String.class)
-//	@CollectionTable(name = "main_courses", joinColumns = @JoinColumn(name = "education_id"))
-//	@Column(name = "main_course")
-//	private List<String> mainCourses;
+	@ElementCollection(targetClass = String.class)
+	@CollectionTable(name = "main_courses", joinColumns = @JoinColumn(name = "education_id"))
+	@Column(name = "main_course")
+	private List<String> mainCourses;
 
-	public Education(String degree, String universityName, Date startDate, Date endDate, String degreeThesis,
+	public Education(String degree, String universityName, String startDate, String endDate, String degreeThesis,
 			List<String> mainCourses) {
 		super();
 		this.degree = degree;
@@ -77,7 +68,7 @@ public class Education {
 		this.startDate = startDate;
 		this.endDate = endDate;
 		this.degreeThesis = degreeThesis;
-//		this.mainCourses = mainCourses;
+		this.mainCourses = mainCourses;
 	}
 	
 	public int getId() {
@@ -100,16 +91,16 @@ public class Education {
 	public void setUniversityName(String universityName) {
 		this.universityName = universityName;
 	}
-	public Date getStartDate() {
+	public String getStartDate() {
 		return startDate;
 	}
-	public void setStartDate(Date startDate) {
+	public void setStartDate(String startDate) {
 		this.startDate = startDate;
 	}
-	public Date getEndDate() {
+	public String getEndDate() {
 		return endDate;
 	}
-	public void setEndDate(Date endDate) {
+	public void setEndDate(String endDate) {
 		this.endDate = endDate;
 	}
 	public String getDegreeThesis() {
@@ -118,11 +109,11 @@ public class Education {
 	public void setDegreeThesis(String degreeThesis) {
 		this.degreeThesis = degreeThesis;
 	}
-//	public List<String> getMainCourses() {
-//		return mainCourses;
-//	}
-//	public void setMainCourses(List<String> mainCourses) {
-//		this.mainCourses = mainCourses;
-//	}
+	public List<String> getMainCourses() {
+		return mainCourses;
+	}
+	public void setMainCourses(List<String> mainCourses) {
+		this.mainCourses = mainCourses;
+	}
 	
 }

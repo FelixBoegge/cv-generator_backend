@@ -30,10 +30,10 @@ public class SkillSet {
 	@Column(name = "name", unique = true, nullable = false)
 	private String name;
 	
-//	@ElementCollection(targetClass = String.class)
-//	@CollectionTable(name = "skills", joinColumns = @JoinColumn(name = "skill_set_id"))
-//	@Column(name = "skill")
-//	private List<String> skills;
+	@ElementCollection(targetClass = String.class)
+	@CollectionTable(name = "skills", joinColumns = @JoinColumn(name = "skill_set_id"))
+	@Column(name = "skill")
+	private List<String> skills;
 	
 	@ManyToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "CV_id")
@@ -43,14 +43,14 @@ public class SkillSet {
 
 	public SkillSet(String name, List<String> skills) {
 		this.name = name;
-//		this.skills = skills;
+		this.skills = skills;
 	}
 	
-//	public void addSkill(String skill) {
-//		if (!this.getSkills().contains(skill)) {
-//			this.getSkills().add(skill);
-//		}
-//	}
+	public void addSkill(String skill) {
+		if (!this.getSkills().contains(skill)) {
+			this.getSkills().add(skill);
+		}
+	}
 
 	public int getId() {
 		return id;
@@ -68,13 +68,13 @@ public class SkillSet {
 		this.name = name;
 	}
 
-//	public List<String> getSkills() {
-//		return skills;
-//	}
-//
-//	public void setSkills(List<String> skills) {
-//		this.skills = skills;
-//	}
+	public List<String> getSkills() {
+		return skills;
+	}
+
+	public void setSkills(List<String> skills) {
+		this.skills = skills;
+	}
 
 	@Override
 	public String toString() {

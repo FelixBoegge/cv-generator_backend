@@ -1,9 +1,6 @@
 package com.fdmgroup.CVGenerator.model;
 
-import java.sql.Date;
 import java.util.List;
-
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
@@ -17,8 +14,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
@@ -35,20 +30,16 @@ public class FDMTraining {
 	@Column(name = "name", unique = true, nullable = false)
 	private String name;
 	
-	@Temporal(TemporalType.DATE)
-	@JsonFormat(pattern = "MM/yyyy")
 	@Column(name = "start_date", nullable = false)
-	private Date startDate;
+	private String startDate;
 	
-	@Temporal(TemporalType.DATE)
-	@JsonFormat(pattern = "MM/yyyy")
 	@Column(name = "end_date", nullable = false)
-	private Date endDate;
+	private String endDate;
 	
-//	@ElementCollection(targetClass = String.class)
-//	@CollectionTable(name = "training_content", joinColumns = @JoinColumn(name = "fdm_training_id"))
-//	@Column(name = "training_element")
-//	private List<String> features;
+	@ElementCollection(targetClass = String.class)
+	@CollectionTable(name = "training_content", joinColumns = @JoinColumn(name = "fdm_training_id"))
+	@Column(name = "training_element")
+	private List<String> features;
 	
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "CV_id")
@@ -56,11 +47,11 @@ public class FDMTraining {
 
 	public FDMTraining() {}
 
-	public FDMTraining(String name, Date startDate, Date endDate, List<String> features) {
+	public FDMTraining(String name, String startDate, String endDate, List<String> features) {
 		this.name = name;
 		this.startDate = startDate;
 		this.endDate = endDate;
-//		this.features = features;
+		this.features = features;
 	}
 
 	public int getId() {
@@ -79,19 +70,19 @@ public class FDMTraining {
 		this.name = name;
 	}
 
-	public Date getStartDate() {
+	public String getStartDate() {
 		return startDate;
 	}
 
-	public void setStartDate(Date startDate) {
+	public void setStartDate(String startDate) {
 		this.startDate = startDate;
 	}
 
-	public Date getEndDate() {
+	public String getEndDate() {
 		return endDate;
 	}
 
-	public void setEndDate(Date endDate) {
+	public void setEndDate(String endDate) {
 		this.endDate = endDate;
 	}
 

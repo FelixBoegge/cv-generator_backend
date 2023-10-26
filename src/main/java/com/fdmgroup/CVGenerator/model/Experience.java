@@ -1,9 +1,6 @@
 package com.fdmgroup.CVGenerator.model;
 
-import java.util.Date;
 import java.util.List;
-
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
@@ -17,8 +14,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -44,38 +39,34 @@ public class Experience {
 	
 	@Column(name = "start_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
-	@Temporal(TemporalType.DATE)
-	@JsonFormat(pattern = "MM/yyyy")
-	private Date startDate;
+	private String startDate;
 	
 	@Column(name = "end_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
-	@Temporal(TemporalType.DATE)
-	@JsonFormat(pattern = "MM/yyyy")
-	private Date endDate;
+	private String endDate;
 	
 	@NotBlank(message = "Please provide a description.")
 	@Size(min = 2, max = 250, message = "Description must have 2-250 characters.")
 	private String description;
 	
-//	@ElementCollection(targetClass = String.class)
-//	@CollectionTable(name = "position_features", joinColumns = @JoinColumn(name = "experience_id"))
-//	@Column(name = "position_feature")
-//	private List<String> positionsFeatures;
+	@ElementCollection(targetClass = String.class)
+	@CollectionTable(name = "position_features", joinColumns = @JoinColumn(name = "experience_id"))
+	@Column(name = "position_feature")
+	private List<String> positionsFeatures;
 	
 	@NotBlank(message = "Please provide a company name.")
 	@Size(min = 2, max = 40, message = "Company name must have 2-40 characters.")
 	@Column(name = "company_name", nullable = false)
 	private String companyName;
 	
-	public Experience(String position, Date startDate, Date endDate, String description, List<String> positionsFeatures,
+	public Experience(String position, String startDate, String endDate, String description, List<String> positionsFeatures,
 			String companyName) {
 		super();
 		this.position = position;
 		this.startDate = startDate;
 		this.endDate = endDate;
 		this.description = description;
-//		this.positionsFeatures = positionsFeatures;
+		this.positionsFeatures = positionsFeatures;
 		this.companyName = companyName;
 	}
 
@@ -95,19 +86,19 @@ public class Experience {
 		this.position = position;
 	}
 
-	public Date getStartDate() {
+	public String getStartDate() {
 		return startDate;
 	}
 
-	public void setStartDate(Date startDate) {
+	public void setStartDate(String startDate) {
 		this.startDate = startDate;
 	}
 
-	public Date getEndDate() {
+	public String getEndDate() {
 		return endDate;
 	}
 
-	public void setEndDate(Date endDate) {
+	public void setEndDate(String endDate) {
 		this.endDate = endDate;
 	}
 
@@ -119,13 +110,13 @@ public class Experience {
 		this.description = description;
 	}
 
-//	public List<String> getPositionsFeatures() {
-//		return positionsFeatures;
-//	}
-//
-//	public void setPositionsFeatures(List<String> positionsFeatures) {
-//		this.positionsFeatures = positionsFeatures;
-//	}
+	public List<String> getPositionsFeatures() {
+		return positionsFeatures;
+	}
+
+	public void setPositionsFeatures(List<String> positionsFeatures) {
+		this.positionsFeatures = positionsFeatures;
+	}
 
 	public String getCompanyName() {
 		return companyName;
