@@ -26,28 +26,28 @@ public class FDMTraining {
 	@Id
 	@SequenceGenerator(name = "fdmTraining_id_gen", sequenceName = "fdmTraining_id_seq", allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "fdmTraining_id_gen")
-	@Column(name = "FDM_Training_ID")
+	@Column(name = "FDM_Training_id")
 	private int id;
 	
 	@NotBlank(message = "provide a name for the FDM training")
-	@Column(name = "Name", unique = true, nullable = false)
+	@Column(name = "name", unique = true, nullable = false)
 	private String name;
 	
 	@Temporal(TemporalType.DATE)
 	@JsonFormat(pattern = "MM/yyyy")
-	@Column(name = "Start_Month", nullable = false)
+	@Column(name = "start_date", nullable = false)
 	private Date startDate;
 	
 	@Temporal(TemporalType.DATE)
 	@JsonFormat(pattern = "MM/yyyy")
-	@Column(name = "End_Month", nullable = false)
+	@Column(name = "end_date", nullable = false)
 	private Date endDate;
 	
-	@Column(name = "Training_Content")
+	@Column(name = "training_content")
 	private List<String> features;
 	
 	@OneToOne(cascade = CascadeType.ALL)
-	@JoinColumn(name = "CV_ID")
+	@JoinColumn(name = "CV_id")
 	private CVTemplate cvTemplate;
 
 	public FDMTraining() {}

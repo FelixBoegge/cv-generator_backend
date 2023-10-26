@@ -21,18 +21,18 @@ public class SkillSet {
 	@Id
 	@SequenceGenerator(name = "skillSet_id_gen", sequenceName = "skillSet_id_seq", allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "skillSet_id_gen")
-	@Column(name = "Skill_Set_ID")
+	@Column(name = "Skill_Set_id")
 	private int id;
 	
 	@NotBlank(message = "provide a name for the skill set")
-	@Column(name = "Name", unique = true, nullable = false)
+	@Column(name = "name", unique = true, nullable = false)
 	private String name;
 	
-	@Column(name = "Skills")
+	@Column(name = "skills")
 	private List<String> skills;
 	
 	@ManyToOne(cascade = CascadeType.ALL)
-	@JoinColumn(name = "CV_ID")
+	@JoinColumn(name = "CV_id")
 	private CVTemplate cvTemplate;
 	
 	public SkillSet() {}

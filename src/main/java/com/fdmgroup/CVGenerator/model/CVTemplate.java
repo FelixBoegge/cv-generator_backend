@@ -23,26 +23,26 @@ public class CVTemplate {
 	@Id
 	@SequenceGenerator(name = "CVTemplate_id_gen", sequenceName = "CVTemplate_id_seq", allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "CVTemplate_id_gen")
-	@Column(name = "CV_ID")
+	@Column(name = "CV_id")
 	private int id;
 	
 	@NotBlank(message = "provide first name")
 	@Size(min = 2, max = 64, message = "First name must have 2-64 characters")
-	@Column(name = "First_Name", nullable = false)
+	@Column(name = "first_name", nullable = false)
 	private String firstName;
 	
 	@NotBlank(message = "provide last name")
 	@Size(min = 2, max = 64, message = "Last name must have 2-64 characters")
-	@Column(name = "Last_Name", nullable = false)
+	@Column(name = "last_name", nullable = false)
 	private String lastName;
 	
 	@NotBlank(message = "provide stream")
-	@Column(name = "Stream")
+	@Column(name = "stream")
 	private Stream stream;
 	
 	@NotBlank(message = "provide a profile text")
 	@Size(min = 2, max = 1024, message = "Profile text must have 2-1024 characters")
-	@Column(name = "Profile")
+	@Column(name = "profile")
 	private String profileText;
 	
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
@@ -59,10 +59,10 @@ public class CVTemplate {
 	
 	@NotBlank(message = "provide some hobbies or interests")
 	@Size(min = 2, max = 512, message = "Hobbies must have 2-512 characters")
-	@Column(name = "Hobby")
+	@Column(name = "hobby")
 	private String hobby;
 	
-//	@Column(name = "Profile_Picture")
+//	@Column(name = "profile_picture")
 //	private Image profilePicture;
 	
 	public CVTemplate() {}

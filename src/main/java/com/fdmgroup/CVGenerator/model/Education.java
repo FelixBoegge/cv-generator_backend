@@ -14,6 +14,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.validation.constraints.NotBlank;
@@ -21,6 +22,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @Entity
+@Table(name = "Education")
 public class Education {
 
 	@Id
@@ -30,7 +32,7 @@ public class Education {
 	private int id;
 	
 	@ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "CV_ID")
+    @JoinColumn(name = "CV_id")
 	private CVTemplate cvTemplate;
 	
 	@NotBlank(message = "Please provide a degree.")
