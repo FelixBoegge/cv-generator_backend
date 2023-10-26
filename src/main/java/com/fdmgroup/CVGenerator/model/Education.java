@@ -3,6 +3,8 @@ package com.fdmgroup.CVGenerator.model;
 import java.util.Date;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -24,7 +26,6 @@ public class Education {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "educationgen")
 	@SequenceGenerator(name = "educationgen", sequenceName = "education_id_seq", allocationSize = 1)
-	
 	@Column(name = "education_id")
 	private int id;
 	
@@ -45,11 +46,13 @@ public class Education {
 	@Column(name = "start_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
 	@Temporal(TemporalType.DATE)
+	@JsonFormat(pattern = "MM/yyyy")
 	private Date startDate;
 	
 	@Column(name = "end_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
 	@Temporal(TemporalType.DATE)
+	@JsonFormat(pattern = "MM/yyyy")
 	private Date endDate;
 	
 	@NotBlank(message = "Please provide a degree thesis.")
