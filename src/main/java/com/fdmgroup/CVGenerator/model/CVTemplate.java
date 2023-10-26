@@ -1,6 +1,5 @@
 package com.fdmgroup.CVGenerator.model;
 
-import java.awt.Image;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
