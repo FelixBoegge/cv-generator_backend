@@ -58,10 +58,10 @@ public class Experience {
 	@Size(min = 2, max = 250, message = "Description must have 2-250 characters.")
 	private String description;
 	
-	@ElementCollection(targetClass = String.class)
-	@CollectionTable(name = "position_features", joinColumns = @JoinColumn(name = "experience_id"))
-	@Column(name = "position_feature")
-	private List<String> positionsFeatures;
+//	@ElementCollection(targetClass = String.class)
+//	@CollectionTable(name = "position_features", joinColumns = @JoinColumn(name = "experience_id"))
+//	@Column(name = "position_feature")
+//	private List<String> positionsFeatures;
 	
 	@NotBlank(message = "Please provide a company name.")
 	@Size(min = 2, max = 40, message = "Company name must have 2-40 characters.")
@@ -75,7 +75,7 @@ public class Experience {
 		this.startDate = startDate;
 		this.endDate = endDate;
 		this.description = description;
-		this.positionsFeatures = positionsFeatures;
+//		this.positionsFeatures = positionsFeatures;
 		this.companyName = companyName;
 	}
 
@@ -119,13 +119,13 @@ public class Experience {
 		this.description = description;
 	}
 
-	public List<String> getPositionsFeatures() {
-		return positionsFeatures;
-	}
-
-	public void setPositionsFeatures(List<String> positionsFeatures) {
-		this.positionsFeatures = positionsFeatures;
-	}
+//	public List<String> getPositionsFeatures() {
+//		return positionsFeatures;
+//	}
+//
+//	public void setPositionsFeatures(List<String> positionsFeatures) {
+//		this.positionsFeatures = positionsFeatures;
+//	}
 
 	public String getCompanyName() {
 		return companyName;

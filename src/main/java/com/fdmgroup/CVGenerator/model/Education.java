@@ -64,10 +64,10 @@ public class Education {
 	@Column(name = "degree_thesis", nullable = false)
 	private String degreeThesis;
 	
-	@ElementCollection(targetClass = String.class)
-	@CollectionTable(name = "main_courses", joinColumns = @JoinColumn(name = "education_id"))
-	@Column(name = "main_course")
-	private List<String> mainCourses;
+//	@ElementCollection(targetClass = String.class)
+//	@CollectionTable(name = "main_courses", joinColumns = @JoinColumn(name = "education_id"))
+//	@Column(name = "main_course")
+//	private List<String> mainCourses;
 
 	public Education(String degree, String universityName, Date startDate, Date endDate, String degreeThesis,
 			List<String> mainCourses) {
@@ -77,7 +77,7 @@ public class Education {
 		this.startDate = startDate;
 		this.endDate = endDate;
 		this.degreeThesis = degreeThesis;
-		this.mainCourses = mainCourses;
+//		this.mainCourses = mainCourses;
 	}
 	
 	public int getId() {
@@ -118,11 +118,11 @@ public class Education {
 	public void setDegreeThesis(String degreeThesis) {
 		this.degreeThesis = degreeThesis;
 	}
-	public List<String> getMainCourses() {
-		return mainCourses;
-	}
-	public void setMainCourses(List<String> mainCourses) {
-		this.mainCourses = mainCourses;
-	}
+//	public List<String> getMainCourses() {
+//		return mainCourses;
+//	}
+//	public void setMainCourses(List<String> mainCourses) {
+//		this.mainCourses = mainCourses;
+//	}
 	
 }

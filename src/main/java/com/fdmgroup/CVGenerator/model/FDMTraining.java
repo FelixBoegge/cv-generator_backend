@@ -45,10 +45,10 @@ public class FDMTraining {
 	@Column(name = "end_date", nullable = false)
 	private Date endDate;
 	
-	@ElementCollection(targetClass = String.class)
-	@CollectionTable(name = "training_content", joinColumns = @JoinColumn(name = "fdm_training_id"))
-	@Column(name = "training_element")
-	private List<String> features;
+//	@ElementCollection(targetClass = String.class)
+//	@CollectionTable(name = "training_content", joinColumns = @JoinColumn(name = "fdm_training_id"))
+//	@Column(name = "training_element")
+//	private List<String> features;
 	
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "CV_id")
@@ -60,7 +60,7 @@ public class FDMTraining {
 		this.name = name;
 		this.startDate = startDate;
 		this.endDate = endDate;
-		this.features = features;
+//		this.features = features;
 	}
 
 	public int getId() {
@@ -95,13 +95,13 @@ public class FDMTraining {
 		this.endDate = endDate;
 	}
 
-	public List<String> getFeatures() {
-		return features;
-	}
-
-	public void setFeatures(List<String> features) {
-		this.features = features;
-	}
+//	public List<String> getFeatures() {
+//		return features;
+//	}
+//
+//	public void setFeatures(List<String> features) {
+//		this.features = features;
+//	}
 
 	@Override
 	public String toString() {

@@ -1,6 +1,5 @@
 package com.fdmgroup.CVGenerator.model;
 
-import java.awt.Image;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
@@ -11,6 +10,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
@@ -65,14 +65,14 @@ public class CVTemplate {
 	@Column(name = "hobby")
 	private String hobby;
 	
-//	@Column(name = "profile_picture")
-//	private Image profilePicture;
+	@Lob
+	@Column(name = "profile_picture")
+	private byte[] profilePicture;
 	
 	public CVTemplate() {}
 
 	public CVTemplate(String firstName, String lastName, Stream stream, String profileText, List<Experience> experience,
-			FDMTraining fdmTraining, List<Education> education, List<SkillSet> skills, String hobby,
-			Image profilePicture) {
+			FDMTraining fdmTraining, List<Education> education, List<SkillSet> skills, String hobby, byte[] profilePicture) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.stream = stream;
@@ -82,7 +82,7 @@ public class CVTemplate {
 		this.education = education;
 		this.skills = skills;
 		this.hobby = hobby;
-//		this.profilePicture = profilePicture;
+		this.profilePicture = profilePicture;
 	}
 
 	public void generateWord() {}
@@ -169,13 +169,13 @@ public class CVTemplate {
 		this.hobby = hobby;
 	}
 
-//	public Image getProfilePicture() {
-//		return profilePicture;
-//	}
-//
-//	public void setProfilePicture(Image profilePicture) {
-//		this.profilePicture = profilePicture;
-//	}
+	public byte[] getProfilePicture() {
+		return profilePicture;
+	}
+
+	public void setProfilePicture(byte[] profilePicture) {
+		this.profilePicture = profilePicture;
+	}
 
 	@Override
 	public String toString() {
