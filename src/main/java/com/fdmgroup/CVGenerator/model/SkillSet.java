@@ -3,7 +3,9 @@ package com.fdmgroup.CVGenerator.model;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,14 +23,16 @@ public class SkillSet {
 	@Id
 	@SequenceGenerator(name = "skillSet_id_gen", sequenceName = "skillSet_id_seq", allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "skillSet_id_gen")
-	@Column(name = "Skill_Set_id")
+	@Column(name = "skill_set_id")
 	private int id;
 	
 	@NotBlank(message = "provide a name for the skill set")
 	@Column(name = "name", unique = true, nullable = false)
 	private String name;
 	
-	@Column(name = "skills")
+	@ElementCollection(targetClass = String.class)
+	@CollectionTable(name = "skills", joinColumns = @JoinColumn(name = "skill_set_id"))
+	@Column(name = "skill")
 	private List<String> skills;
 	
 	@ManyToOne(cascade = CascadeType.ALL)

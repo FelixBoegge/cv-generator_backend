@@ -6,7 +6,9 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -62,7 +64,9 @@ public class Education {
 	@Column(name = "degree_thesis", nullable = false)
 	private String degreeThesis;
 	
-	@Column(name = "main_courses")
+	@ElementCollection(targetClass = String.class)
+	@CollectionTable(name = "main_courses", joinColumns = @JoinColumn(name = "education_id"))
+	@Column(name = "main_course")
 	private List<String> mainCourses;
 
 	public Education(String degree, String universityName, Date startDate, Date endDate, String degreeThesis,

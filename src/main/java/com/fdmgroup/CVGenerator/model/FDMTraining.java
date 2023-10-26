@@ -6,7 +6,9 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -26,7 +28,7 @@ public class FDMTraining {
 	@Id
 	@SequenceGenerator(name = "fdmTraining_id_gen", sequenceName = "fdmTraining_id_seq", allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "fdmTraining_id_gen")
-	@Column(name = "FDM_Training_id")
+	@Column(name = "fdm_training_id")
 	private int id;
 	
 	@NotBlank(message = "provide a name for the FDM training")
@@ -43,7 +45,9 @@ public class FDMTraining {
 	@Column(name = "end_date", nullable = false)
 	private Date endDate;
 	
-	@Column(name = "training_content")
+	@ElementCollection(targetClass = String.class)
+	@CollectionTable(name = "training_content", joinColumns = @JoinColumn(name = "fdm_training_id"))
+	@Column(name = "training_element")
 	private List<String> features;
 	
 	@OneToOne(cascade = CascadeType.ALL)

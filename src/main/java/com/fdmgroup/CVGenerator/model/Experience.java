@@ -6,7 +6,9 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -56,7 +58,9 @@ public class Experience {
 	@Size(min = 2, max = 250, message = "Description must have 2-250 characters.")
 	private String description;
 	
-	@Column(name = "positions_features")
+	@ElementCollection(targetClass = String.class)
+	@CollectionTable(name = "position_features", joinColumns = @JoinColumn(name = "experience_id"))
+	@Column(name = "position_feature")
 	private List<String> positionsFeatures;
 	
 	@NotBlank(message = "Please provide a company name.")
