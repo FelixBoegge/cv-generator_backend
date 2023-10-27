@@ -59,6 +59,8 @@ public class Education {
 	@CollectionTable(name = "main_courses", joinColumns = @JoinColumn(name = "education_id"))
 	@Column(name = "main_course")
 	private List<String> mainCourses;
+	
+	public Education() {}
 
 	public Education(String degree, String universityName, String startDate, String endDate, String degreeThesis,
 			List<String> mainCourses) {

@@ -59,6 +59,8 @@ public class Experience {
 	@Column(name = "company_name", nullable = false)
 	private String companyName;
 	
+	public Experience() {}
+	
 	public Experience(String position, String startDate, String endDate, String description, List<String> positionsFeatures,
 			String companyName) {
 		super();
