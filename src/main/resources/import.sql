@@ -1,5 +1,4 @@
 --CV Template
-
 INSERT INTO CV_Template(CV_id, first_name, last_name, stream, profile, hobby) VALUES (nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'TECHNICAL', 'That is me and my profile text.', 'Felix likes to play American Football, riding the bike and cooking');
 
 

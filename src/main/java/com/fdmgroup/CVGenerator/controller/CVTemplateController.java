@@ -22,7 +22,7 @@ import com.fdmgroup.CVGenerator.service.CVTemplateService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/v1/technical-cv")
+@RequestMapping("/api/v1/cv-template")
 public class CVTemplateController {
 	
 	@Autowired
