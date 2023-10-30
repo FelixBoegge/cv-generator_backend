@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<style>
+body {
+	font-family: Arial, sans-serif;
+}
+
+h1, h2 {
+	color: #333;
+}
+
+section {
+	margin-bottom: 20px;
+}
+
+label {
+	display: block;
+	margin-bottom: 5px;
+}
+
+input, select {
+	margin-bottom: 10px;
+}
+
+.select-container {
+	display: flex;
+	gap: 10px;
+}
+
+.add-button {
+	background-color: #4CAF50;
+	color: white;
+	padding: 10px;
+	border: none;
+	cursor: pointer;
+}
+
+.name-container {
+	display: flex;
+	gap: 10px;
+}
+
+.company-namedate-container {
+	display: flex;
+	gap: 10px;
+}
+
+.skillset-container {
+	margin-top: 10px;
+}
+
+.skillset-item {
+	background-color: #f2f2f2;
+	padding: 5px;
+	margin-right: 5px;
+	margin-bottom: 5px;
+	display: inline-block;
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+.upload-button {
+	background-color: #4CAF50;
+	color: white;
+	padding: 10px;
+	border: none;
+	cursor: pointer;
+}
+
+#photoPreview {
+	max-width: 200px;
+	margin-top: 10px;
+}
+</style>
+</head>
+<body>
+	<header>
+		<h1>CV-Formular</h1>
+	</header>
+	<form method="POST" th:object="${cvTemplate}" th:action="@{submit-new-cv}">
+		<section id="location-role">
+			<h2>location and role</h2>
+
+			<div class="select-container">
+				<div>
+					<label for="location">location:</label> <select id="location"
+						name="location">
+						<option value="Germany">Germany</option>
+						<option value="International">International</option>
+						<option value="Poland">Poland</option>
+					</select>
+				</div>
+
+				<div>
+					<label for="role">role:</label> <select id="role" name="role">
+						<option value="Technical">Technical</option>
+						<option value="Business">Business</option>
+					</select>
+				</div>
+			</div>
+
+			<div class="name-container">
+				<div>
+					<!-- <label for="firstname">first name:</label>-->
+					<input type="text" id="firstname" name="firstname"
+						placeholder="firstname">
+				</div>
+
+				<div>
+					<!-- <label for="lastname">last name:</label>-->
+					<input type="text" id="lastname" name="lastname"
+						placeholder="lastname">
+				</div>
+			</div>
+			<label for="profile">Profiletext:</label>
+			<textarea id="profile" name="profile"></textarea>
+
+			<br> <br>
+			<button class="add-button" onclick="addData()">add</button>
+		</section>
+
+		<section id="company-info">
+			<h2>Company Information</h2>
+			<div class="company-namedate-container">
+				<div>
+					<!-- <label for="companyName">Company name:</label>-->
+					<input type="text" id="companyName" name="companyName"
+						placeholder="companyName">
+				</div>
+				<div>
+					<!-- <label for="startDate">StartDate:</label>-->
+					<input type="date" id="startDate" name="startDate">
+				</div>
+				<div>
+					<!-- <label for="endDate">EndDate:</label>-->
+					<input type="date" id="endDate" name="endDate">
+				</div>
+			</div>
+			<!--  <label for="jobTitle">Jobtitle:</label>-->
+			<input type="text" id="jobTitle" name="jobTitle"
+				placeholder="job title">
+
+			<!-- <label for="jobDescription">short description:</label>-->
+			<br>
+			<textarea id="jobDescription" name="jobDescription"
+				placeholder="short description"></textarea>
+
+			<!--   <label for="keySkills">Keyskills:</label>-->
+			<br> <br> <input type="text" id="keySkills"
+				name="keySkills" placeholder="key skills"> <br> <br>
+			<button class="add-button" onclick="addCompany()">add</button>
+		</section>
+
+		<section id="experience">
+			<h2>Education</h2>
+
+			<!--    <label for="degreeName">Degree name:</label>-->
+			<input type="text" id="degreeName" name="degreeName"
+				placeholder="Degree name">
+
+			<!-- <label for="universityName">University name:</label>-->
+			<input type="text" id="universityName" name="universityName"
+				placeholder=" University name">
+
+			<!-- <label for="eduStartDate">StartDate:</label>-->
+			<br> <input type="date" id="eduStartDate" name="eduStartDate">
+
+			<!-- <label for="eduEndDate">EndDate:</label>-->
+			<input type="date" id="eduEndDate" name="eduEndDate">
+
+			<!-- <label for="eduDescription">description of thesis :</label>-->
+			<br>
+			<textarea id="eduDescription" name="eduDescription"
+				placeholder="description of thesis"></textarea>
+
+			<!-- <label for="keyModules">Key Modules:</label>-->
+			<br> <input type="text" id="keyModules" name="keyModules"
+				placeholder="bulletpoints of key modules"> <br> <br>
+			<button class="add-button" onclick="addEducation()">add</button>
+		</section>
+
+		<section id="skills">
+			<h2>Skills</h2>
+
+			<div class="select-container">
+				<div>
+					<!--<label for="predefinedSkillsets">Select predefined skillsets:</label>-->
+					<select id="predefinedSkillsets" name="predefinedSkillsets">
+						<option value="Java">Java</option>
+						<option value="JavaScript">JavaScript</option>
+						<option value="Python">Python</option>
+						<!-- Add more predefined skillsets -->
+					</select>
+				</div>
+
+				<div>
+					<!--  <label for="customSkillset">Enter your custom skillset:</label>-->
+					<input type="text" id="customSkillset" name="customSkillset"
+						placeholder="own skills">
+				</div>
+
+				<br>
+				<button class="add-button" onclick="addSkillset()">Add</button>
+			</div>
+
+			<div class="skillset-container" id="skillsetContainer"
+				onclick="removeSkillset(event)">
+				<!-- Skillsets will be dynamically inserted here -->
+			</div>
+		</section>
+
+		<textarea id="jobDescription" name="jobDescription"
+			placeholder="Text about Interest and Hobbies"></textarea>
+
+		<script>
+			function addSkillset() {
+				var predefinedSkillsetsDropdown = document
+						.getElementById('predefinedSkillsets');
+				var customSkillsetInput = document
+						.getElementById('customSkillset');
+				var skillsetContainer = document
+						.getElementById('skillsetContainer');
+
+				// Get value from the dropdown or the custom field
+				var skillsetValue = predefinedSkillsetsDropdown.value
+						|| customSkillsetInput.value;
+
+				if (skillsetValue) {
+					// Create a new skillset element and append it
+					var skillsetElement = document.createElement('div');
+					skillsetElement.textContent = skillsetValue;
+					skillsetElement.className = 'skillset-item';
+					skillsetContainer.appendChild(skillsetElement);
+
+					// Optional: Reset dropdown and clear custom field
+					predefinedSkillsetsDropdown.value = '';
+					customSkillsetInput.value = '';
+				}
+			}
+
+			function removeSkillset(event) {
+				var skillsetContainer = document
+						.getElementById('skillsetContainer');
+				var clickedElement = event.target;
+
+				// Check if the clicked element is a skillset item
+				if (clickedElement.classList.contains('skillset-item')) {
+					// Remove the element
+					skillsetContainer.removeChild(clickedElement);
+				}
+			}
+		</script>
+		<section id="personalInfo">
+
+			<label for="photo">Upload Photo:</label> <input type="file"
+				id="photo" name="photo" accept="image/*">
+			<button class="upload-button" onclick="uploadPhoto()">Upload
+				Photo</button>
+
+			<div id="photoPreview"></div>
+		</section>
+
+		<br> <br>
+		<button class="add-button" onclick="addData()">PDF</button>
+		<button class="add-button" onclick="addData()">Word</button>
+	</form>
+	<script>
+		function uploadPhoto() {
+			var fileInput = document.getElementById('photo');
+			var photoPreview = document.getElementById('photoPreview');
+
+			// Check if a File was selected
+			if (fileInput.files.length > 0) {
+				var file = fileInput.files[0];
+
+				// Optional: Checking if File is a Photo
+				if (file.type.startsWith('image/')) {
+					// Preview of the Photo
+					var reader = new FileReader();
+					reader.onload = function(e) {
+						var img = document.createElement('img');
+						img.src = e.target.result;
+						img.alt = 'Uploaded Photo';
+						photoPreview.innerHTML = '';
+						photoPreview.appendChild(img);
+					};
+					reader.readAsDataURL(file);
+
+					// Here is where you can send the file to the server
+
+				} else {
+					alert('Invalid file type. Please upload an image.');
+				}
+			} else {
+				alert('Please select a file to upload.');
+			}
+		}
+	</script>
+</body>
+</html>

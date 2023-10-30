@@ -25,6 +25,7 @@ import jakarta.validation.Valid;
 public class FDMTrainingController {
 	
 	private final FDMTrainingService fdmTrainingService;
+	
     public FDMTrainingController(FDMTrainingService fdmTrainingService) {
         super();
         this.fdmTrainingService = fdmTrainingService;
