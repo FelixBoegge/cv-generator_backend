@@ -44,3 +44,6 @@ INSERT INTO Experience(experience_id, CV_id, position, start_date, end_date, com
 
 INSERT INTO position_features(experience_id, position_feature) VALUES (1, 'documentation and solving of customer´s inquiries');
 INSERT INTO position_features(experience_id, position_feature) VALUES (1, 'coaching and supervision of new colleagues');
+
+---- Certificate
+--INSERT INTO certificate (certicate_id, certificate_list) VALUES (nextval('certificate_id_seq'), 1, 'ITIL 4 foundation, ISTQB, Scrum (PSM1)');
