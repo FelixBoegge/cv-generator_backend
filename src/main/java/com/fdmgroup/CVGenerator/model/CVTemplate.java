@@ -56,10 +56,10 @@ public class CVTemplate {
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	private List<SkillSet> skills;
 
-	@NotBlank(message = "provide fdm training")
-	@Column(name = "fdm_training")
-	@Enumerated(EnumType.STRING)
-	private Stream fdmTraining;
+//	@NotBlank(message = "provide fdm training")
+//	@Column(name = "fdm_training")
+//	@Enumerated(EnumType.STRING)
+//	private Stream fdmTraining;
 
 //	@OneToOne(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 //	private FDMTraining fdmTraining;
@@ -77,7 +77,7 @@ public class CVTemplate {
 	}
 
 	public CVTemplate(String firstName, String lastName, Stream stream, String profileText, List<Experience> experience,
-			List<Education> education, List<SkillSet> skills, Stream fdmTraining, byte[] profilePicture) {
+			List<Education> education, List<SkillSet> skills, byte[] profilePicture) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.stream = stream;
@@ -85,7 +85,6 @@ public class CVTemplate {
 		this.experience = experience;
 		this.education = education;
 		this.skills = skills;
-		this.fdmTraining = fdmTraining;
 		this.profilePicture = profilePicture;
 	}
 
@@ -157,14 +156,6 @@ public class CVTemplate {
 
 	public void setSkills(List<SkillSet> skills) {
 		this.skills = skills;
-	}
-
-	public Stream getFdmTraining() {
-		return fdmTraining;
-	}
-
-	public void setFdmTraining(Stream fdmTraining) {
-		this.fdmTraining = fdmTraining;
 	}
 
 	public byte[] getProfilePicture() {

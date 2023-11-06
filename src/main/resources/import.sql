@@ -1,21 +1,21 @@
 --CV Template
-INSERT INTO CV_Template(CV_id, first_name, last_name, stream, profile, hobby) VALUES (nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'TECHNICAL', 'That is me and my profile text.', 'Felix likes to play American Football, riding the bike and cooking');
+INSERT INTO CV_Template(CV_id, first_name, last_name, stream, profile) VALUES (nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'TECHNICAL', 'That is me and my profile text.');
 
 
 -- FDM Training
-INSERT INTO FDM_TRAINING(fdm_training_id, CV_id, name, start_date, end_date) VALUES (nextval('fdmTraining_id_seq'), 1, 'Java Development', '05/2023', '07/2023');
-
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Professional Skills');
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'SQL');
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'UNIX');
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Java Fundamentals');
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Java OOD Intermediate and Advanced');
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Java Data Access');
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Spring Framework');
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'REST & Microservces');
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'React Framework');
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Agile Project Management');
-INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Group Project');
+-- INSERT INTO FDM_TRAINING(fdm_training_id, CV_id, name, start_date, end_date) VALUES (nextval('fdmTraining_id_seq'), 1, 'Java Development', '05/2023', '07/2023');
+-- 
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Professional Skills');
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'SQL');
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'UNIX');
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Java Fundamentals');
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Java OOD Intermediate and Advanced');
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Java Data Access');
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Spring Framework');
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'REST & Microservces');
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'React Framework');
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Agile Project Management');
+-- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Group Project');
 
 
 -- Skill Sets
@@ -30,7 +30,7 @@ INSERT INTO skills(skill_set_id, skill) VALUES (1, 'MATLAB');
 
 
 -- Education
-INSERT INTO Education(education_id, CV_id, degree, university_name, start_date, end_date, degree_thesis) VALUES (nextval('education_id_seq'), 1, 'B. Sc. Mechatronics', 'HS Osnabrück', '10/2011', '10/2015', 'Construction of a load handling device');
+INSERT INTO Education(education_id, CV_id, degree, study_title, university_name, study_place, start_date, end_date, degree_thesis) VALUES (nextval('education_id_seq'), 1, 'B. Sc.', 'Mechatronics', 'HS Osnabrück', 'Osnabrück', '10/2011', '10/2015', 'Construction of a load handling device');
 
 INSERT INTO main_courses(education_id, main_course) VALUES (1, 'automotive engineering');
 INSERT INTO main_courses(education_id, main_course) VALUES (1, 'construction & CAD');
@@ -40,7 +40,7 @@ INSERT INTO main_courses(education_id, main_course) VALUES (1, 'mechanics of def
 INSERT INTO main_courses(education_id, main_course) VALUES (1, 'digital technology');
 
 -- Experience
-INSERT INTO Experience(experience_id, CV_id, position, start_date, end_date, description, company_name) VALUES (nextval('experience_id_seq'), 1, 'Online customer manager', '11/2021', '08/2022', 'Care for responsibility for international Porsche customers and their inquiries', 'Sitel Group');
+INSERT INTO Experience(experience_id, CV_id, position, start_date, end_date, company_name, company_place) VALUES (nextval('experience_id_seq'), 1, 'Online customer manager', '11/2021', '08/2022', 'Sitel Group', 'Lisbon');
 
 INSERT INTO position_features(experience_id, position_feature) VALUES (1, 'documentation and solving of customer´s inquiries');
 INSERT INTO position_features(experience_id, position_feature) VALUES (1, 'coaching and supervision of new colleagues');

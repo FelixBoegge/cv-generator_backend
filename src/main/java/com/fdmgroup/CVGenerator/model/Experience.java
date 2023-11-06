@@ -61,6 +61,7 @@ public class Experience {
 	
 	@NotBlank(message = "Please provide the place of the company.")
 	@Size(min = 2, max = 64, message = "Company place must have 2-64 characters.")
+	@Column(name = "company_place", nullable = false)
 	private String companyPlace;
 	
 	public Experience() {}
