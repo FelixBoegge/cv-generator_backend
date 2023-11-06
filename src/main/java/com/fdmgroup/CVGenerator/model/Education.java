@@ -27,52 +27,64 @@ public class Education {
 	@SequenceGenerator(name = "educationgen", sequenceName = "education_id_seq", allocationSize = 1)
 	@Column(name = "education_id")
 	private int id;
-	
+
 	@ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "CV_id")
+	@JoinColumn(name = "CV_id")
 	private CVTemplate cvTemplate;
-	
+
 	@NotBlank(message = "Please provide a degree.")
-	@Size(min = 2, max = 20, message = "Degree must have 2-20 characters.")
+	@Size(min = 2, max = 8, message = "Degree must have 2-8 characters.")
 	@Column(name = "degree", nullable = false)
 	private String degree;
-	
+
+	@NotBlank(message = "Please provide title of your studies")
+	@Size(min = 2, max = 64, message = "Title of your studies must have 2-64 characters.")
+	@Column(name = "study_title", nullable = false)
+	private String studyTitle;
+
 	@NotBlank(message = "Please provide a university name.")
 	@Size(min = 2, max = 20, message = "University name must have 2-20 characters.")
 	@Column(name = "university_name", nullable = false)
 	private String universityName;
-	
+
+	@NotBlank(message = "Please provide the place where you studied.")
+	@Size(min = 2, max = 64, message = "Place of study must have 2-64 characters.")
+	@Column(name = "study_place")
+	private String studyPlace;
+
 	@Column(name = "start_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
 	private String startDate;
-	
+
 	@Column(name = "end_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
 	private String endDate;
-	
+
 	@NotBlank(message = "Please provide a degree thesis.")
 	@Size(min = 2, max = 200, message = "Degree thesis must have 2-200 characters.")
 	@Column(name = "degree_thesis", nullable = false)
 	private String degreeThesis;
-	
+
 	@ElementCollection(targetClass = String.class)
 	@CollectionTable(name = "main_courses", joinColumns = @JoinColumn(name = "education_id"))
 	@Column(name = "main_course")
 	private List<String> mainCourses;
-	
-	public Education() {}
 
-	public Education(String degree, String universityName, String startDate, String endDate, String degreeThesis,
-			List<String> mainCourses) {
-		super();
+	public Education() {
+	}
+
+	public Education(String degree, String studyTitle, String universityName, String studyPlace, String startDate,
+			String endDate, String degreeThesis, List<String> mainCourses) {
 		this.degree = degree;
+		this.studyTitle = studyTitle;
 		this.universityName = universityName;
+		this.studyPlace = studyPlace;
 		this.startDate = startDate;
 		this.endDate = endDate;
 		this.degreeThesis = degreeThesis;
 		this.mainCourses = mainCourses;
 	}
-	
+
 	public int getId() {
 		return id;
 	}
@@ -81,41 +93,76 @@ public class Education {
 		this.id = id;
 	}
 
+	public CVTemplate getCvTemplate() {
+		return cvTemplate;
+	}
+
+	public void setCvTemplate(CVTemplate cvTemplate) {
+		this.cvTemplate = cvTemplate;
+	}
+
 	public String getDegree() {
 		return degree;
 	}
+
 	public void setDegree(String degree) {
 		this.degree = degree;
 	}
+
+	public String getStudyTitle() {
+		return studyTitle;
+	}
+
+	public void setStudyTitle(String studyTitle) {
+		this.studyTitle = studyTitle;
+	}
+
 	public String getUniversityName() {
 		return universityName;
 	}
+
 	public void setUniversityName(String universityName) {
 		this.universityName = universityName;
 	}
+
+	public String getStudyPlace() {
+		return studyPlace;
+	}
+
+	public void setStudyPlace(String studyPlace) {
+		this.studyPlace = studyPlace;
+	}
+
 	public String getStartDate() {
 		return startDate;
 	}
+
 	public void setStartDate(String startDate) {
 		this.startDate = startDate;
 	}
+
 	public String getEndDate() {
 		return endDate;
 	}
+
 	public void setEndDate(String endDate) {
 		this.endDate = endDate;
 	}
+
 	public String getDegreeThesis() {
 		return degreeThesis;
 	}
+
 	public void setDegreeThesis(String degreeThesis) {
 		this.degreeThesis = degreeThesis;
 	}
+
 	public List<String> getMainCourses() {
 		return mainCourses;
 	}
+
 	public void setMainCourses(List<String> mainCourses) {
 		this.mainCourses = mainCourses;
 	}
-	
+
 }

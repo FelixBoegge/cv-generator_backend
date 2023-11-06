@@ -45,9 +45,9 @@ public class Experience {
 	@NotNull(message = "Start date cannot be null.")
 	private String endDate;
 	
-	@NotBlank(message = "Please provide a description.")
-	@Size(min = 2, max = 250, message = "Description must have 2-250 characters.")
-	private String description;
+//	@NotBlank(message = "Please provide a description.")
+//	@Size(min = 2, max = 250, message = "Description must have 2-250 characters.")
+//	private String description;
 	
 	@ElementCollection(targetClass = String.class)
 	@CollectionTable(name = "position_features", joinColumns = @JoinColumn(name = "experience_id"))
@@ -59,17 +59,20 @@ public class Experience {
 	@Column(name = "company_name", nullable = false)
 	private String companyName;
 	
+	@NotBlank(message = "Please provide the place of the company.")
+	@Size(min = 2, max = 64, message = "Company place must have 2-64 characters.")
+	private String companyPlace;
+	
 	public Experience() {}
 	
-	public Experience(String position, String startDate, String endDate, String description, List<String> positionsFeatures,
-			String companyName) {
-		super();
+	public Experience(String position, String startDate, String endDate, List<String> positionsFeatures,
+			String companyName, String companyPlace) {
 		this.position = position;
 		this.startDate = startDate;
 		this.endDate = endDate;
-		this.description = description;
 		this.positionsFeatures = positionsFeatures;
 		this.companyName = companyName;
+		this.companyPlace = companyPlace;
 	}
 
 	public int getId() {
@@ -104,14 +107,6 @@ public class Experience {
 		this.endDate = endDate;
 	}
 
-	public String getDescription() {
-		return description;
-	}
-
-	public void setDescription(String description) {
-		this.description = description;
-	}
-
 	public List<String> getPositionsFeatures() {
 		return positionsFeatures;
 	}
@@ -127,5 +122,22 @@ public class Experience {
 	public void setCompanyName(String companyName) {
 		this.companyName = companyName;
 	}
+
+	public String getCompanyPlace() {
+		return companyPlace;
+	}
+
+	public void setCompanyPlace(String companyPlace) {
+		this.companyPlace = companyPlace;
+	}
+
+	public CVTemplate getCvTemplate() {
+		return cvTemplate;
+	}
+
+	public void setCvTemplate(CVTemplate cvTemplate) {
+		this.cvTemplate = cvTemplate;
+	}
+	
 	
 }
