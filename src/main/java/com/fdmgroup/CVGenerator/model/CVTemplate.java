@@ -55,6 +55,12 @@ public class CVTemplate {
 
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	private List<SkillSet> skills;
+	
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	private List<Certificate> certificateList;
+	
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	private List<Hobby> hobbyList;
 
 	@NotBlank(message = "provide fdm training")
 	@Column(name = "fdm_training")
