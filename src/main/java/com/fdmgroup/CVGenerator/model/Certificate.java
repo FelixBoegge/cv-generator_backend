@@ -1,11 +1,7 @@
 package com.fdmgroup.CVGenerator.model;
 
-import java.util.List;
-
 import jakarta.persistence.CascadeType;
-import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
-import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -29,15 +25,13 @@ public class Certificate {
     @JoinColumn(name = "CV_id")
 	private CVTemplate cvTemplate;
 	
-	@ElementCollection(targetClass = String.class)
-	@CollectionTable(name = "certificate_list", joinColumns = @JoinColumn(name = "certificate_id"))
-	@Column(name = "certificate_list")
-	private List<String> certificateList;
+	private String certificateName;
 
 	public Certificate() {}
-	
-	public Certificate(List<String> certificateList) {
-		this.certificateList = certificateList;
+
+	public Certificate(String certificateName) {
+		super();
+		this.certificateName = certificateName;
 	}
 
 	public int getId() {
@@ -56,13 +50,13 @@ public class Certificate {
 		this.cvTemplate = cvTemplate;
 	}
 
-	public List<String> getCertificateList() {
-		return certificateList;
+	public String getCertificateName() {
+		return certificateName;
 	}
 
-	public void setCertificateList(List<String> certificateList) {
-		this.certificateList = certificateList;
+	public void setCertificateName(String certificateName) {
+		this.certificateName = certificateName;
 	}
-
+	
 	
 }

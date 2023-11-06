@@ -1,11 +1,8 @@
 package com.fdmgroup.CVGenerator.model;
 
-import java.util.List;
-
 import jakarta.persistence.CascadeType;
-import jakarta.persistence.CollectionTable;
+
 import jakarta.persistence.Column;
-import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -29,15 +26,12 @@ public class Hobby {
     @JoinColumn(name = "CV_id")
 	private CVTemplate cvTemplate;
 	
-	@ElementCollection(targetClass = String.class)
-	@CollectionTable(name = "hobby_list", joinColumns = @JoinColumn(name = "hobby_id"))
-	@Column(name = "hobby_list")
-	private List<String> hobbyList;
+	private String hobbyName;
 
 	public Hobby() {}
 
-	public Hobby(List<String> hobbyList) {
-		this.hobbyList = hobbyList;
+	public Hobby(String hobbyName) {
+		this.hobbyName = hobbyName;
 	}
 
 	public int getId() {
@@ -56,13 +50,13 @@ public class Hobby {
 		this.cvTemplate = cvTemplate;
 	}
 
-	public List<String> getHobbyList() {
-		return hobbyList;
+	public String getHobbyName() {
+		return hobbyName;
 	}
 
-	public void setHobbyList(List<String> hobbyList) {
-		this.hobbyList = hobbyList;
+	public void setHobbyName(String hobbyName) {
+		this.hobbyName = hobbyName;
 	}
-	
+
 	
 }

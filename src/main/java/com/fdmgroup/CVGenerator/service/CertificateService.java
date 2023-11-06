@@ -9,7 +9,6 @@ import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.Certificate;
 import com.fdmgroup.CVGenerator.repository.CertificateRepository;
 
-
 @Service
 public class CertificateService {
 	
