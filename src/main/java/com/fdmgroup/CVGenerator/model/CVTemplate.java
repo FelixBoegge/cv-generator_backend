@@ -2,6 +2,8 @@ package com.fdmgroup.CVGenerator.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -48,19 +50,36 @@ public class CVTemplate {
 	private String profileText;
 
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
 	private List<Experience> experience;
 
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
 	private List<Education> education;
 
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
 	private List<SkillSet> skills;
 	
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
 	private List<Certificate> certificate;
 	
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
 	private List<Hobby> hobby;
+	
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
+	private List<Interest> interest;
+	
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
+	private List<Competence> competence;
+	
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
+	private List<Language> language;
 
 //	@NotBlank(message = "provide fdm training")
 //	@Column(name = "fdm_training")
@@ -83,7 +102,8 @@ public class CVTemplate {
 	}
 
 	public CVTemplate(String firstName, String lastName, Stream stream, String profileText, List<Experience> experience,
-			List<Education> education, List<SkillSet> skills, byte[] profilePicture) {
+			List<Education> education, List<SkillSet> skills, List<Certificate> certificate, List<Hobby> hobby,
+			List<Interest> interest, List<Competence> competence, List<Language> language, byte[] profilePicture) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.stream = stream;
@@ -92,6 +112,11 @@ public class CVTemplate {
 		this.education = education;
 		this.skills = skills;
 		this.profilePicture = profilePicture;
+		this.certificate = certificate;
+		this.interest = interest;
+		this.competence = competence;
+		this.hobby = hobby;
+		this.language = language;
 	}
 
 	public void generateWord() {
@@ -170,6 +195,46 @@ public class CVTemplate {
 
 	public void setProfilePicture(byte[] profilePicture) {
 		this.profilePicture = profilePicture;
+	}
+	
+	public List<Certificate> getCertificate() {
+		return certificate;
+	}
+
+	public void setCertificate(List<Certificate> certificate) {
+		this.certificate = certificate;
+	}
+
+	public List<Hobby> getHobby() {
+		return hobby;
+	}
+
+	public void setHobby(List<Hobby> hobby) {
+		this.hobby = hobby;
+	}
+
+	public List<Interest> getInterest() {
+		return interest;
+	}
+
+	public void setInterest(List<Interest> interest) {
+		this.interest = interest;
+	}
+
+	public List<Competence> getCompetence() {
+		return competence;
+	}
+
+	public void setCompetence(List<Competence> competence) {
+		this.competence = competence;
+	}
+
+	public List<Language> getLanguage() {
+		return language;
+	}
+
+	public void setLanguage(List<Language> language) {
+		this.language = language;
 	}
 
 	@Override
