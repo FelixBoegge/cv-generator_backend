@@ -57,3 +57,16 @@ INSERT INTO Interests(interest_id, interest_name) VALUES (nextval('interest_id_s
 -- Hobby
 INSERT INTO Hobbies(hobby_id, hobby_name) VALUES (nextval('hobby_id_seq'), 'Sports');
 INSERT INTO Hobbies(hobby_id, hobby_name) VALUES (nextval('hobby_id_seq'), 'Computers');
+INSERT INTO Hobbies(hobby_id, hobby_name) VALUES (nextval('hobby_id_seq'), 'Cars');
+
+-- Competence
+INSERT INTO Competences(competence_id, competence_name) VALUES (nextval('competence_id_seq'), 'Java');
+INSERT INTO Competences(competence_id, competence_name) VALUES (nextval('competence_id_seq'), 'HTML / CSS / JavaScript');
+INSERT INTO Competences(competence_id, competence_name) VALUES (nextval('competence_id_seq'), 'Spring Framework');
+INSERT INTO Competences(competence_id, competence_name) VALUES (nextval('competence_id_seq'), 'JUnit');
+
+-- Language
+INSERT INTO Languages(language_id, language_type) VALUES (nextval('language_id_seq'), 'English');
+INSERT INTO Languages(language_id, language_type) VALUES (nextval('language_id_seq'), 'German');
+INSERT INTO Languages(language_id, language_type) VALUES (nextval('language_id_seq'), 'Finnish');
+INSERT INTO Languages(language_id, language_type) VALUES (nextval('language_id_seq'), 'Spanish');

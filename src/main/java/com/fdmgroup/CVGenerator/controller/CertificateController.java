@@ -46,6 +46,13 @@ public class CertificateController {
                 .body(certificateService.getCertificateById(id));
     }
     
+    @GetMapping("findCertificateByCertificateName/{certificateName}") //api/v1/certificate/findCertificateByCertificateName/{certificateName}
+    private ResponseEntity<Certificate> getCertificateName(@PathVariable String certificateName) {
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(certificateService.findCertificateByCertificateName(certificateName));
+    }
+    
     @PostMapping
     public ResponseEntity<Certificate> addCertificate(@Valid @RequestBody Certificate certificate) {
     	certificateService.addCertificate(certificate);

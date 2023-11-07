@@ -46,6 +46,13 @@ public class HobbyController {
                 .body(hobbyService.getHobbyById(id));
     }
     
+    @GetMapping("findHobbyByHobbyName/{hobbyName}") //api/v1/hobby/findCompetenceByCompetenceName/{hobbyName}
+    private ResponseEntity<Hobby> getHobbyName(@PathVariable String hobbyName) {
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(hobbyService.findHobbyByHobbyName(hobbyName));
+    }
+    
     @PostMapping
     public ResponseEntity<Hobby> addHobby(@Valid @RequestBody Hobby hobby) {
     	hobbyService.addHobby(hobby);

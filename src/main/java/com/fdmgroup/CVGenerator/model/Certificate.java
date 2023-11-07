@@ -35,7 +35,6 @@ public class Certificate {
 	public Certificate() {}
 
 	public Certificate(String certificateName) {
-		super();
 		this.certificateName = certificateName;
 	}
 

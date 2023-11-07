@@ -51,5 +51,12 @@ public class HobbyService {
 		hobbyRepo.deleteById(id);
 	}
 	
+	public Hobby findHobbyByHobbyName (String hobbyName) {
+        Optional<Hobby> hobbyOptional = hobbyRepo.findHobbyByHobbyName(hobbyName);
+        if(hobbyOptional.isEmpty()) {
+        	throw new ResourceNotFoundException("Hobby not found with name: " + hobbyName);
+        }
+        return hobbyOptional.get();
+    }
 	
 }

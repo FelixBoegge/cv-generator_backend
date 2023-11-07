@@ -46,6 +46,13 @@ public class InterestController {
                 .body(interestService.getInterestById(id));
     }
     
+    @GetMapping("findInterestByInterestName/{interestName}") //api/v1/interest/findInterestByInterestName/{interestName}
+    private ResponseEntity<Interest> getInterestName(@PathVariable String interestName) {
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(interestService.findInterestByInterestName(interestName));
+    }
+    
     @PostMapping
     public ResponseEntity<Interest> addInterest(@Valid @RequestBody Interest interest) {
     	interestService.addInterest(interest);

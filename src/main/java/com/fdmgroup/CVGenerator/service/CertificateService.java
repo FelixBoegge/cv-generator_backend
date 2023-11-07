@@ -51,5 +51,12 @@ public class CertificateService {
 		certificateRepo.deleteById(id);
 	}
 	
-    
+	public Certificate findCertificateByCertificateName (String certificateName) {
+        Optional<Certificate> certificateOptional = certificateRepo.findCertificateByCertificateName(certificateName);
+        if(certificateOptional.isEmpty()) {
+        	throw new ResourceNotFoundException("Certificate not found with name: " + certificateName);
+        }
+        return certificateOptional.get();
+    }
+	
 }

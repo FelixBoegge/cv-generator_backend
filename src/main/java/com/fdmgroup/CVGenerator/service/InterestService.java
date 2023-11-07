@@ -51,4 +51,12 @@ public class InterestService {
 		interestRepo.deleteById(id);
 	}
 	
+	public Interest findInterestByInterestName (String interestName) {
+        Optional<Interest> interestOptional = interestRepo.findInterestByInterestName(interestName);
+        if(interestOptional.isEmpty()) {
+        	throw new ResourceNotFoundException("Interest not found with name: " + interestName);
+        }
+        return interestOptional.get();
+    }
+	
 }
