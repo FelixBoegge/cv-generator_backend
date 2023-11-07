@@ -11,6 +11,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "Hobbies")
@@ -26,6 +28,9 @@ public class Hobby {
     @JoinColumn(name = "CV_id")
 	private CVTemplate cvTemplate;
 	
+	@NotBlank(message = "Please provide a hobby name.")
+	@Size(min = 1, max = 12, message = "Hobby must have 1-12 characters.")
+	@Column(name = "hobby_name", nullable = false)
 	private String hobbyName;
 
 	public Hobby() {}

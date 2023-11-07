@@ -10,6 +10,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "Certificates")
@@ -25,6 +27,9 @@ public class Certificate {
     @JoinColumn(name = "CV_id")
 	private CVTemplate cvTemplate;
 	
+	@NotBlank(message = "Please provide a certificate name.")
+	@Size(min = 1, max = 25, message = "Degree must have 1-25 characters.")
+	@Column(name = "certificate_name", nullable = false)
 	private String certificateName;
 
 	public Certificate() {}

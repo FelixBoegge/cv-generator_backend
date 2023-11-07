@@ -11,6 +11,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "Interests")
@@ -26,12 +28,15 @@ public class Interest {
     @JoinColumn(name = "CV_id")
 	private CVTemplate cvTemplate;
 
-	private String certificateName;
+	@NotBlank(message = "Please provide a interest name.")
+	@Size(min = 1, max = 12, message = "Interest must have 1-12 characters.")
+	@Column(name = "interest_name", nullable = false)
+	private String interestName;
 	
 	public Interest() {}
 
-	public Interest(String certificateName) {
-		this.certificateName = certificateName;
+	public Interest(String interestName) {
+		this.interestName = interestName;
 	}
 
 	public int getId() {
@@ -50,12 +55,12 @@ public class Interest {
 		this.cvTemplate = cvTemplate;
 	}
 
-	public String getCertificateName() {
-		return certificateName;
+	public String getInterestName() {
+		return interestName;
 	}
 
-	public void setCertificateName(String certificateName) {
-		this.certificateName = certificateName;
+	public void setCertificateName(String interestName) {
+		this.interestName = interestName;
 	}
 
 }
