@@ -3,6 +3,8 @@ package com.fdmgroup.CVGenerator.model;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -31,6 +33,11 @@ public class Language {
 	@Size(min = 1, max = 20, message = "Language type must have 1-20 characters.")
 	@Column(name = "language_type", nullable = false)
 	private String languageType;
+	
+	@NotBlank(message = "provide language level")
+	@Column(name = "language_level")
+	@Enumerated(EnumType.STRING)
+	private LanguageLevel languageLevel;
 	
 	public Language() {}
 
