@@ -4,7 +4,7 @@ import java.util.List;
 
 public enum FDMTrainingSet
 {
-	TECHNICAL_TRAINING(List.of(
+	TECHNICAL(List.of(
 			"Professional Skills",
 			"SQL",
 			"Unix",
@@ -17,7 +17,7 @@ public enum FDMTrainingSet
 			"Agile Project Management",
 			"Group Project"
 	)),
-	BUSINESS_TRAINING(List.of(
+	BUSINESS(List.of(
 			"Professional Skils",
 			"SQL",
 			"Excel VBA",

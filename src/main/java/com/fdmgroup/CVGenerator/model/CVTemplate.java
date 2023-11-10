@@ -38,16 +38,30 @@ public class CVTemplate {
 	@Size(min = 2, max = 64, message = "Last name must have 2-64 characters")
 	@Column(name = "last_name", nullable = false)
 	private String lastName;
+	
+	@NotBlank(message = "provide location")
+	@Column(name = "location", nullable = false)
+	@Enumerated(EnumType.STRING)
+	private Location location;
 
 	@NotBlank(message = "provide stream")
-	@Column(name = "stream")
+	@Column(name = "stream", nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Stream stream;
+	
+	@NotBlank(message = "provide stream")
+	@Column(name = "fdm_training")
+	@Enumerated(EnumType.STRING)
+	private Stream fdmTraining;
 
 	@NotBlank(message = "provide a profile text")
 	@Size(min = 2, max = 1024, message = "Profile text must have 2-1024 characters")
 	@Column(name = "profile")
 	private String profileText;
+	
+	@Lob
+	@Column(name = "profile_picture")
+	private byte[] profilePicture;
 
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	@JsonManagedReference
@@ -56,22 +70,6 @@ public class CVTemplate {
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	@JsonManagedReference
 	private List<Education> education;
-
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<SkillSet> skills;
-	
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<Certificate> certificate;
-	
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<Hobby> hobby;
-	
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<Interest> interest;
 	
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	@JsonManagedReference
@@ -79,44 +77,42 @@ public class CVTemplate {
 	
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	@JsonManagedReference
+	private List<Certificate> certificate;
+	
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
 	private List<Language> language;
-
-//	@NotBlank(message = "provide fdm training")
-//	@Column(name = "fdm_training")
-//	@Enumerated(EnumType.STRING)
-//	private Stream fdmTraining;
-
-//	@OneToOne(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-//	private FDMTraining fdmTraining;
-
-//	@NotBlank(message = "provide some hobbies or interests")
-//	@Size(min = 2, max = 512, message = "Hobbies must have 2-512 characters")
-//	@Column(name = "hobby")
-//	private String hobby;
-
-	@Lob
-	@Column(name = "profile_picture")
-	private byte[] profilePicture;
-
+	
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
+	private List<Interest> interest;
+	
+	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
+	@JsonManagedReference
+	private List<Hobby> hobby;
+	
 	public CVTemplate() {
 	}
 
-	public CVTemplate(String firstName, String lastName, Stream stream, String profileText, List<Experience> experience,
-			List<Education> education, List<SkillSet> skills, List<Certificate> certificate, List<Hobby> hobby,
-			List<Interest> interest, List<Competence> competence, List<Language> language, byte[] profilePicture) {
+	public CVTemplate(
+			String firstName, String lastName, Location location, Stream stream, String profileText,
+			byte[] profilePicture, List<Experience> experience, List<Education> education,
+			List<Competence> competence, List<Certificate> certificate, List<Language> language,
+			List<Interest> interest, List<Hobby> hobby) {
 		this.firstName = firstName;
 		this.lastName = lastName;
+		this.location = location;
 		this.stream = stream;
+		this.fdmTraining = stream;
 		this.profileText = profileText;
+		this.profilePicture = profilePicture;
 		this.experience = experience;
 		this.education = education;
-		this.skills = skills;
-		this.profilePicture = profilePicture;
-		this.certificate = certificate;
-		this.interest = interest;
 		this.competence = competence;
-		this.hobby = hobby;
+		this.certificate = certificate;
 		this.language = language;
+		this.interest = interest;
+		this.hobby = hobby;
 	}
 
 	public void generateWord() {
@@ -149,6 +145,14 @@ public class CVTemplate {
 		this.lastName = lastName;
 	}
 
+	public Location getLocation() {
+		return location;
+	}
+
+	public void setLocation(Location location) {
+		this.location = location;
+	}
+
 	public Stream getStream() {
 		return stream;
 	}
@@ -157,12 +161,28 @@ public class CVTemplate {
 		this.stream = stream;
 	}
 
+	public Stream getFdmTraining() {
+		return fdmTraining;
+	}
+
+	public void setFdmTraining(Stream fdmTraining) {
+		this.fdmTraining = fdmTraining;
+	}
+
 	public String getProfileText() {
 		return profileText;
 	}
 
 	public void setProfileText(String profileText) {
 		this.profileText = profileText;
+	}
+
+	public byte[] getProfilePicture() {
+		return profilePicture;
+	}
+
+	public void setProfilePicture(byte[] profilePicture) {
+		this.profilePicture = profilePicture;
 	}
 
 	public List<Experience> getExperience() {
@@ -181,22 +201,14 @@ public class CVTemplate {
 		this.education = education;
 	}
 
-	public List<SkillSet> getSkills() {
-		return skills;
+	public List<Competence> getCompetence() {
+		return competence;
 	}
 
-	public void setSkills(List<SkillSet> skills) {
-		this.skills = skills;
+	public void setCompetence(List<Competence> competence) {
+		this.competence = competence;
 	}
 
-	public byte[] getProfilePicture() {
-		return profilePicture;
-	}
-
-	public void setProfilePicture(byte[] profilePicture) {
-		this.profilePicture = profilePicture;
-	}
-	
 	public List<Certificate> getCertificate() {
 		return certificate;
 	}
@@ -205,12 +217,12 @@ public class CVTemplate {
 		this.certificate = certificate;
 	}
 
-	public List<Hobby> getHobby() {
-		return hobby;
+	public List<Language> getLanguage() {
+		return language;
 	}
 
-	public void setHobby(List<Hobby> hobby) {
-		this.hobby = hobby;
+	public void setLanguage(List<Language> language) {
+		this.language = language;
 	}
 
 	public List<Interest> getInterest() {
@@ -221,20 +233,12 @@ public class CVTemplate {
 		this.interest = interest;
 	}
 
-	public List<Competence> getCompetence() {
-		return competence;
+	public List<Hobby> getHobby() {
+		return hobby;
 	}
 
-	public void setCompetence(List<Competence> competence) {
-		this.competence = competence;
-	}
-
-	public List<Language> getLanguage() {
-		return language;
-	}
-
-	public void setLanguage(List<Language> language) {
-		this.language = language;
+	public void setHobby(List<Hobby> hobby) {
+		this.hobby = hobby;
 	}
 
 	@Override

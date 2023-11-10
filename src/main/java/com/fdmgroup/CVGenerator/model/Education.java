@@ -52,8 +52,8 @@ public class Education {
 
 	@NotBlank(message = "Please provide the place where you studied.")
 	@Size(min = 2, max = 64, message = "Place of study must have 2-64 characters.")
-	@Column(name = "study_place")
-	private String studyPlace;
+	@Column(name = "university_place")
+	private String universityPlace;
 
 	@Column(name = "start_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
@@ -65,27 +65,27 @@ public class Education {
 
 	@NotBlank(message = "Please provide a degree thesis.")
 	@Size(min = 2, max = 200, message = "Degree thesis must have 2-200 characters.")
-	@Column(name = "degree_thesis", nullable = false)
-	private String degreeThesis;
+	@Column(name = "thesis_title", nullable = false)
+	private String thesisTitle;
 
 	@ElementCollection(targetClass = String.class)
-	@CollectionTable(name = "main_courses", joinColumns = @JoinColumn(name = "education_id"))
-	@Column(name = "main_course")
-	private List<String> mainCourses;
+	@CollectionTable(name = "key_modules", joinColumns = @JoinColumn(name = "education_id"))
+	@Column(name = "key_module")
+	private List<String> keyModules;
 
 	public Education() {
 	}
 
-	public Education(String degree, String studyTitle, String universityName, String studyPlace, String startDate,
-			String endDate, String degreeThesis, List<String> mainCourses) {
+	public Education(String degree, String studyTitle, String universityName, String universityPlace, String startDate,
+			String endDate, String thesisTitle, List<String> keyModules) {
 		this.degree = degree;
 		this.studyTitle = studyTitle;
 		this.universityName = universityName;
-		this.studyPlace = studyPlace;
+		this.universityPlace = universityPlace;
 		this.startDate = startDate;
 		this.endDate = endDate;
-		this.degreeThesis = degreeThesis;
-		this.mainCourses = mainCourses;
+		this.thesisTitle = thesisTitle;
+		this.keyModules = keyModules;
 	}
 
 	public int getId() {
@@ -129,11 +129,11 @@ public class Education {
 	}
 
 	public String getStudyPlace() {
-		return studyPlace;
+		return universityPlace;
 	}
 
 	public void setStudyPlace(String studyPlace) {
-		this.studyPlace = studyPlace;
+		this.universityPlace = studyPlace;
 	}
 
 	public String getStartDate() {
@@ -153,19 +153,19 @@ public class Education {
 	}
 
 	public String getDegreeThesis() {
-		return degreeThesis;
+		return thesisTitle;
 	}
 
 	public void setDegreeThesis(String degreeThesis) {
-		this.degreeThesis = degreeThesis;
+		this.thesisTitle = degreeThesis;
 	}
 
 	public List<String> getMainCourses() {
-		return mainCourses;
+		return keyModules;
 	}
 
 	public void setMainCourses(List<String> mainCourses) {
-		this.mainCourses = mainCourses;
+		this.keyModules = mainCourses;
 	}
 
 }
