@@ -2,6 +2,8 @@ package com.fdmgroup.CVGenerator.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -43,6 +45,7 @@ public class FDMTraining {
 	
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "CV_id")
+	@JsonBackReference
 	private CVTemplate cvTemplate;
 
 	public FDMTraining() {}

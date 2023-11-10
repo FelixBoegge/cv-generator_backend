@@ -17,6 +17,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @Entity
@@ -39,17 +40,17 @@ public class CVTemplate {
 	@Column(name = "last_name", nullable = false)
 	private String lastName;
 	
-	@NotBlank(message = "provide location")
+	@NotNull(message = "provide location")
 	@Column(name = "location", nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Location location;
 
-	@NotBlank(message = "provide stream")
+	@NotNull(message = "provide stream")
 	@Column(name = "stream", nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Stream stream;
 	
-	@NotBlank(message = "provide stream")
+	@NotNull(message = "provide stream")
 	@Column(name = "fdm_training")
 	@Enumerated(EnumType.STRING)
 	private Stream fdmTraining;

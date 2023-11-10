@@ -1,5 +1,7 @@
 package com.fdmgroup.CVGenerator.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.CascadeType;
 
 import jakarta.persistence.Column;
@@ -26,6 +28,7 @@ public class Hobby {
 
 	@ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "CV_id")
+	@JsonBackReference
 	private CVTemplate cvTemplate;
 	
 	@NotBlank(message = "Please provide a hobby name.")
