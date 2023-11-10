@@ -15,6 +15,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @Entity
@@ -37,19 +38,28 @@ public class Language {
 	@Column(name = "language_type", nullable = false)
 	private String languageType;
 	
-	@NotBlank(message = "provide language level")
+	@NotNull(message = "provide language level")
 	@Column(name = "language_level")
 	@Enumerated(EnumType.STRING)
 	private LanguageLevel languageLevel;
 	
 	public Language() {}
 
-	public Language(String languageType) {
+	public Language(String languageType, LanguageLevel languageLevel) {
 		this.languageType = languageType;
+		this.languageLevel = languageLevel;
 	}
 
 	public int getId() {
 		return id;
+	}
+	
+	public LanguageLevel getLanguageLevel() {
+		return languageLevel;
+	}
+
+	public void setLanguageLevel(LanguageLevel languageLevel) {
+		this.languageLevel = languageLevel;
 	}
 
 	public void setId(int id) {
