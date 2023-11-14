@@ -1,5 +1,5 @@
 --CV Template
-INSERT INTO CV_Template(CV_id, first_name, last_name, location, stream, fdm_training, profile) VALUES (nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'GERMANY', 'TECHNICAL', 'TECHNICAL', 'That is me and my profile text.');
+INSERT INTO CV_Template(CV_id, first_name, last_name, location, stream, profile) VALUES (nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'GERMANY', 'TECHNICAL', 'That is me and my profile text.');
 
 
 -- FDM Training
