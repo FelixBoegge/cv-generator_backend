@@ -4,7 +4,7 @@ import java.util.List;
 
 public enum FDMTrainingSet
 {
-	TECHNICAL(List.of(
+	TECHNICAL_TRAINING(List.of(
 			"Professional Skills",
 			"SQL",
 			"Unix",
@@ -17,7 +17,7 @@ public enum FDMTrainingSet
 			"Agile Project Management",
 			"Group Project"
 	)),
-	BUSINESS(List.of(
+	BUSINESS_TRAINING(List.of(
 			"Professional Skils",
 			"SQL",
 			"Excel VBA",
@@ -36,6 +36,15 @@ public enum FDMTrainingSet
 	
 	public List<String> getSkills() {
 		return skillList;
+	}
+
+	public static FDMTrainingSet getFDMTrainingForStream(Stream stream) {
+		if (Stream.TECHNICAL.equals(stream)) {
+			return TECHNICAL_TRAINING;
+		} else if (Stream.BUSINESS.equals(stream)) {
+			return BUSINESS_TRAINING;
+		}
+		return null;
 	}
 
 }

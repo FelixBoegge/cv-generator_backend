@@ -45,15 +45,14 @@ public class CVTemplate {
 	@Enumerated(EnumType.STRING)
 	private Location location;
 
-	@NotNull(message = "provide stream")
+//	@NotNull(message = "provide stream")
 	@Column(name = "stream", nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Stream stream;
 	
-	@NotNull(message = "provide stream")
 	@Column(name = "fdm_training")
 	@Enumerated(EnumType.STRING)
-	private Stream fdmTraining;
+	private FDMTrainingSet fdmTraining;
 
 	@NotBlank(message = "provide a profile text")
 	@Size(min = 2, max = 1024, message = "Profile text must have 2-1024 characters")
@@ -104,7 +103,7 @@ public class CVTemplate {
 		this.lastName = lastName;
 		this.location = location;
 		this.stream = stream;
-		this.fdmTraining = stream;
+		this.fdmTraining = FDMTrainingSet.getFDMTrainingForStream(stream);
 		this.profileText = profileText;
 		this.profilePicture = profilePicture;
 		this.experience = experience;
@@ -162,11 +161,11 @@ public class CVTemplate {
 		this.stream = stream;
 	}
 
-	public Stream getFdmTraining() {
+	public FDMTrainingSet getFdmTraining() {
 		return fdmTraining;
 	}
 
-	public void setFdmTraining(Stream fdmTraining) {
+	public void setFdmTraining(FDMTrainingSet fdmTraining) {
 		this.fdmTraining = fdmTraining;
 	}
 
