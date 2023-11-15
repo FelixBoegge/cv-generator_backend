@@ -62,10 +62,6 @@ public class CVTemplate {
 	@Column(name = "stream", nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Stream stream;
-	
-//	@Column(name = "fdm_training")
-//	@Enumerated(EnumType.STRING)
-//	private FDMTrainingSet fdmTraining;
 
 	@NotBlank(message = "provide a profile text")
 	@Size(min = 2, max = 1024, message = "Profile text must have 2-1024 characters")
@@ -100,9 +96,6 @@ public class CVTemplate {
 	@JsonManagedReference
 	private List<Interest> interest;
 	
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<Hobby> hobby;
 	
 	public CVTemplate() {
 	}
@@ -111,7 +104,7 @@ public class CVTemplate {
 			String firstName, String lastName, Location location, Stream stream, String profileText,
 			byte[] profilePicture, List<Experience> experience, List<Education> education,
 			List<Competence> competence, List<Certificate> certificate, List<Language> language,
-			List<Interest> interest, List<Hobby> hobby) {
+			List<Interest> interest) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.location = location;
@@ -124,8 +117,6 @@ public class CVTemplate {
 		this.certificate = certificate;
 		this.language = language;
 		this.interest = interest;
-		this.hobby = hobby;
-	
 	}
 
 	public void generateWord() throws IOException {
@@ -505,14 +496,6 @@ public class CVTemplate {
 
 	public void setInterest(List<Interest> interest) {
 		this.interest = interest;
-	}
-
-	public List<Hobby> getHobby() {
-		return hobby;
-	}
-
-	public void setHobby(List<Hobby> hobby) {
-		this.hobby = hobby;
 	}
 
 	@Override
