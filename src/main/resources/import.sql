@@ -46,27 +46,27 @@ INSERT INTO position_features(experience_id, position_feature) VALUES (1, 'docum
 INSERT INTO position_features(experience_id, position_feature) VALUES (1, 'coaching and supervision of new colleagues');
 
 -- Certificate
-INSERT INTO Certificates(certificate_id, certificate_name) VALUES (nextval('certificate_id_seq'), 'ITIL 4 foundation');
-INSERT INTO Certificates(certificate_id, certificate_name) VALUES (nextval('certificate_id_seq'), 'ISTQB');
-INSERT INTO Certificates(certificate_id, certificate_name) VALUES (nextval('certificate_id_seq'), 'Scrum (PSM1)');
+INSERT INTO Certificates(CV_ID, certificate_id, certificate_name) VALUES (1,nextval('certificate_id_seq'), 'ITIL 4 foundation');
+INSERT INTO Certificates(CV_ID, certificate_id, certificate_name) VALUES (1,nextval('certificate_id_seq'), 'ISTQB');
+INSERT INTO Certificates(CV_ID, certificate_id, certificate_name) VALUES (1,nextval('certificate_id_seq'), 'Scrum (PSM1)');
 
 -- Interest
-INSERT INTO Interests(interest_id, interest_name) VALUES (nextval('interest_id_seq'), 'Programming');
-INSERT INTO Interests(interest_id, interest_name) VALUES (nextval('interest_id_seq'), 'Drawing');
+INSERT INTO Interests(CV_ID, interest_id, interest_name) VALUES (1,nextval('interest_id_seq'), 'Programming');
+INSERT INTO Interests(CV_ID, interest_id, interest_name) VALUES (1,nextval('interest_id_seq'), 'Drawing');
 
 -- Hobby
-INSERT INTO Hobbies(hobby_id, hobby_name) VALUES (nextval('hobby_id_seq'), 'Sports');
-INSERT INTO Hobbies(hobby_id, hobby_name) VALUES (nextval('hobby_id_seq'), 'Computers');
-INSERT INTO Hobbies(hobby_id, hobby_name) VALUES (nextval('hobby_id_seq'), 'Cars');
+INSERT INTO Hobbies(CV_ID, hobby_id, hobby_name) VALUES (1, nextval('hobby_id_seq'), 'Sports');
+INSERT INTO Hobbies(CV_ID, hobby_id, hobby_name) VALUES (1, nextval('hobby_id_seq'), 'Computers');
+INSERT INTO Hobbies(CV_ID, hobby_id, hobby_name) VALUES (1, nextval('hobby_id_seq'), 'Cars');
 
 -- Competence
-INSERT INTO Competences(competence_id, competence_name) VALUES (nextval('competence_id_seq'), 'Java');
-INSERT INTO Competences(competence_id, competence_name) VALUES (nextval('competence_id_seq'), 'HTML / CSS / JavaScript');
-INSERT INTO Competences(competence_id, competence_name) VALUES (nextval('competence_id_seq'), 'Spring Framework');
-INSERT INTO Competences(competence_id, competence_name) VALUES (nextval('competence_id_seq'), 'JUnit');
+INSERT INTO Competences(CV_ID, competence_id, competence_name) VALUES (1,nextval('competence_id_seq'), 'Java');
+INSERT INTO Competences(CV_ID, competence_id, competence_name) VALUES (1,nextval('competence_id_seq'), 'HTML / CSS / JavaScript');
+INSERT INTO Competences(CV_ID, competence_id, competence_name) VALUES (1,nextval('competence_id_seq'), 'Spring Framework');
+INSERT INTO Competences(CV_ID, competence_id, competence_name) VALUES (1,nextval('competence_id_seq'), 'JUnit');
 
 -- Language
-INSERT INTO Languages(language_id, language_type, language_level) VALUES (nextval('language_id_seq'), 'English', 'NATIVE');
-INSERT INTO Languages(language_id, language_type, language_level) VALUES (nextval('language_id_seq'), 'German', 'ADVANCED');
-INSERT INTO Languages(language_id, language_type, language_level) VALUES (nextval('language_id_seq'), 'Finnish', 'ADVANCED');
-INSERT INTO Languages(language_id, language_type, language_level) VALUES (nextval('language_id_seq'), 'Spanish', 'ADVANCED');
+INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'English', 'NATIVE');
+INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'German', 'ADVANCED');
+INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'Finnish', 'ADVANCED');
+INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'Spanish', 'ADVANCED');

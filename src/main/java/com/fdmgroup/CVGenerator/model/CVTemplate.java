@@ -323,67 +323,63 @@ public class CVTemplate {
 		}
 
 		// Compentences
-		//Foreign Keys missing
-//		if (paragraphText.contains("Competence_1")) {
-//			replaceTextInParagraph("Competence_1", this.getCompetence().get(0).getCompetenceName(), paragraph);
-//		}
-//
-//		if (paragraphText.contains("Competence_2")) {
-//			replaceTextInParagraph("Competence_2", this.getCompetence().get(1).getCompetenceName(), paragraph);
-//		}
-//
-//		if (paragraphText.contains("Competence_3")) {
-//			replaceTextInParagraph("Competence_3", this.getCompetence().get(2).getCompetenceName(), paragraph);
-//		}
-//
-//		if (paragraphText.contains("Competence_4")) {
-//			replaceTextInParagraph("Competence_4", this.getCompetence().get(3).getCompetenceName(), paragraph);
-//		}
+		if (paragraphText.contains("Competence_1")) {
+			replaceTextInParagraph("Competence_1", this.getCompetence().get(0).getCompetenceName(), paragraph);
+		}
+
+		if (paragraphText.contains("Competence_2")) {
+			replaceTextInParagraph("Competence_2", this.getCompetence().get(1).getCompetenceName(), paragraph);
+		}
+
+		if (paragraphText.contains("Competence_3")) {
+			replaceTextInParagraph("Competence_3", this.getCompetence().get(2).getCompetenceName(), paragraph);
+		}
+
+		if (paragraphText.contains("Competence_4")) {
+			replaceTextInParagraph("Competence_4", this.getCompetence().get(3).getCompetenceName(), paragraph);
+		}
 
 		// Certificates
-		//Have no foreign keys in the database
-//		if (paragraphText.contains("Certificate_1")) {
-//			replaceTextInParagraph("Certificate_1", this.getCertificate().get(0).getCertificateName(), paragraph);
-//		}
-//		if (paragraphText.contains("Certificate_2")) {
-//			replaceTextInParagraph("Certificate_2", this.getCompetence().get(1).getCompetenceName(), paragraph);
-//		}
-//		if (paragraphText.contains("Certificate_3")) {
-//			replaceTextInParagraph("Certificate_3", this.getCompetence().get(2).getCompetenceName(), paragraph);
-//		}
-//		if (paragraphText.contains("Certificate_4")) {
-//			replaceTextInParagraph("Certificate_4", this.getCompetence().get(3).getCompetenceName(), paragraph);
-//		}
+		if (paragraphText.contains("Certificate_1")) {
+			replaceTextInParagraph("Certificate_1", this.getCertificate().get(0).getCertificateName(), paragraph);
+		}
+		if (paragraphText.contains("Certificate_2")) {
+			replaceTextInParagraph("Certificate_2", this.getCompetence().get(1).getCompetenceName(), paragraph);
+		}
+		if (paragraphText.contains("Certificate_3")) {
+			replaceTextInParagraph("Certificate_3", this.getCompetence().get(2).getCompetenceName(), paragraph);
+		}
+		if (paragraphText.contains("Certificate_4")) {
+			replaceTextInParagraph("Certificate_4", this.getCompetence().get(3).getCompetenceName(), paragraph);
+		}
 
 		// Languages
-		//Foreign key missing
 		//Method get getLanguageLevel also missing
-//		if (paragraphText.contains("NiveauLanguage_1")) {
-//			replaceTextInParagraph("NiveauLanguage_1", this.getLanguage().get(0).getLanguageType()+": ", paragraph);
-//		}
-//		if (paragraphText.contains("NiveauLanguage_2")) {
-//			replaceTextInParagraph("NiveauLanguage_2", this.getLanguage().get(1).getLanguageType()+": ", paragraph);
-//		}
-//		if (paragraphText.contains("NiveauLanguage_3")) {
-//			replaceTextInParagraph("NiveauLanguage_3", this.getLanguage().get(2).getLanguageType()+": ", paragraph);
-//		}
-//		if (paragraphText.contains("NiveauLanguage_4")) {
-//			replaceTextInParagraph("NiveauLanguage_4", this.getLanguage().get(3).getLanguageType()+": ", paragraph);
-//		}
+		if (paragraphText.contains("NiveauLanguage_1")) {
+			replaceTextInParagraph("NiveauLanguage_1", this.getLanguage().get(0).getLanguageType()+": "+this.getLanguage().get(0).getLanguageLevel(), paragraph);
+		}
+		if (paragraphText.contains("NiveauLanguage_2")) {
+			replaceTextInParagraph("NiveauLanguage_2", this.getLanguage().get(1).getLanguageType()+": "+this.getLanguage().get(1).getLanguageLevel(), paragraph);
+		}
+		if (paragraphText.contains("NiveauLanguage_3")) {
+			replaceTextInParagraph("NiveauLanguage_3", this.getLanguage().get(2).getLanguageType()+": "+this.getLanguage().get(2).getLanguageLevel(), paragraph);
+		}
+		if (paragraphText.contains("NiveauLanguage_4")) {
+			replaceTextInParagraph("NiveauLanguage_4", this.getLanguage().get(3).getLanguageType()+": "+this.getLanguage().get(3).getLanguageLevel(), paragraph);
+		}
 
 		// Interests and Hobbies
-		//Foreign Keys missing
-//		if (paragraphText.contains("Interest_1")) {
-//
-//		}
-//		if (paragraphText.contains("Interest_2")) {
-//
-//		}
+		if (paragraphText.contains("Interest_1")) {
+			replaceTextInParagraph("Interest_1", this.getInterest().get(0).getInterestName(), paragraph);
+		}
+		if (paragraphText.contains("Interest_2")) {
+			replaceTextInParagraph("Interest_2", this.getInterest().get(1).getInterestName(), paragraph);
+		}
 //		if (paragraphText.contains("Interest_3")) {
-//
+//			replaceTextInParagraph("Interest_3", this.getInterest().get(2).getInterestName(), paragraph);
 //		}
 //		if (paragraphText.contains("Interest_4")) {
-//
+//			replaceTextInParagraph("Interest_4", this.getInterest().get(3).getInterestName(), paragraph);
 //		}
 	}
 
