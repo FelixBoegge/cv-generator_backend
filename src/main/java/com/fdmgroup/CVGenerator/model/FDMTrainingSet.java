@@ -38,6 +38,15 @@ public enum FDMTrainingSet
 		return skillList;
 	}
 
+	public static FDMTrainingSet getFDMTrainingForStream(Stream stream) {
+		if (Stream.TECHNICAL.equals(stream)) {
+			return TECHNICAL_TRAINING;
+		} else if (Stream.BUSINESS.equals(stream)) {
+			return BUSINESS_TRAINING;
+		}
+		return null;
+	}
+
 }
 
 

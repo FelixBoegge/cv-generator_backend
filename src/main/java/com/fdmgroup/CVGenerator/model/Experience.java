@@ -38,7 +38,8 @@ public class Experience {
 	
 	@NotBlank(message = "Please provide a position for the box with experience.")
 	@Size(min = 2, max = 80, message = "Position must have 2-80 characters.")
-	private String position;
+	@Column(name = "job_title")
+	private String jobTitle;
 	
 	@Column(name = "start_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
@@ -47,10 +48,6 @@ public class Experience {
 	@Column(name = "end_date", nullable = false)
 	@NotNull(message = "Start date cannot be null.")
 	private String endDate;
-	
-//	@NotBlank(message = "Please provide a description.")
-//	@Size(min = 2, max = 250, message = "Description must have 2-250 characters.")
-//	private String description;
 	
 	@ElementCollection(targetClass = String.class)
 	@CollectionTable(name = "position_features", joinColumns = @JoinColumn(name = "experience_id"))
@@ -69,9 +66,9 @@ public class Experience {
 	
 	public Experience() {}
 	
-	public Experience(String position, String startDate, String endDate, List<String> positionsFeatures,
+	public Experience(String jobTitle, String startDate, String endDate, List<String> positionsFeatures,
 			String companyName, String companyPlace) {
-		this.position = position;
+		this.jobTitle = jobTitle;
 		this.startDate = startDate;
 		this.endDate = endDate;
 		this.positionsFeatures = positionsFeatures;
@@ -88,11 +85,11 @@ public class Experience {
 	}
 
 	public String getPosition() {
-		return position;
+		return jobTitle;
 	}
 
 	public void setPosition(String position) {
-		this.position = position;
+		this.jobTitle = position;
 	}
 
 	public String getStartDate() {
