@@ -128,12 +128,12 @@ public class Education {
 		this.universityName = universityName;
 	}
 
-	public String getStudyPlace() {
+	public String getUniversityPlace() {
 		return universityPlace;
 	}
 
-	public void setStudyPlace(String studyPlace) {
-		this.universityPlace = studyPlace;
+	public void setUniversityPlace(String universityPlace) {
+		this.universityPlace = universityPlace;
 	}
 
 	public String getStartDate() {
@@ -152,20 +152,20 @@ public class Education {
 		this.endDate = endDate;
 	}
 
-	public String getDegreeThesis() {
+	public String getThesisTitle() {
 		return thesisTitle;
 	}
 
-	public void setDegreeThesis(String degreeThesis) {
-		this.thesisTitle = degreeThesis;
+	public void setThesisTitle(String thesisTitle) {
+		this.thesisTitle = thesisTitle;
 	}
 
-	public List<String> getMainCourses() {
+	public List<String> getKeyModules() {
 		return keyModules;
 	}
 
-	public void setMainCourses(List<String> mainCourses) {
-		this.keyModules = mainCourses;
+	public void setKeyModules(List<String> keyModules) {
+		this.keyModules = keyModules;
 	}
 
 }

@@ -182,7 +182,7 @@ public class CVTemplate {
 
 		// Experience
 		if (paragraphText.contains("ExperienceTitle_1")) {
-			replaceTextInParagraph("ExperienceTitle_1", this.getExperience().get(0).getPosition(), paragraph);
+			replaceTextInParagraph("ExperienceTitle_1", this.getExperience().get(0).getJobTitle(), paragraph);
 		}
 
 		if (paragraphText.contains("Company_1")) {
@@ -275,7 +275,7 @@ public class CVTemplate {
 		}
 
 		if (paragraphText.contains("Location_1")) {
-			replaceTextInParagraph("Location_1", this.getEducation().get(0).getStudyPlace(), paragraph);
+			replaceTextInParagraph("Location_1", this.getEducation().get(0).getUniversityPlace(), paragraph);
 		}
 
 		if (paragraphText.contains("EducationDate_1")) {
@@ -283,15 +283,15 @@ public class CVTemplate {
 		}
 
 		if (paragraphText.contains("Education_1_1")) {
-			replaceTextInParagraph("Education_1_1", this.getEducation().get(0).getDegreeThesis(), paragraph);
+			replaceTextInParagraph("Education_1_1", this.getEducation().get(0).getThesisTitle(), paragraph);
 		}
 
 		if (paragraphText.contains("Education_1_2")) {
-			replaceTextInParagraph("Education_1_2", this.getEducation().get(0).getMainCourses().get(0), paragraph);
+			replaceTextInParagraph("Education_1_2", this.getEducation().get(0).getKeyModules().get(0), paragraph);
 		}
 
 		if (paragraphText.contains("Education_1_3")) {
-			replaceTextInParagraph("Education_1_3", this.getEducation().get(0).getMainCourses().get(1), paragraph);
+			replaceTextInParagraph("Education_1_3", this.getEducation().get(0).getKeyModules().get(1), paragraph);
 		}
 
 		if (paragraphText.contains("EducationTitle_2")) {

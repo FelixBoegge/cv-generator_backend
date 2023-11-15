@@ -27,7 +27,6 @@ public class Experience {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "experiencegen")
 	@SequenceGenerator(name = "experiencegen", sequenceName = "experience_id_seq", allocationSize = 1)
-	
 	@Column(name = "experience_id")
 	private int id;
 	
@@ -36,7 +35,7 @@ public class Experience {
 	@JsonBackReference
 	private CVTemplate cvTemplate;
 	
-	@NotBlank(message = "Please provide a position for the box with experience.")
+	@NotBlank(message = "Please provide a job title.")
 	@Size(min = 2, max = 80, message = "Position must have 2-80 characters.")
 	@Column(name = "job_title")
 	private String jobTitle;
@@ -84,12 +83,12 @@ public class Experience {
 		this.id = id;
 	}
 
-	public String getPosition() {
+	public String getJobTitle() {
 		return jobTitle;
 	}
 
-	public void setPosition(String position) {
-		this.jobTitle = position;
+	public void setJobTitle(String jobTitle) {
+		this.jobTitle = jobTitle;
 	}
 
 	public String getStartDate() {
