@@ -63,7 +63,7 @@ public class Education {
 	@NotNull(message = "Start date cannot be null.")
 	private String endDate;
 
-	@NotBlank(message = "Please provide a degree thesis.")
+	@NotBlank(message = "Please provide thesis title.")
 	@Size(min = 2, max = 200, message = "Degree thesis must have 2-200 characters.")
 	@Column(name = "thesis_title", nullable = false)
 	private String thesisTitle;
