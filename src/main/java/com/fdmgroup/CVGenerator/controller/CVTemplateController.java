@@ -1,5 +1,6 @@
 package com.fdmgroup.CVGenerator.controller;
 
+import java.io.IOException;
 import java.net.URI;
 import java.util.List;
 
@@ -89,6 +90,22 @@ public class CVTemplateController {
 		service.deleteCVTemplate(id);
 		return ResponseEntity
 				.status(HttpStatus.OK)
+				.build();
+	}
+	
+	@GetMapping("/CreateFile/{id}")
+	public ResponseEntity<CVTemplate> createWordFile(@PathVariable int id) throws IOException {
+		CVTemplate CVTemplate = service.getCVTemplateById(id);
+		if (CVTemplate != null) {
+			
+			CVTemplate.generateWord();
+			
+			return ResponseEntity
+					.status(HttpStatus.OK)
+					.body(CVTemplate);
+		}
+		return ResponseEntity
+				.status(HttpStatus.NOT_FOUND)
 				.build();
 	}
 
