@@ -383,10 +383,14 @@ public class CVTemplate {
 			}
 			XWPFRun newRun = paragraph.createRun();
 			newRun.setText(updatedParagraphText);
-
+			if(key.matches("EducationDate_\\d") || key.matches("ExperienceDate_\\d") || key.matches("Firstname") 
+					|| key.matches("Lastname") || key.matches("ExperienceTitle_\\d") || key.matches("EducationTitle_\\d")) {
+				newRun.setBold(true);
+			}
+			
 		}
 	}
-
+	
 	public void generatePDF() {
 	}
 
