@@ -159,6 +159,13 @@ public class CVTemplate {
 	}
 
 	private void checkParagraphForAction(XWPFParagraph paragraph) {
+		
+		int experiencesSize = this.getExperience().size();
+		int educationSize = this.getEducation().size();
+		int competencesSize = this.getCompetence().size();
+		int certificatesSize = this.getCertificate().size();
+		int languagesSize = this.getLanguage().size();
+		int interestSize = this.getInterest().size();
 
 		String paragraphText = paragraph.getText();
 
@@ -180,8 +187,8 @@ public class CVTemplate {
 			replaceTextInParagraph("Company_1", this.getExperience().get(0).getCompanyName(), paragraph);
 		}
 
-		if (paragraphText.contains("Location_1")) {
-			replaceTextInParagraph("Location_1", this.getExperience().get(0).getCompanyPlace(), paragraph);
+		if (paragraphText.contains("ExperienceLocation_1")) {
+			replaceTextInParagraph("ExperienceLocation_1", this.getExperience().get(0).getCompanyPlace(), paragraph);
 		}
 
 		if (paragraphText.contains("ExperienceDate_1")) {
@@ -189,189 +196,366 @@ public class CVTemplate {
 		}
 
 		if (paragraphText.contains("Experience_1_1")) {
-			replaceTextInParagraph("Experience_1_1", this.getExperience().get(0).getPositionsFeatures().get(0), paragraph);
+			if(this.getExperience().get(0).getPositionsFeatures().size()>=1) {
+				replaceTextInParagraph("Experience_1_1", this.getExperience().get(0).getPositionsFeatures().get(0), paragraph);
+			}else {
+				replaceTextInParagraph("Experience_1_1", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Experience_1_2")) {
-			replaceTextInParagraph("Experience_1_2", this.getExperience().get(0).getPositionsFeatures().get(1), paragraph);
+			if(this.getExperience().get(0).getPositionsFeatures().size()>=2) {
+				replaceTextInParagraph("Experience_1_2", this.getExperience().get(0).getPositionsFeatures().get(1), paragraph);
+			}else {
+				replaceTextInParagraph("Experience_1_2", "", paragraph);
+			}
 		}
 
-//		if (paragraphText.contains("Experience_1_3")) {
-//			replaceTextInParagraph("Experience_1_3", this.getExperience().get(0).getPositionsFeatures().get(2), paragraph);
-//		}
-//
-//		if (paragraphText.contains("ExperienceTitle_2")) {
-//			replaceTextInParagraph("ExperienceTitle_2", this.getExperience().get(1).getPosition(), paragraph);
-//		}
-//
-//		if (paragraphText.contains("Company_2")) {
-//			replaceTextInParagraph("Company_2", this.getExperience().get(1).getCompanyName(), paragraph);
-//		}
-//
-//		if (paragraphText.contains("Location_2")) {
-//			replaceTextInParagraph("Location_2", this.getExperience().get(1).getCompanyPlace(), paragraph);
-//		}
-//
-//		if (paragraphText.contains("ExperienceDate_2")) {
-//			replaceTextInParagraph("ExperienceDate_1", this.getExperience().get(1).getStartDate()+"-"+this.getExperience().get(1).getEndDate(), paragraph);
-//		}
-//
-//		if (paragraphText.contains("Experience_2_1")) {
-//			replaceTextInParagraph("Experience_2_1", this.getExperience().get(1).getPositionsFeatures().get(0), paragraph);
-//		}
-//
-//		if (paragraphText.contains("Experience_2_2")) {
-//			replaceTextInParagraph("Experience_2_2", this.getExperience().get(1).getPositionsFeatures().get(1), paragraph);
-//		}
-//
-//		if (paragraphText.contains("Experience_2_3")) {
-//			replaceTextInParagraph("Experience_2_3", this.getExperience().get(1).getPositionsFeatures().get(2), paragraph);
-//		}
+		if (paragraphText.contains("Experience_1_3")) {
+			if(this.getExperience().get(0).getPositionsFeatures().size()>=3) {
+				replaceTextInParagraph("Experience_1_3", this.getExperience().get(0).getPositionsFeatures().get(2), paragraph);
+			}else {
+				replaceTextInParagraph("Experience_1_3", "", paragraph);
+			}
+		}
+
+		if (paragraphText.contains("ExperienceTitle_2")) {
+			if(experiencesSize>=2) {
+				replaceTextInParagraph("ExperienceTitle_2", this.getExperience().get(1).getJobTitle(), paragraph);
+			}else {
+				replaceTextInParagraph("ExperienceTitle_2", "", paragraph);
+			}
+		}
+
+		if (paragraphText.contains("Company_2")) {
+			if(experiencesSize>=2) {
+				replaceTextInParagraph("Company_2", this.getExperience().get(1).getCompanyName(), paragraph);
+			}else {
+				replaceTextInParagraph("Company_2", "", paragraph);
+			}
+		}
+
+		if (paragraphText.contains("ExperienceLocation_2")) {
+			if(experiencesSize>=2) {
+				replaceTextInParagraph("ExperienceLocation_2", this.getExperience().get(1).getCompanyPlace(), paragraph);
+			}else {
+				replaceTextInParagraph("ExperienceLocation_2", "", paragraph);
+			}
+		}
+
+		if (paragraphText.contains("ExperienceDate_2")) {
+			if(experiencesSize>=2) {
+				replaceTextInParagraph("ExperienceDate_2", this.getExperience().get(1).getStartDate()+"-"+this.getExperience().get(1).getEndDate(), paragraph);
+			}else {
+				replaceTextInParagraph("ExperienceDate_2", "", paragraph);
+			}
+		}
+
+		if (paragraphText.contains("Experience_2_1")) {
+			if(experiencesSize>=2 && this.getExperience().get(1).getPositionsFeatures().size()>=1) {
+				replaceTextInParagraph("Experience_2_1", this.getExperience().get(1).getPositionsFeatures().get(0), paragraph);
+			}else {
+				replaceTextInParagraph("Experience_2_1", "", paragraph);
+			}
+		}
+
+		if (paragraphText.contains("Experience_2_2")) {
+			if(experiencesSize>=2 && this.getExperience().get(1).getPositionsFeatures().size()>=2) {
+				replaceTextInParagraph("Experience_2_2", this.getExperience().get(1).getPositionsFeatures().get(1), paragraph);
+			}else {
+				replaceTextInParagraph("Experience_2_2", "", paragraph);
+			}
+		}
+
+		if (paragraphText.contains("Experience_2_3")) {
+			if(experiencesSize>=2 && this.getExperience().get(1).getPositionsFeatures().size()>=3) {
+				replaceTextInParagraph("Experience_2_3", this.getExperience().get(1).getPositionsFeatures().get(2), paragraph);
+			}else {
+				replaceTextInParagraph("Experience_2_3", "", paragraph);
+			}
+		}
 
 		if (paragraphText.contains("ExperienceTitle_3")) {
-
+			if(experiencesSize>=3) {
+				replaceTextInParagraph("ExperienceTitle_3", this.getExperience().get(2).getJobTitle(), paragraph);
+			}else {
+				replaceTextInParagraph("ExperienceTitle_3", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Company_3")) {
-
+			if(experiencesSize>=3) {
+				replaceTextInParagraph("Company_3", this.getExperience().get(2).getCompanyName(), paragraph);
+			}else {
+				replaceTextInParagraph("Company_3", "", paragraph);
+			}
 		}
 
-		if (paragraphText.contains("Location_3")) {
-
+		if (paragraphText.contains("ExperienceLocation_3")) {
+			if(experiencesSize>=3) {
+				replaceTextInParagraph("ExperienceLocation_3", this.getExperience().get(2).getCompanyPlace(), paragraph);
+			}else {
+				replaceTextInParagraph("ExperienceLocation_3", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("ExperienceDate_3")) {
-
+			if(experiencesSize>=3) {
+				replaceTextInParagraph("ExperienceDate_3", this.getExperience().get(2).getStartDate()+"-"+this.getExperience().get(2).getEndDate(), paragraph);
+			}else {
+				replaceTextInParagraph("ExperienceDate_3", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Experience_3_1")) {
-
+			if(experiencesSize>=3  && this.getExperience().get(2).getPositionsFeatures().size()>=1) {
+				replaceTextInParagraph("Experience_3_1", this.getExperience().get(2).getPositionsFeatures().get(0), paragraph);
+			}else {
+				replaceTextInParagraph("Experience_3_1", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Experience_3_2")) {
-
+			if(experiencesSize>=3 && this.getExperience().get(2).getPositionsFeatures().size()>=2) {
+				replaceTextInParagraph("Experience_3_2", this.getExperience().get(2).getPositionsFeatures().get(1), paragraph);
+			}else {
+				replaceTextInParagraph("Experience_3_2", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Experience_3_3")) {
-
+			if(experiencesSize>=3 && this.getExperience().get(2).getPositionsFeatures().size()>=3) {
+				replaceTextInParagraph("Experience_3_3", this.getExperience().get(2).getPositionsFeatures().get(2), paragraph);
+			}else {
+				replaceTextInParagraph("Experience_3_3", "", paragraph);
+			}
 		}
 
 		// Education
 		if (paragraphText.contains("EducationTitle_1")) {
-			replaceTextInParagraph("EducationTitle_1", this.getEducation().get(0).getStudyTitle(), paragraph);
+			if(educationSize>0) {
+				replaceTextInParagraph("EducationTitle_1", this.getEducation().get(0).getStudyTitle(), paragraph);
+			}
 		}
 
 		if (paragraphText.contains("University_1")) {
-			replaceTextInParagraph("University_1", this.getEducation().get(0).getUniversityName(), paragraph);
+			if(educationSize>0) {
+				replaceTextInParagraph("University_1", this.getEducation().get(0).getUniversityName(), paragraph);
+			}
 		}
 
-		if (paragraphText.contains("Location_1")) {
-			replaceTextInParagraph("Location_1", this.getEducation().get(0).getUniversityPlace(), paragraph);
+		if (paragraphText.contains("EducationLocation_1")) {
+			if(educationSize>0) {
+				replaceTextInParagraph("EducationLocation_1", this.getEducation().get(0).getUniversityPlace(), paragraph);
+			}
 		}
 
 		if (paragraphText.contains("EducationDate_1")) {
-			replaceTextInParagraph("EducationDate_1", this.getEducation().get(0).getStartDate()+"-"+this.getEducation().get(0).getEndDate(), paragraph);
+			if(educationSize>0) {
+				replaceTextInParagraph("EducationDate_1", this.getEducation().get(0).getStartDate()+"-"+this.getEducation().get(0).getEndDate(), paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Education_1_1")) {
-			replaceTextInParagraph("Education_1_1", this.getEducation().get(0).getThesisTitle(), paragraph);
+			if(educationSize>0) {
+				replaceTextInParagraph("Education_1_1", this.getEducation().get(0).getThesisTitle(), paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Education_1_2")) {
-			replaceTextInParagraph("Education_1_2", this.getEducation().get(0).getKeyModules().get(0), paragraph);
+			if(educationSize>0 && this.getEducation().get(0).getKeyModules().size()>=1) {
+				replaceTextInParagraph("Education_1_2", this.getEducation().get(0).getKeyModules().get(0), paragraph);
+			}else {
+				replaceTextInParagraph("Education_1_2", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Education_1_3")) {
-			replaceTextInParagraph("Education_1_3", this.getEducation().get(0).getKeyModules().get(1), paragraph);
+			if(educationSize>0 && this.getEducation().get(0).getKeyModules().size()>=2) {
+				replaceTextInParagraph("Education_1_3", this.getEducation().get(0).getKeyModules().get(1), paragraph);
+			}else {
+				replaceTextInParagraph("Education_1_3", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("EducationTitle_2")) {
-
+			if(educationSize>=2) {
+				replaceTextInParagraph("EducationTitle_2", this.getEducation().get(1).getStudyTitle(), paragraph);
+			}else {
+				replaceTextInParagraph("EducationTitle_2", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("University_2")) {
-
+			if(educationSize>=2) {
+				replaceTextInParagraph("University_2", this.getEducation().get(0).getUniversityName(), paragraph);
+			}else {
+				replaceTextInParagraph("University_2", "", paragraph);
+			}
 		}
 
-		if (paragraphText.contains("Location_2")) {
-
+		if (paragraphText.contains("EducationLocation_2")) {
+			if(educationSize>=2) {
+				replaceTextInParagraph("EducationLocation_2", this.getEducation().get(0).getUniversityPlace(), paragraph);
+			}else {
+				replaceTextInParagraph("EducationLocation_2", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("EducationDate_2")) {
-
+			if(educationSize>=2) {
+				replaceTextInParagraph("EducationDate_2", this.getEducation().get(1).getStartDate()+"-"+this.getEducation().get(1).getEndDate(), paragraph);
+			}else {
+				replaceTextInParagraph("EducationDate_2", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Education_2_1")) {
-
+			if(educationSize>=2) {
+				replaceTextInParagraph("Education_2_1", this.getEducation().get(1).getThesisTitle(), paragraph);
+			}else {
+				replaceTextInParagraph("Education_2_1", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Education_2_2")) {
-
+			if(educationSize>=2  && this.getEducation().get(1).getKeyModules().size()>=1) {
+				replaceTextInParagraph("Education_2_2", this.getEducation().get(1).getKeyModules().get(0), paragraph);
+			}else {
+				replaceTextInParagraph("Education_2_2", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Education_2_3")) {
-
+			if(educationSize>=2 && this.getEducation().get(1).getKeyModules().size()>=2) {
+				replaceTextInParagraph("Education_2_3", this.getEducation().get(1).getKeyModules().get(1), paragraph);
+			}else {
+				replaceTextInParagraph("Education_2_3", "", paragraph);
+			}
 		}
 
 		// Compentences
 		if (paragraphText.contains("Competence_1")) {
-			replaceTextInParagraph("Competence_1", this.getCompetence().get(0).getCompetenceName(), paragraph);
+			if(competencesSize>=1) {
+				replaceTextInParagraph("Competence_1", this.getCompetence().get(0).getCompetenceName(), paragraph);
+			}else {
+				replaceTextInParagraph("Competence_1", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Competence_2")) {
-			replaceTextInParagraph("Competence_2", this.getCompetence().get(1).getCompetenceName(), paragraph);
+			if(competencesSize>=2) {
+				replaceTextInParagraph("Competence_2", this.getCompetence().get(1).getCompetenceName(), paragraph);
+			}else {
+				replaceTextInParagraph("Competence_2", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Competence_3")) {
-			replaceTextInParagraph("Competence_3", this.getCompetence().get(2).getCompetenceName(), paragraph);
+			if(competencesSize>=3) {
+				replaceTextInParagraph("Competence_3", this.getCompetence().get(2).getCompetenceName(), paragraph);
+			}else {
+				replaceTextInParagraph("Competence_3", "", paragraph);
+			}
 		}
 
 		if (paragraphText.contains("Competence_4")) {
-			replaceTextInParagraph("Competence_4", this.getCompetence().get(3).getCompetenceName(), paragraph);
+			if(competencesSize>=4) {
+				replaceTextInParagraph("Competence_4", this.getCompetence().get(3).getCompetenceName(), paragraph);
+			}else {
+				replaceTextInParagraph("Competence_4", "", paragraph);
+			}
 		}
 
 		// Certificates
 		if (paragraphText.contains("Certificate_1")) {
-			replaceTextInParagraph("Certificate_1", this.getCertificate().get(0).getCertificateName(), paragraph);
+			if(certificatesSize>=1) {
+				replaceTextInParagraph("Certificate_1", this.getCertificate().get(0).getCertificateName(), paragraph);
+			}else {
+				replaceTextInParagraph("Certificate_1", "", paragraph);
+			}
 		}
 		if (paragraphText.contains("Certificate_2")) {
-			replaceTextInParagraph("Certificate_2", this.getCompetence().get(1).getCompetenceName(), paragraph);
+			if(certificatesSize>=2) {
+				replaceTextInParagraph("Certificate_2", this.getCompetence().get(1).getCompetenceName(), paragraph);
+			}else {
+				replaceTextInParagraph("Certificate_2", "", paragraph);
+			}
 		}
 		if (paragraphText.contains("Certificate_3")) {
-			replaceTextInParagraph("Certificate_3", this.getCompetence().get(2).getCompetenceName(), paragraph);
+			if(certificatesSize>=3) {
+				replaceTextInParagraph("Certificate_3", this.getCompetence().get(2).getCompetenceName(), paragraph);
+			}else {
+				replaceTextInParagraph("Certificate_3", "", paragraph);
+			}
 		}
 		if (paragraphText.contains("Certificate_4")) {
-			replaceTextInParagraph("Certificate_4", this.getCompetence().get(3).getCompetenceName(), paragraph);
+			if(certificatesSize>=4) {
+				replaceTextInParagraph("Certificate_4", this.getCompetence().get(3).getCompetenceName(), paragraph);
+			}else {
+				replaceTextInParagraph("Certificate_4", "", paragraph);
+			}
 		}
 
 		// Languages
-		//Method get getLanguageLevel also missing
 		if (paragraphText.contains("NiveauLanguage_1")) {
-			replaceTextInParagraph("NiveauLanguage_1", this.getLanguage().get(0).getLanguageType()+": "+this.getLanguage().get(0).getLanguageLevel(), paragraph);
+			if(languagesSize>=1) {
+				replaceTextInParagraph("NiveauLanguage_1", this.getLanguage().get(0).getLanguageType()+": "+this.getLanguage().get(0).getLanguageLevel(), paragraph);
+			}else {
+				replaceTextInParagraph("NiveauLanguage_1", "", paragraph);
+			}
 		}
 		if (paragraphText.contains("NiveauLanguage_2")) {
-			replaceTextInParagraph("NiveauLanguage_2", this.getLanguage().get(1).getLanguageType()+": "+this.getLanguage().get(1).getLanguageLevel(), paragraph);
+			if(languagesSize>=2) {
+				replaceTextInParagraph("NiveauLanguage_2", this.getLanguage().get(1).getLanguageType()+": "+this.getLanguage().get(1).getLanguageLevel(), paragraph);
+			}else {
+				replaceTextInParagraph("NiveauLanguage_2", "", paragraph);
+			}
 		}
 		if (paragraphText.contains("NiveauLanguage_3")) {
-			replaceTextInParagraph("NiveauLanguage_3", this.getLanguage().get(2).getLanguageType()+": "+this.getLanguage().get(2).getLanguageLevel(), paragraph);
+			if(languagesSize>=3) {
+				replaceTextInParagraph("NiveauLanguage_3", this.getLanguage().get(2).getLanguageType()+": "+this.getLanguage().get(2).getLanguageLevel(), paragraph);
+			}else {
+				replaceTextInParagraph("NiveauLanguage_3", "", paragraph);
+			}
 		}
 		if (paragraphText.contains("NiveauLanguage_4")) {
-			replaceTextInParagraph("NiveauLanguage_4", this.getLanguage().get(3).getLanguageType()+": "+this.getLanguage().get(3).getLanguageLevel(), paragraph);
+			if(languagesSize>=4) {
+				replaceTextInParagraph("NiveauLanguage_4", this.getLanguage().get(3).getLanguageType()+": "+this.getLanguage().get(3).getLanguageLevel(), paragraph);
+			}else {
+				replaceTextInParagraph("NiveauLanguage_4", "", paragraph);
+			}
 		}
 
-		// Interests and Hobbies
+		// Interests
 		if (paragraphText.contains("Interest_1")) {
-			replaceTextInParagraph("Interest_1", this.getInterest().get(0).getInterestName(), paragraph);
+			if(interestSize>=1) {
+				replaceTextInParagraph("Interest_1", this.getInterest().get(0).getInterestName(), paragraph);
+			}else {
+				replaceTextInParagraph("Interest_1", "", paragraph);
+			}
 		}
 		if (paragraphText.contains("Interest_2")) {
-			replaceTextInParagraph("Interest_2", this.getInterest().get(1).getInterestName(), paragraph);
+			if(interestSize>=2) {
+				replaceTextInParagraph("Interest_2", this.getInterest().get(1).getInterestName(), paragraph);
+			}else {
+				replaceTextInParagraph("Interest_2", "", paragraph);
+			}
 		}
-//		if (paragraphText.contains("Interest_3")) {
-//			replaceTextInParagraph("Interest_3", this.getInterest().get(2).getInterestName(), paragraph);
-//		}
-//		if (paragraphText.contains("Interest_4")) {
-//			replaceTextInParagraph("Interest_4", this.getInterest().get(3).getInterestName(), paragraph);
-//		}
+		if (paragraphText.contains("Interest_3")) {
+			if(interestSize>=3) {
+				replaceTextInParagraph("Interest_3", this.getInterest().get(2).getInterestName(), paragraph);
+			}else {
+				replaceTextInParagraph("Interest_3", "", paragraph);
+			}
+		}
+		if (paragraphText.contains("Interest_4")) {
+			if(interestSize>=4) {
+				replaceTextInParagraph("Interest_4", this.getInterest().get(3).getInterestName(), paragraph);
+			}else {
+				replaceTextInParagraph("Interest_4", "", paragraph);
+			}
+		}
 	}
 
 	private void replaceTextInParagraph(String key, String content, XWPFParagraph paragraph) {
