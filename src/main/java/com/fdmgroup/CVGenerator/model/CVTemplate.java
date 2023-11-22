@@ -335,30 +335,40 @@ public class CVTemplate {
 		if (paragraphText.contains("EducationTitle_1")) {
 			if(educationSize>0) {
 				replaceTextInParagraph("EducationTitle_1", this.getEducation().get(0).getStudyTitle(), paragraph);
+			}else {
+				replaceTextInParagraph("EducationTitle_1", "", paragraph);
 			}
 		}
 
 		if (paragraphText.contains("University_1")) {
 			if(educationSize>0) {
 				replaceTextInParagraph("University_1", this.getEducation().get(0).getUniversityName(), paragraph);
+			}else {
+				replaceTextInParagraph("University_1", "", paragraph);
 			}
 		}
 
 		if (paragraphText.contains("EducationLocation_1")) {
 			if(educationSize>0) {
 				replaceTextInParagraph("EducationLocation_1", this.getEducation().get(0).getUniversityPlace(), paragraph);
+			}else {
+				replaceTextInParagraph("EducationLocation_1", "", paragraph);
 			}
 		}
 
 		if (paragraphText.contains("EducationDate_1")) {
 			if(educationSize>0) {
 				replaceTextInParagraph("EducationDate_1", this.getEducation().get(0).getStartDate()+"-"+this.getEducation().get(0).getEndDate(), paragraph);
+			}else {
+				replaceTextInParagraph("EducationDate_1", "", paragraph);
 			}
 		}
 
 		if (paragraphText.contains("Education_1_1")) {
 			if(educationSize>0) {
 				replaceTextInParagraph("Education_1_1", this.getEducation().get(0).getThesisTitle(), paragraph);
+			}else {
+				replaceTextInParagraph("EducationDate_1", "", paragraph);
 			}
 		}
 
