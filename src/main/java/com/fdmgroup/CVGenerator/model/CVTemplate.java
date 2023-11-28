@@ -4,6 +4,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.List;
 
 import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
@@ -131,11 +133,10 @@ public class CVTemplate {
 		String filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
 				.getPath();
 
-		// The Path to the fileoutput is not correctly implemented yet and is an
-		// absolute path.
-		// You probably want to change that to a working location on your machine
-		// because this is were the CV will be placed.
-		File fileOutput = new File("D:\\technical_CV" + this.firstName + ".docx");
+		// fileOutput will create a new directory "CV" in your home directory if it not already exists.
+		// All generated CV will be put there.
+		Files.createDirectories(Paths.get(System.getProperty("user.home")+"\\CV"));
+		File fileOutput = new File(System.getProperty("user.home") + "\\CV\\CV_" + this.firstName + ".docx");
 		fileOutput.createNewFile();
 
 		try (FileInputStream inputStream = new FileInputStream(filePathInput)) {
