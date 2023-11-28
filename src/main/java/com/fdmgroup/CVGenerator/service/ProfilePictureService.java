@@ -19,17 +19,22 @@ public class ProfilePictureService {
         this.profilePictureRepo = profilePictureRepo;
     }
 
+	// // Method to save image using repository
     public ProfilePicture save(ProfilePicture profilePicture) {
         return profilePictureRepo.save(profilePicture);
     }
 	
+    // Method to delete image based on ID using repository
     public void deleteProfilePictureById(int id) {
         profilePictureRepo.deleteById(id);
     }
     
+    // Method to retrieve image based on ID using repository
     public ProfilePicture getProfilePictureById(int id) {
         Optional<ProfilePicture> profilePictureOptional = profilePictureRepo.getProfilePictureById(id);
         if (profilePictureOptional.isEmpty()) {
+        	
+        	// Throwing an exception if no image is found
             throw new ResourceNotFoundException("Profile picture not found with id: " + id);
         }
         return profilePictureOptional.get();

@@ -27,6 +27,7 @@ public class ProfilePicture {
 	    @Column(name = "picture_data", length = 2000000)
 	    @JsonIgnore
 	    private byte[] data;
+	    // Image data in the form of a byte array
 
 	    @OneToOne
 	    @JoinColumn(name = "CV_id")
@@ -35,6 +36,7 @@ public class ProfilePicture {
 	    
 	    @Column(name = "type")
 	    private String type;
+	    // Image type (e.g. image/jpeg, image/png)
 	    
 	    public ProfilePicture() {
 		}
