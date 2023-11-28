@@ -31,6 +31,7 @@ import org.springframework.http.MediaType;
 @CrossOrigin(origins = "http://localhost:3000")
 public class ProfilePictureController {
 	
+	// Dependency injection for ProfilePicture and CVTemplate services
 	private final ProfilePictureService profilePictureService;
 	private final CVTemplateService cvTemplateService;
 
@@ -39,16 +40,23 @@ public class ProfilePictureController {
         this.cvTemplateService = cvTemplateService;
     }
 	
+	// Endpoint for image upload, accepts image file and CV template ID
     @PostMapping("/upload/{cvTemplateId}")
-    public ResponseEntity<String> uploadPicture(@RequestParam("pictureFile") MultipartFile file,
+    public ResponseEntity<String> uploadPicture(@RequestParam("profilePicture") MultipartFile file,
     		@PathVariable("cvTemplateId") Integer cvTemplateId) {
         try {
+        	// Retrieve a resume template based on the submitted ID
             CVTemplate cvTemplate = cvTemplateService.getCVTemplateById(cvTemplateId);
             System.out.println("Original picture byte size - " + file.getBytes().length);
+            
+            // Create a ProfilePicture object from the uploaded file
             ProfilePicture profilePicture = new ProfilePicture(
                     file.getBytes(), cvTemplate, file.getContentType());
+            
+            // Save the image to the database using ProfilePictureService
             profilePicture = profilePictureService.save(profilePicture);     
             
+            // Return a success response with the ID of the saved image
             return ResponseEntity.status(HttpStatus.CREATED).body("Profile picture uploaded successfully with ID: " + profilePicture.getId());
         } catch (IOException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error uploading profile picture");
@@ -57,19 +65,27 @@ public class ProfilePictureController {
         }
     }
     
+    // Endpoint to retrieve image as binary data based on image ID
     @GetMapping(value = "/getAsProfilePicture/{profilePictureId}", produces = { MediaType.IMAGE_JPEG_VALUE, MediaType.IMAGE_PNG_VALUE })
     public ResponseEntity<byte[]> getProfilePicture(@PathVariable("profilePictureId") Integer profilePictureId) throws IOException {
         try {
+        	
+        	// Retrieve a ProfilePicture object based on the uploaded ID
             ProfilePicture profilePicture = profilePictureService.getProfilePictureById(profilePictureId);
+            
+            // Return a response with the image data and the appropriate type
             return ResponseEntity.ok().contentType(getMediaType(profilePicture.getType())).body(profilePicture.getData());
         } catch (ResourceNotFoundException e) {
             return ResponseEntity.notFound().build();
         }
     }
     
+    // Endpoint to delete image based on ID
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProfilePicture(@PathVariable int id) {
         try {
+        	
+        	// Delete image from database using ProfilePictureService
             profilePictureService.deleteProfilePictureById(id);
             return ResponseEntity.status(HttpStatus.OK).build();
         } catch (ResourceNotFoundException e) {
@@ -77,6 +93,7 @@ public class ProfilePictureController {
         }
     }
     
+    // Support method to determine MediaType from the ContentType of an image
     private MediaType getMediaType(String contentType) {
         switch (contentType.toLowerCase()) {
             case "image/jpeg":
