@@ -66,11 +66,6 @@ public class CVTemplate {
 	@Enumerated(EnumType.STRING)
 	private Stream stream;
 
-	@NotBlank(message = "provide a profile text")
-	@Size(min = 2, max = 1024, message = "Profile text must have 2-1024 characters")
-	@Column(name = "profile")
-	private String profileText;
-	
 //	@Lob
 //	@Column(name = "profile_picture")
 //	private byte[] profilePicture;
@@ -108,7 +103,7 @@ public class CVTemplate {
 	}
 
 	public CVTemplate(
-			String firstName, String lastName, Location location, Stream stream, String profileText,
+			String firstName, String lastName, Location location, Stream stream,
 			ProfilePicture profilePicture, List<Experience> experience, List<Education> education,
 			List<Competence> competence, List<Certificate> certificate, List<Language> language,
 			List<Interest> interest) {
@@ -116,7 +111,6 @@ public class CVTemplate {
 		this.lastName = lastName;
 		this.location = location;
 		this.stream = stream;
-		this.profileText = profileText;
 		this.profilePicture = profilePicture;
 		this.experience = experience;
 		this.education = education;
@@ -643,13 +637,6 @@ public class CVTemplate {
 		this.stream = stream;
 	}
 
-	public String getProfileText() {
-		return profileText;
-	}
-
-	public void setProfileText(String profileText) {
-		this.profileText = profileText;
-	}
 
 //	public byte[] getProfilePicture() {
 //		return profilePicture;

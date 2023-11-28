@@ -32,7 +32,7 @@ public class Interest {
 	private CVTemplate cvTemplate;
 
 	@NotBlank(message = "Please provide a interest name.")
-	@Size(min = 1, max = 12, message = "Interest must have 1-12 characters.")
+	@Size(min = 1, max = 64, message = "Interest must have 1-64 characters.")
 	@Column(name = "interest_name", nullable = false)
 	private String interestName;
 	
