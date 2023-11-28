@@ -22,11 +22,14 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Lob;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
@@ -68,10 +71,15 @@ public class CVTemplate {
 	@Column(name = "profile")
 	private String profileText;
 	
-	@Lob
-	@Column(name = "profile_picture")
-	private byte[] profilePicture;
-
+//	@Lob
+//	@Column(name = "profile_picture")
+//	private byte[] profilePicture;
+	
+	@OneToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "picture_profile_id")
+    @JsonManagedReference
+    private ProfilePicture profilePicture;
+	
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	@JsonManagedReference
 	private List<Experience> experience;
@@ -96,13 +104,12 @@ public class CVTemplate {
 	@JsonManagedReference
 	private List<Interest> interest;
 	
-	
 	public CVTemplate() {
 	}
 
 	public CVTemplate(
 			String firstName, String lastName, Location location, Stream stream, String profileText,
-			byte[] profilePicture, List<Experience> experience, List<Education> education,
+			ProfilePicture profilePicture, List<Experience> experience, List<Education> education,
 			List<Competence> competence, List<Certificate> certificate, List<Language> language,
 			List<Interest> interest) {
 		this.firstName = firstName;
@@ -620,8 +627,16 @@ public class CVTemplate {
 		this.location = location;
 	}
 
+	public void setProfilePicture(ProfilePicture profilePicture) {
+		this.profilePicture = profilePicture;
+	}
+
 	public Stream getStream() {
 		return stream;
+	}
+
+	public ProfilePicture getProfilePicture() {
+		return profilePicture;
 	}
 
 	public void setStream(Stream stream) {
@@ -636,13 +651,13 @@ public class CVTemplate {
 		this.profileText = profileText;
 	}
 
-	public byte[] getProfilePicture() {
-		return profilePicture;
-	}
-
-	public void setProfilePicture(byte[] profilePicture) {
-		this.profilePicture = profilePicture;
-	}
+//	public byte[] getProfilePicture() {
+//		return profilePicture;
+//	}
+//
+//	public void setProfilePicture(byte[] profilePicture) {
+//		this.profilePicture = profilePicture;
+//	}
 
 	public List<Experience> getExperience() {
 		return experience;
