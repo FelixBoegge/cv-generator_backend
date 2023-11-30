@@ -67,10 +67,6 @@ public class CVTemplate {
 	@Column(name = "stream", nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Stream stream;
-
-//	@Lob
-//	@Column(name = "profile_picture")
-//	private byte[] profilePicture;
 	
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "picture_profile_id")

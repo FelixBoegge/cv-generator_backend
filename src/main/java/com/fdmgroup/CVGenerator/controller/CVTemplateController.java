@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fdmgroup.CVGenerator.mapper.CVTemplateMapper;
 import com.fdmgroup.CVGenerator.model.CVTemplate;
 import com.fdmgroup.CVGenerator.service.CVTemplateService;
 
@@ -28,11 +29,14 @@ import jakarta.validation.Valid;
 @CrossOrigin(origins="http://localhost:3000")
 public class CVTemplateController {
 	
-	@Autowired
-	private CVTemplateService service;
+	@Autowired private CVTemplateService service;
+	@Autowired private CVTemplateMapper cvTemplateMapper;
+	
 
-	public CVTemplateController(CVTemplateService service) {
+	public CVTemplateController(CVTemplateService service, CVTemplateMapper cvTemplateMapper) {
+		super();
 		this.service = service;
+		this.cvTemplateMapper = cvTemplateMapper;
 	}
 
 	@GetMapping
@@ -57,21 +61,21 @@ public class CVTemplateController {
 
 	@PostMapping
 	public ResponseEntity<CVTemplate> addCVTemplate(@Valid @RequestBody CVTemplate CVTemplate) {
-		CVTemplate addedCVTemplate = service.addCVTemplate(CVTemplate);
-		if (addedCVTemplate != null) {
+		CVTemplate createdCVTemplate = service.addCVTemplate(CVTemplate);
+		if (createdCVTemplate != null) {
 			
 			try {
-				addedCVTemplate.generateWord();
+				createdCVTemplate.generateWord();
 			} catch (IOException e) {
 				return ResponseEntity
 						.status(HttpStatus.NOT_FOUND)
 						.build();
 			}
-			
+
 			URI location = ServletUriComponentsBuilder
 					.fromCurrentRequest()
 					.path("/{id}")
-					.buildAndExpand(addedCVTemplate.getId())
+					.buildAndExpand(createdCVTemplate.getId())
 					.toUri();
 			return ResponseEntity
 					.created(location)

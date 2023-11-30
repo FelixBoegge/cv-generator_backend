@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fdmgroup.CVGenerator.mapper.LanguageMapper;
 import com.fdmgroup.CVGenerator.model.Language;
 import com.fdmgroup.CVGenerator.service.LanguageService;
 
@@ -27,12 +28,15 @@ import jakarta.validation.Valid;
 public class LanguageController {
 
 	private final LanguageService languageService;
-    public LanguageController(LanguageService languageService) {
-        super();
-        this.languageService = languageService;
-    }
+	private final LanguageMapper languageMapper;
+	
+    
+    public LanguageController(LanguageService languageService, LanguageMapper languageMapper) {
+		this.languageService = languageService;
+		this.languageMapper = languageMapper;
+	}
 
-    @GetMapping
+	@GetMapping
 	public ResponseEntity<List<Language>> getLanguage() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
@@ -55,15 +59,15 @@ public class LanguageController {
     
     @PostMapping
     public ResponseEntity<Language> addLanguage(@Valid @RequestBody Language language) {
-    	languageService.addLanguage(language);
+    	Language createdLanguage = languageService.addLanguage(language);
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(language.getId())
+                .buildAndExpand(createdLanguage.getId())
                 .toUri();
         return ResponseEntity
                 .created(location)
-                .body(language);
+                .body(createdLanguage);
     }
     
     @PutMapping("/{id}")

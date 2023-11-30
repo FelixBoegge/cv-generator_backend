@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fdmgroup.CVGenerator.mapper.CertificateMapper;
 import com.fdmgroup.CVGenerator.model.Certificate;
 import com.fdmgroup.CVGenerator.service.CertificateService;
 
@@ -27,12 +28,15 @@ import jakarta.validation.Valid;
 public class CertificateController {
 
 	private final CertificateService certificateService;
-    public CertificateController(CertificateService certificateService) {
-        super();
-        this.certificateService = certificateService;
-    }
+	private final CertificateMapper certificateMapper;
+	
     
-    @GetMapping
+    public CertificateController(CertificateService certificateService, CertificateMapper certificateMapper) {
+		this.certificateService = certificateService;
+		this.certificateMapper = certificateMapper;
+	}
+
+	@GetMapping
 	public ResponseEntity<List<Certificate>> getCertificate() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
@@ -55,15 +59,15 @@ public class CertificateController {
     
     @PostMapping
     public ResponseEntity<Certificate> addCertificate(@Valid @RequestBody Certificate certificate) {
-    	certificateService.addCertificate(certificate);
+    	Certificate creadedCertificate = certificateService.addCertificate(certificate);
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(certificate.getId())
+                .buildAndExpand(creadedCertificate.getId())
                 .toUri();
         return ResponseEntity
                 .created(location)
-                .body(certificate);
+                .body(creadedCertificate);
     }
     
     @PutMapping("/{id}")
