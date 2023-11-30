@@ -59,6 +59,15 @@ public class CVTemplateController {
 	public ResponseEntity<CVTemplate> addCVTemplate(@Valid @RequestBody CVTemplate CVTemplate) {
 		CVTemplate addedCVTemplate = service.addCVTemplate(CVTemplate);
 		if (addedCVTemplate != null) {
+			
+			try {
+				addedCVTemplate.generateWord();
+			} catch (IOException e) {
+				return ResponseEntity
+						.status(HttpStatus.NOT_FOUND)
+						.build();
+			}
+			
 			URI location = ServletUriComponentsBuilder
 					.fromCurrentRequest()
 					.path("/{id}")
