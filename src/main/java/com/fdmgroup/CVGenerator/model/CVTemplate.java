@@ -136,15 +136,37 @@ public class CVTemplate {
 		try (FileInputStream inputStream = new FileInputStream(filePathInput)) {
 			XWPFDocument doc = new XWPFDocument(inputStream);
 
+			boolean rowShouldbreak = false;
+			
+			boolean bulletPointWasRemoved = false;
+			
 			for (XWPFTable tbl : doc.getTables()) {
-				for (XWPFTableRow row : tbl.getRows()) {
+				
+					stuff:
+					for (int i = 0; i < tbl.getRows().size(); i++) {
+					
+						XWPFTableRow row = tbl.getRows().get(i);
+						
+						
 					for (XWPFTableCell cell : row.getTableCells()) {
-						for (XWPFParagraph paragraph : cell.getParagraphs()) {
+							for (int j = 0; j < cell.getParagraphs().size(); j++) {
+								XWPFParagraph paragraph = cell.getParagraphs().get(j);
+							
 
-							checkParagraphForAction(paragraph);
-
+							rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak, bulletPointWasRemoved);
+							
+							if(bulletPointWasRemoved) {
+								j--;
+							}
+							
+							if(rowShouldbreak) {
+								rowShouldbreak = false;
+								i--;
+								continue stuff;
+							}
 						}
 					}
+					
 				}
 			}
 
@@ -160,7 +182,7 @@ public class CVTemplate {
 		}
 	}
 
-	private void checkParagraphForAction(XWPFParagraph paragraph) {
+	private boolean checkParagraphForAction(XWPFParagraph paragraph, XWPFTableCell cell, XWPFTableRow row, XWPFTable tbl, boolean rowShouldbreak, boolean bulletPointWasRemoved) {
 		
 		int experiencesSize = this.getExperience().size();
 		int educationSize = this.getEducation().size();
@@ -202,6 +224,9 @@ public class CVTemplate {
 				replaceTextInParagraph("Experience_1_1", this.getExperience().get(0).getPositionsFeatures().get(0), paragraph);
 			}else {
 				replaceTextInParagraph("Experience_1_1", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -209,7 +234,10 @@ public class CVTemplate {
 			if(this.getExperience().get(0).getPositionsFeatures().size()>=2) {
 				replaceTextInParagraph("Experience_1_2", this.getExperience().get(0).getPositionsFeatures().get(1), paragraph);
 			}else {
-				replaceTextInParagraph("Experience_1_2", "", paragraph);
+				//replaceTextInParagraph("Experience_1_2", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -217,7 +245,10 @@ public class CVTemplate {
 			if(this.getExperience().get(0).getPositionsFeatures().size()>=3) {
 				replaceTextInParagraph("Experience_1_3", this.getExperience().get(0).getPositionsFeatures().get(2), paragraph);
 			}else {
-				replaceTextInParagraph("Experience_1_3", "", paragraph);
+				//replaceTextInParagraph("Experience_1_3", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -225,7 +256,11 @@ public class CVTemplate {
 			if(experiencesSize>=2) {
 				replaceTextInParagraph("ExperienceTitle_2", this.getExperience().get(1).getJobTitle(), paragraph);
 			}else {
-				replaceTextInParagraph("ExperienceTitle_2", "", paragraph);
+				//replaceTextInParagraph("ExperienceTitle_2", "", paragraph);
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
 			}
 		}
 
@@ -233,7 +268,11 @@ public class CVTemplate {
 			if(experiencesSize>=2) {
 				replaceTextInParagraph("Company_2", this.getExperience().get(1).getCompanyName(), paragraph);
 			}else {
-				replaceTextInParagraph("Company_2", "", paragraph);
+				//replaceTextInParagraph("Company_2", "", paragraph);
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
 			}
 		}
 
@@ -257,7 +296,12 @@ public class CVTemplate {
 			if(experiencesSize>=2 && this.getExperience().get(1).getPositionsFeatures().size()>=1) {
 				replaceTextInParagraph("Experience_2_1", this.getExperience().get(1).getPositionsFeatures().get(0), paragraph);
 			}else {
-				replaceTextInParagraph("Experience_2_1", "", paragraph);
+				//replaceTextInParagraph("Experience_2_1", "", paragraph);
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
 			}
 		}
 
@@ -281,7 +325,11 @@ public class CVTemplate {
 			if(experiencesSize>=3) {
 				replaceTextInParagraph("ExperienceTitle_3", this.getExperience().get(2).getJobTitle(), paragraph);
 			}else {
-				replaceTextInParagraph("ExperienceTitle_3", "", paragraph);
+				//replaceTextInParagraph("ExperienceTitle_3", "", paragraph);
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
 			}
 		}
 
@@ -289,7 +337,11 @@ public class CVTemplate {
 			if(experiencesSize>=3) {
 				replaceTextInParagraph("Company_3", this.getExperience().get(2).getCompanyName(), paragraph);
 			}else {
-				replaceTextInParagraph("Company_3", "", paragraph);
+				//replaceTextInParagraph("Company_3", "", paragraph);
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
 			}
 		}
 
@@ -313,7 +365,12 @@ public class CVTemplate {
 			if(experiencesSize>=3  && this.getExperience().get(2).getPositionsFeatures().size()>=1) {
 				replaceTextInParagraph("Experience_3_1", this.getExperience().get(2).getPositionsFeatures().get(0), paragraph);
 			}else {
-				replaceTextInParagraph("Experience_3_1", "", paragraph);
+				//replaceTextInParagraph("Experience_3_1", "", paragraph);
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
 			}
 		}
 
@@ -394,7 +451,11 @@ public class CVTemplate {
 			if(educationSize>=2) {
 				replaceTextInParagraph("EducationTitle_2", this.getEducation().get(1).getStudyTitle(), paragraph);
 			}else {
-				replaceTextInParagraph("EducationTitle_2", "", paragraph);
+				//replaceTextInParagraph("EducationTitle_2", "", paragraph);
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
 			}
 		}
 
@@ -402,7 +463,11 @@ public class CVTemplate {
 			if(educationSize>=2) {
 				replaceTextInParagraph("University_2", this.getEducation().get(0).getUniversityName(), paragraph);
 			}else {
-				replaceTextInParagraph("University_2", "", paragraph);
+				//replaceTextInParagraph("University_2", "", paragraph);
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
 			}
 		}
 
@@ -426,7 +491,11 @@ public class CVTemplate {
 			if(educationSize>=2) {
 				replaceTextInParagraph("Education_2_1", this.getEducation().get(1).getThesisTitle(), paragraph);
 			}else {
-				replaceTextInParagraph("Education_2_1", "", paragraph);
+				//replaceTextInParagraph("Education_2_1", "", paragraph);
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
 			}
 		}
 
@@ -568,6 +637,7 @@ public class CVTemplate {
 				replaceTextInParagraph("Interest_4", "", paragraph);
 			}
 		}
+		return false;
 	}
 
 	private void replaceTextInParagraph(String key, String content, XWPFParagraph paragraph) {
