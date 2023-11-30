@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fdmgroup.CVGenerator.mapper.CompetenceMapper;
 import com.fdmgroup.CVGenerator.model.Competence;
 import com.fdmgroup.CVGenerator.service.CompetenceService;
 
@@ -27,12 +28,15 @@ import jakarta.validation.Valid;
 public class CompetenceController {
 
 	private final CompetenceService competenceService;
-    public CompetenceController(CompetenceService competenceService) {
-        super();
-        this.competenceService = competenceService;
-    }
+	private final CompetenceMapper competenceMapper;
+	
+	
+    public CompetenceController(CompetenceService competenceService, CompetenceMapper competenceMapper) {
+		this.competenceService = competenceService;
+		this.competenceMapper = competenceMapper;
+	}
 
-    @GetMapping
+	@GetMapping
 	public ResponseEntity<List<Competence>> getCompetence() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
@@ -55,15 +59,15 @@ public class CompetenceController {
     
     @PostMapping
     public ResponseEntity<Competence> addCompetence(@Valid @RequestBody Competence competence) {
-    	competenceService.addCompetence(competence);
+    	Competence createdCompetence = competenceService.addCompetence(competence);
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(competence.getId())
+                .buildAndExpand(createdCompetence.getId())
                 .toUri();
         return ResponseEntity
                 .created(location)
-                .body(competence);
+                .body(createdCompetence);
     }
     
     @PutMapping("/{id}")

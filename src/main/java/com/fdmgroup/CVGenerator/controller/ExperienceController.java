@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fdmgroup.CVGenerator.mapper.ExperienceMapper;
 import com.fdmgroup.CVGenerator.model.Experience;
 import com.fdmgroup.CVGenerator.service.ExperienceService;
 
@@ -27,12 +28,15 @@ import jakarta.validation.Valid;
 public class ExperienceController {
 
 	private final ExperienceService experienceService;
-    public ExperienceController(ExperienceService experienceService) {
-        super();
-        this.experienceService = experienceService;
-    }
+	private final ExperienceMapper experienceMapper;
+    
+	
+    public ExperienceController(ExperienceService experienceService, ExperienceMapper experienceMapper) {
+		this.experienceService = experienceService;
+		this.experienceMapper = experienceMapper;
+	}
 
-    @GetMapping
+	@GetMapping
 	public ResponseEntity<List<Experience>> getExperience() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
@@ -55,15 +59,15 @@ public class ExperienceController {
     
     @PostMapping
     public ResponseEntity<Experience> addExperience(@Valid @RequestBody Experience experience) {
-        experienceService.addExperience(experience);
+        Experience createdExperience = experienceService.addExperience(experience);
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(experience.getId())
+                .buildAndExpand(createdExperience.getId())
                 .toUri();
         return ResponseEntity
                 .created(location)
-                .body(experience);
+                .body(createdExperience);
     }
     
     @PutMapping("/{id}")

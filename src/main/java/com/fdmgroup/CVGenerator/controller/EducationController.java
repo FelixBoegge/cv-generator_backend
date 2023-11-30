@@ -8,14 +8,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fdmgroup.CVGenerator.mapper.EducationMapper;
 import com.fdmgroup.CVGenerator.model.Education;
 import com.fdmgroup.CVGenerator.service.EducationService;
 
@@ -27,12 +28,15 @@ import jakarta.validation.Valid;
 public class EducationController {
 
 	    private final EducationService educationService;
-	    public EducationController(EducationService educationService) {
-	        super();
-	        this.educationService = educationService;
-	    }
+	    private final EducationMapper educationMapper;
+	   
 	
-	    @GetMapping
+	    public EducationController(EducationService educationService, EducationMapper educationMapper) {
+			this.educationService = educationService;
+			this.educationMapper = educationMapper;
+		}
+
+		@GetMapping
 		public ResponseEntity<List<Education>> getEducation() {
 			return ResponseEntity
 					.status(HttpStatus.OK)
@@ -55,15 +59,15 @@ public class EducationController {
 	    
 	    @PostMapping
 	    public ResponseEntity<Education> addEducation(@Valid @RequestBody Education education) {
-	        educationService.addEducation(education);
+	        Education createdEducation = educationService.addEducation(education);
 	        URI location = ServletUriComponentsBuilder
 	                .fromCurrentRequest()
 	                .path("/{id}")
-	                .buildAndExpand(education.getId())
+	                .buildAndExpand(createdEducation.getId())
 	                .toUri();
 	        return ResponseEntity
 	                .created(location)
-	                .body(education);
+	                .body(createdEducation);
 	    }
 	    
 	    @PutMapping("/{id}")

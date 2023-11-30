@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fdmgroup.CVGenerator.mapper.InterestMapper;
 import com.fdmgroup.CVGenerator.model.Interest;
 import com.fdmgroup.CVGenerator.service.InterestService;
 
@@ -27,12 +28,15 @@ import jakarta.validation.Valid;
 public class InterestController {
 	
 	private final InterestService interestService;
-    public InterestController(InterestService interestService) {
-        super();
-        this.interestService = interestService;
-    }
+	private final InterestMapper interestMapper;
+	
     
-    @GetMapping
+    public InterestController(InterestService interestService, InterestMapper interestMapper) {
+		this.interestService = interestService;
+		this.interestMapper = interestMapper;
+	}
+
+	@GetMapping
 	public ResponseEntity<List<Interest>> getInterest() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
@@ -55,15 +59,15 @@ public class InterestController {
     
     @PostMapping
     public ResponseEntity<Interest> addInterest(@Valid @RequestBody Interest interest) {
-    	interestService.addInterest(interest);
+    	Interest createdInterest = interestService.addInterest(interest);
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(interest.getId())
+                .buildAndExpand(createdInterest.getId())
                 .toUri();
         return ResponseEntity
                 .created(location)
-                .body(interest);
+                .body(createdInterest);
     }
     
     @PutMapping("/{id}")
