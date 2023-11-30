@@ -60,9 +60,24 @@ public class CVTemplateController {
 	}
 
 	@PostMapping
+<<<<<<< HEAD
 	public ResponseEntity<CVTemplate> addCVTemplate(@Valid @RequestBody CVTemplate cvTemplate) {
 		CVTemplate createdCVTemplate = service.addCVTemplate(cvTemplate);
 		if (createdCVTemplate != null) {
+=======
+	public ResponseEntity<CVTemplate> addCVTemplate(@Valid @RequestBody CVTemplate CVTemplate) {
+		CVTemplate addedCVTemplate = service.addCVTemplate(CVTemplate);
+		if (addedCVTemplate != null) {
+			
+			try {
+				addedCVTemplate.generateWord();
+			} catch (IOException e) {
+				return ResponseEntity
+						.status(HttpStatus.NOT_FOUND)
+						.build();
+			}
+			
+>>>>>>> 795d92e078d40d55a1731bc2c1eb4ce99d0e0be8
 			URI location = ServletUriComponentsBuilder
 					.fromCurrentRequest()
 					.path("/{id}")
