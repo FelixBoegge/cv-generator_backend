@@ -313,7 +313,10 @@ public class CVTemplate {
 			if(experiencesSize>=2 && this.getExperience().get(1).getPositionsFeatures().size()>=3) {
 				replaceTextInParagraph("Experience_2_3", this.getExperience().get(1).getPositionsFeatures().get(2), paragraph);
 			}else {
-				replaceTextInParagraph("Experience_2_3", "", paragraph);
+				//replaceTextInParagraph("Experience_2_3", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -322,10 +325,9 @@ public class CVTemplate {
 				replaceTextInParagraph("ExperienceTitle_3", this.getExperience().get(2).getJobTitle(), paragraph);
 			}else {
 				//replaceTextInParagraph("ExperienceTitle_3", "", paragraph);
-				int indexOfrow = tbl.getRows().indexOf(row);
-				tbl.removeRow(indexOfrow);
-				rowShouldbreak = true;
-				return rowShouldbreak;
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -374,7 +376,10 @@ public class CVTemplate {
 			if(experiencesSize>=3 && this.getExperience().get(2).getPositionsFeatures().size()>=2) {
 				replaceTextInParagraph("Experience_3_2", this.getExperience().get(2).getPositionsFeatures().get(1), paragraph);
 			}else {
-				replaceTextInParagraph("Experience_3_2", "", paragraph);
+				//replaceTextInParagraph("Experience_3_2", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -382,7 +387,10 @@ public class CVTemplate {
 			if(experiencesSize>=3 && this.getExperience().get(2).getPositionsFeatures().size()>=3) {
 				replaceTextInParagraph("Experience_3_3", this.getExperience().get(2).getPositionsFeatures().get(2), paragraph);
 			}else {
-				replaceTextInParagraph("Experience_3_3", "", paragraph);
+				//replaceTextInParagraph("Experience_3_3", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -431,7 +439,10 @@ public class CVTemplate {
 			if(educationSize>0 && this.getEducation().get(0).getKeyModules().size()>=1) {
 				replaceTextInParagraph("Education_1_2", this.getEducation().get(0).getKeyModules().get(0), paragraph);
 			}else {
-				replaceTextInParagraph("Education_1_2", "", paragraph);
+				//replaceTextInParagraph("Education_1_2", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -439,7 +450,10 @@ public class CVTemplate {
 			if(educationSize>0 && this.getEducation().get(0).getKeyModules().size()>=2) {
 				replaceTextInParagraph("Education_1_3", this.getEducation().get(0).getKeyModules().get(1), paragraph);
 			}else {
-				replaceTextInParagraph("Education_1_3", "", paragraph);
+				//replaceTextInParagraph("Education_1_3", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -500,6 +514,9 @@ public class CVTemplate {
 				replaceTextInParagraph("Education_2_2", this.getEducation().get(1).getKeyModules().get(0), paragraph);
 			}else {
 				replaceTextInParagraph("Education_2_2", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -507,7 +524,10 @@ public class CVTemplate {
 			if(educationSize>=2 && this.getEducation().get(1).getKeyModules().size()>=2) {
 				replaceTextInParagraph("Education_2_3", this.getEducation().get(1).getKeyModules().get(1), paragraph);
 			}else {
-				replaceTextInParagraph("Education_2_3", "", paragraph);
+				//replaceTextInParagraph("Education_2_3", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -524,7 +544,10 @@ public class CVTemplate {
 			if(competencesSize>=2) {
 				replaceTextInParagraph("Competence_2", this.getCompetence().get(1).getCompetenceName(), paragraph);
 			}else {
-				replaceTextInParagraph("Competence_2", "", paragraph);
+				//replaceTextInParagraph("Competence_2", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -532,7 +555,10 @@ public class CVTemplate {
 			if(competencesSize>=3) {
 				replaceTextInParagraph("Competence_3", this.getCompetence().get(2).getCompetenceName(), paragraph);
 			}else {
-				replaceTextInParagraph("Competence_3", "", paragraph);
+				//replaceTextInParagraph("Competence_3", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -540,7 +566,10 @@ public class CVTemplate {
 			if(competencesSize>=4) {
 				replaceTextInParagraph("Competence_4", this.getCompetence().get(3).getCompetenceName(), paragraph);
 			}else {
-				replaceTextInParagraph("Competence_4", "", paragraph);
+				//replaceTextInParagraph("Competence_4", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -556,21 +585,30 @@ public class CVTemplate {
 			if(certificatesSize>=2) {
 				replaceTextInParagraph("Certificate_2", this.getCompetence().get(1).getCompetenceName(), paragraph);
 			}else {
-				replaceTextInParagraph("Certificate_2", "", paragraph);
+				//replaceTextInParagraph("Certificate_2", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 		if (paragraphText.contains("Certificate_3")) {
 			if(certificatesSize>=3) {
 				replaceTextInParagraph("Certificate_3", this.getCompetence().get(2).getCompetenceName(), paragraph);
 			}else {
-				replaceTextInParagraph("Certificate_3", "", paragraph);
+				//replaceTextInParagraph("Certificate_3", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 		if (paragraphText.contains("Certificate_4")) {
 			if(certificatesSize>=4) {
 				replaceTextInParagraph("Certificate_4", this.getCompetence().get(3).getCompetenceName(), paragraph);
 			}else {
-				replaceTextInParagraph("Certificate_4", "", paragraph);
+				//replaceTextInParagraph("Certificate_4", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -586,21 +624,30 @@ public class CVTemplate {
 			if(languagesSize>=2) {
 				replaceTextInParagraph("NiveauLanguage_2", this.getLanguage().get(1).getLanguageType()+": "+this.getLanguage().get(1).getLanguageLevel(), paragraph);
 			}else {
-				replaceTextInParagraph("NiveauLanguage_2", "", paragraph);
+				//replaceTextInParagraph("NiveauLanguage_2", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 		if (paragraphText.contains("NiveauLanguage_3")) {
 			if(languagesSize>=3) {
 				replaceTextInParagraph("NiveauLanguage_3", this.getLanguage().get(2).getLanguageType()+": "+this.getLanguage().get(2).getLanguageLevel(), paragraph);
 			}else {
-				replaceTextInParagraph("NiveauLanguage_3", "", paragraph);
+				//replaceTextInParagraph("NiveauLanguage_3", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 		if (paragraphText.contains("NiveauLanguage_4")) {
 			if(languagesSize>=4) {
 				replaceTextInParagraph("NiveauLanguage_4", this.getLanguage().get(3).getLanguageType()+": "+this.getLanguage().get(3).getLanguageLevel(), paragraph);
 			}else {
-				replaceTextInParagraph("NiveauLanguage_4", "", paragraph);
+				//replaceTextInParagraph("NiveauLanguage_4", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 
@@ -616,21 +663,30 @@ public class CVTemplate {
 			if(interestSize>=2) {
 				replaceTextInParagraph("Interest_2", this.getInterest().get(1).getInterestName(), paragraph);
 			}else {
-				replaceTextInParagraph("Interest_2", "", paragraph);
+				//replaceTextInParagraph("Interest_2", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 		if (paragraphText.contains("Interest_3")) {
 			if(interestSize>=3) {
 				replaceTextInParagraph("Interest_3", this.getInterest().get(2).getInterestName(), paragraph);
 			}else {
-				replaceTextInParagraph("Interest_3", "", paragraph);
+				//replaceTextInParagraph("Interest_3", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 		if (paragraphText.contains("Interest_4")) {
 			if(interestSize>=4) {
 				replaceTextInParagraph("Interest_4", this.getInterest().get(3).getInterestName(), paragraph);
 			}else {
-				replaceTextInParagraph("Interest_4", "", paragraph);
+				//replaceTextInParagraph("Interest_4", "", paragraph);
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				bulletPointWasRemoved = true;
+				return bulletPointWasRemoved;
 			}
 		}
 		return false;
