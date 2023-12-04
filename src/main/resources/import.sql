@@ -61,7 +61,7 @@ INSERT INTO Competences(CV_ID, competence_id, competence_name) VALUES (1,nextval
 INSERT INTO Competences(CV_ID, competence_id, competence_name) VALUES (1,nextval('competence_id_seq'), 'JUnit');
 
 -- Language
-INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'English', 'NATIVE');
-INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'German', 'ADVANCED');
-INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'Finnish', 'ADVANCED');
-INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'Spanish', 'ADVANCED');
+INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'English', 'C2');
+INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'German', 'C1');
+INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'Finnish', 'B2');
+INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'Spanish', 'B2');
