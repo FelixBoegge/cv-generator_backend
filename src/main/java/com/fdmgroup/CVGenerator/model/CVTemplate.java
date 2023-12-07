@@ -310,7 +310,7 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int educationKey = Integer.parseInt(matcher.group(2));
 			if (educationSize >= educationKey) {
-				replaceTextInParagraph(matcher.group(1), this.getExperience().get(educationKey - 1).getCompanyPlace(), paragraph);
+				replaceTextInParagraph(matcher.group(1), this.getEducation().get(educationKey - 1).getUniversityPlace(), paragraph);
 			} else {
 				replaceTextInParagraph(matcher.group(), "", paragraph);
 			}
@@ -334,21 +334,22 @@ public class CVTemplate {
 			int educationKey = Integer.parseInt(matcher.group(1));
 			int keyModulesKey = Integer.parseInt(matcher.group(2));
 			
+			System.out.println(this.getEducation().get(educationKey - 1).getKeyModules().size()+" size of key modules");
 			if (educationSize >= educationKey 
-					&& this.getEducation().get(educationKey - 1).getKeyModules().size() >= keyModulesKey) {
+					&& this.getEducation().get(educationKey - 1).getKeyModules().size() >= keyModulesKey -1) {
+				
 				if (keyModulesKey == 1) {
 					replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getThesisTitle(), paragraph);
 				} else {
 					replaceTextInParagraph(matcher.group(),
-							this.getEducation().get(educationKey - 1).getKeyModules().get(keyModulesKey - 1), paragraph);
+							this.getEducation().get(educationKey - 1).getKeyModules().get(keyModulesKey - 2), paragraph);
 				}
 			}else if(keyModulesKey == 1) { 
 				int indexOfrow = tbl.getRows().indexOf(row);
 				tbl.removeRow(indexOfrow);
 				rowShouldbreak = true;
 				return rowShouldbreak;
-			}
-			else {
+			}else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
 				return true;
 			}
