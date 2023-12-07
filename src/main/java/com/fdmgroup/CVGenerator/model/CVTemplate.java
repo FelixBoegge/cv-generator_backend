@@ -19,6 +19,7 @@ import org.apache.poi.xwpf.usermodel.XWPFRun;
 import org.apache.poi.xwpf.usermodel.XWPFTable;
 import org.apache.poi.xwpf.usermodel.XWPFTableCell;
 import org.apache.poi.xwpf.usermodel.XWPFTableRow;
+import org.hibernate.internal.build.AllowSysOut;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
@@ -137,8 +138,6 @@ public class CVTemplate {
 
 			boolean rowShouldbreak = false;
 
-			boolean bulletPointWasRemoved = false;
-
 			for (XWPFTable tbl : doc.getTables()) {
 
 				stuff: for (int i = 0; i < tbl.getRows().size(); i++) {
@@ -149,12 +148,8 @@ public class CVTemplate {
 						for (int j = 0; j < cell.getParagraphs().size(); j++) {
 							XWPFParagraph paragraph = cell.getParagraphs().get(j);
 
-							rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak,
-									bulletPointWasRemoved);
+							rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak);
 
-							if (bulletPointWasRemoved) {
-								j--;
-							}
 
 							if (rowShouldbreak) {
 								rowShouldbreak = false;
@@ -180,7 +175,7 @@ public class CVTemplate {
 	}
 
 	private boolean checkParagraphForAction(XWPFParagraph paragraph, XWPFTableCell cell, XWPFTableRow row,
-			XWPFTable tbl, boolean rowShouldbreak, boolean bulletPointWasRemoved) {
+			XWPFTable tbl, boolean rowShouldbreak) {
 
 		int experiencesSize = this.getExperience().size();
 		int educationSize = this.getEducation().size();
@@ -192,8 +187,8 @@ public class CVTemplate {
 		String paragraphText = paragraph.getText();
 
 		// REGEX pattern and matcher
-		Pattern pattern = null;
-		Matcher matcher = null;
+		Pattern pattern;
+		Matcher matcher;
 
 		// name
 		if (paragraphText.contains("Firstname")) {
@@ -205,26 +200,59 @@ public class CVTemplate {
 		}
 
 		// Experience
-		// EXPIRIENCE 1
-		if (paragraphText.contains("ExperienceTitle_1")) {
-			replaceTextInParagraph("ExperienceTitle_1", this.getExperience().get(0).getJobTitle(), paragraph);
+		pattern = Pattern.compile("ExperienceTitle_(\\d)");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			int expirienceKey = Integer.parseInt(matcher.group(1));
+			if (experiencesSize >= expirienceKey) {
+				replaceTextInParagraph(matcher.group(), this.getExperience().get(expirienceKey - 1).getJobTitle(), paragraph);
+			} else {
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
+			}
 		}
 
-		if (paragraphText.contains("Company_1")) {
-			replaceTextInParagraph("Company_1", this.getExperience().get(0).getCompanyName(), paragraph);
+		pattern = Pattern.compile("Company_(\\d)");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			int expirienceKey = Integer.parseInt(matcher.group(1));
+			if (experiencesSize >= expirienceKey) {
+				replaceTextInParagraph(matcher.group(), this.getExperience().get(expirienceKey - 1).getCompanyName(), paragraph);
+			} else {
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
+			}
 		}
-
-		if (paragraphText.contains("ExperienceLocation_1")) {
-			replaceTextInParagraph("ExperienceLocation_1", this.getExperience().get(0).getCompanyPlace(), paragraph);
+		
+		pattern = Pattern.compile(".*(ExperienceLocation_(\\d))");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			int expirienceKey = Integer.parseInt(matcher.group(2));
+			if (experiencesSize >= expirienceKey) {
+				replaceTextInParagraph(matcher.group(1), this.getExperience().get(expirienceKey - 1).getCompanyPlace(), paragraph);
+			} else {
+				replaceTextInParagraph(matcher.group(), "", paragraph);
+			}
 		}
-
-		if (paragraphText.contains("ExperienceDate_1")) {
-			replaceTextInParagraph("ExperienceDate_1",
-					this.getExperience().get(0).getStartDate() + "-" + this.getExperience().get(0).getEndDate(),
-					paragraph);
+		
+		pattern = Pattern.compile("ExperienceDate_(\\d)");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			int expirienceKey = Integer.parseInt(matcher.group(1));
+			if (experiencesSize >= expirienceKey) {
+				replaceTextInParagraph(matcher.group(),
+						this.getExperience().get(expirienceKey - 1).getStartDate() + "-" + this.getExperience().get(expirienceKey - 1).getEndDate(),
+						paragraph);
+			} else {
+				replaceTextInParagraph(matcher.group(), "", paragraph);
+			}
 		}
-
-		// REGEX - instead of ifs
+		
+		//Experience bullet points
 		pattern = Pattern.compile("Experience_(\\d)_(\\d)");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
@@ -243,251 +271,90 @@ public class CVTemplate {
 				return rowShouldbreak;
 			} else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
-				bulletPointWasRemoved = true;
-				return bulletPointWasRemoved;
+				return true;
 			}
 		}
 
-		// EXPIRIENCE 2
-		if (paragraphText.contains("ExperienceTitle_2")) {
-			if (experiencesSize >= 2) {
-				replaceTextInParagraph("ExperienceTitle_2", this.getExperience().get(1).getJobTitle(), paragraph);
-			} else {
-				// replaceTextInParagraph("ExperienceTitle_2", "", paragraph);
-				int indexOfrow = tbl.getRows().indexOf(row);
-				tbl.removeRow(indexOfrow);
-				rowShouldbreak = true;
-				return rowShouldbreak;
-			}
-		}
-
-		if (paragraphText.contains("Company_2")) {
-			if (experiencesSize >= 2) {
-				replaceTextInParagraph("Company_2", this.getExperience().get(1).getCompanyName(), paragraph);
-			} else {
-				// replaceTextInParagraph("Company_2", "", paragraph);
-				int indexOfrow = tbl.getRows().indexOf(row);
-				tbl.removeRow(indexOfrow);
-				rowShouldbreak = true;
-				return rowShouldbreak;
-			}
-		}
-
-		if (paragraphText.contains("ExperienceLocation_2")) {
-			if (experiencesSize >= 2) {
-				replaceTextInParagraph("ExperienceLocation_2", this.getExperience().get(1).getCompanyPlace(),
-						paragraph);
-			} else {
-				replaceTextInParagraph("ExperienceLocation_2", "", paragraph);
-			}
-		}
-
-		if (paragraphText.contains("ExperienceDate_2")) {
-			if (experiencesSize >= 2) {
-				replaceTextInParagraph("ExperienceDate_2",
-						this.getExperience().get(1).getStartDate() + "-" + this.getExperience().get(1).getEndDate(),
-						paragraph);
-			} else {
-				replaceTextInParagraph("ExperienceDate_2", "", paragraph);
-			}
-		}
-
-		// EXPIRIENCE 3
-		if (paragraphText.contains("ExperienceTitle_3")) {
-			if (experiencesSize >= 3) {
-				replaceTextInParagraph("ExperienceTitle_3", this.getExperience().get(2).getJobTitle(), paragraph);
-			} else {
-				int indexOfrow = tbl.getRows().indexOf(row);
-				tbl.removeRow(indexOfrow);
-				rowShouldbreak = true;
-				return rowShouldbreak;
-			}
-		}
-
-		if (paragraphText.contains("Company_3")) {
-			if (experiencesSize >= 3) {
-				replaceTextInParagraph("Company_3", this.getExperience().get(2).getCompanyName(), paragraph);
-			} else {
-				// replaceTextInParagraph("Company_3", "", paragraph);
-				int indexOfrow = tbl.getRows().indexOf(row);
-				tbl.removeRow(indexOfrow);
-				rowShouldbreak = true;
-				return rowShouldbreak;
-			}
-		}
-
-		if (paragraphText.contains("ExperienceLocation_3")) {
-			if (experiencesSize >= 3) {
-				replaceTextInParagraph("ExperienceLocation_3", this.getExperience().get(2).getCompanyPlace(),
-						paragraph);
-			} else {
-				replaceTextInParagraph("ExperienceLocation_3", "", paragraph);
-			}
-		}
-
-		if (paragraphText.contains("ExperienceDate_3")) {
-			if (experiencesSize >= 3) {
-				replaceTextInParagraph("ExperienceDate_3",
-						this.getExperience().get(2).getStartDate() + "-" + this.getExperience().get(2).getEndDate(),
-						paragraph);
-			} else {
-				replaceTextInParagraph("ExperienceDate_3", "", paragraph);
-			}
-		}
 
 		// Education
-		// EDUCATION 1
-		if (paragraphText.contains("EducationTitle_1")) {
-			if (educationSize > 0) {
-				replaceTextInParagraph("EducationTitle_1", this.getEducation().get(0).getStudyTitle(), paragraph);
-			} else {
-				replaceTextInParagraph("EducationTitle_1", "", paragraph);
-			}
-		}
-
-		if (paragraphText.contains("University_1")) {
-			if (educationSize > 0) {
-				replaceTextInParagraph("University_1", this.getEducation().get(0).getUniversityName(), paragraph);
-			} else {
-				replaceTextInParagraph("University_1", "", paragraph);
-			}
-		}
-
-		if (paragraphText.contains("EducationLocation_1")) {
-			if (educationSize > 0) {
-				replaceTextInParagraph("EducationLocation_1", this.getEducation().get(0).getUniversityPlace(),
-						paragraph);
-			} else {
-				replaceTextInParagraph("EducationLocation_1", "", paragraph);
-			}
-		}
-
-		if (paragraphText.contains("EducationDate_1")) {
-			if (educationSize > 0) {
-				replaceTextInParagraph("EducationDate_1",
-						this.getEducation().get(0).getStartDate() + "-" + this.getEducation().get(0).getEndDate(),
-						paragraph);
-			} else {
-				replaceTextInParagraph("EducationDate_1", "", paragraph);
-			}
-		}
-
-		// REGEX - instead of ifs
-		// ############ DOESN"T WORK YET #######################
-//		pattern = Pattern.compile("Education_(\\d)_(\\d)");
-//		matcher = pattern.matcher(paragraphText);
-//		if (matcher.lookingAt()) {
-//			int educationKey = Integer.parseInt(matcher.group(1));
-//			int keyModulesKey = Integer.parseInt(matcher.group(2));
-//			
-//			if (educationSize > educationKey 
-//					&& this.getEducation().get(educationKey - 1).getKeyModules().size() >= keyModulesKey) {
-//				if (keyModulesKey == 1) {
-//					replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getThesisTitle(), paragraph);
-//				} else {
-//					replaceTextInParagraph(matcher.group(),
-//							this.getEducation().get(educationKey - 1).getKeyModules().get(keyModulesKey - 1), paragraph);
-//				}
-//			} else {
-//				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
-//				bulletPointWasRemoved = true;
-//				return bulletPointWasRemoved;
-//			}
-//		}
-
-		// REGEX - instead of ifs
-		pattern = Pattern.compile("Education_1_(\\d)");
+		pattern = Pattern.compile("EducationTitle_(\\d)");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
-			if (educationSize > 0
-					&& this.getEducation().get(0).getKeyModules().size() >= Integer.parseInt(matcher.group(1)) - 1) {
-				if (Integer.parseInt(matcher.group(1)) == 1) {
-					replaceTextInParagraph(matcher.group(), this.getEducation().get(0).getThesisTitle(), paragraph);
+			int educationKey = Integer.parseInt(matcher.group(1));
+			if (educationSize >= educationKey) {
+				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getStudyTitle(), paragraph);
+			} else {
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
+			}
+		}
+		
+		pattern = Pattern.compile("University_(\\d)");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			int educationKey = Integer.parseInt(matcher.group(1));
+			if (educationSize >= educationKey) {
+				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getUniversityName(), paragraph);
+			} else {
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
+			}
+		}
+
+		pattern = Pattern.compile(".*(EducationLocation_(\\d))");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			int educationKey = Integer.parseInt(matcher.group(2));
+			if (educationSize >= educationKey) {
+				replaceTextInParagraph(matcher.group(1), this.getExperience().get(educationKey - 1).getCompanyPlace(), paragraph);
+			} else {
+				replaceTextInParagraph(matcher.group(), "", paragraph);
+			}
+		}
+		
+		pattern = Pattern.compile("EducationDate_(\\d)");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			int educationKey = Integer.parseInt(matcher.group(1));
+			if (educationSize >= educationKey) {
+				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey-1).getStartDate() + "-" + this.getEducation().get(educationKey-1).getEndDate(), paragraph);
+			} else {
+				replaceTextInParagraph(matcher.group(), "", paragraph);
+			}
+		}
+
+		//Bullet points for education
+		pattern = Pattern.compile("Education_(\\d)_(\\d)");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			int educationKey = Integer.parseInt(matcher.group(1));
+			int keyModulesKey = Integer.parseInt(matcher.group(2));
+			
+			if (educationSize >= educationKey 
+					&& this.getEducation().get(educationKey - 1).getKeyModules().size() >= keyModulesKey) {
+				if (keyModulesKey == 1) {
+					replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getThesisTitle(), paragraph);
 				} else {
 					replaceTextInParagraph(matcher.group(),
-							this.getEducation().get(0).getKeyModules().get(Integer.parseInt(matcher.group(1)) - 2),
-							paragraph);
+							this.getEducation().get(educationKey - 1).getKeyModules().get(keyModulesKey - 1), paragraph);
 				}
-			} else {
+			}else if(keyModulesKey == 1) { 
+				int indexOfrow = tbl.getRows().indexOf(row);
+				tbl.removeRow(indexOfrow);
+				rowShouldbreak = true;
+				return rowShouldbreak;
+			}
+			else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
-				bulletPointWasRemoved = true;
-				return bulletPointWasRemoved;
+				return true;
 			}
 		}
-
-		// EDUCATION 2
-		if (paragraphText.contains("EducationTitle_2")) {
-			if (educationSize >= 2) {
-				replaceTextInParagraph("EducationTitle_2", this.getEducation().get(1).getStudyTitle(), paragraph);
-			} else {
-				// replaceTextInParagraph("EducationTitle_2", "", paragraph);
-				int indexOfrow = tbl.getRows().indexOf(row);
-				tbl.removeRow(indexOfrow);
-				rowShouldbreak = true;
-				return rowShouldbreak;
-			}
-		}
-
-		if (paragraphText.contains("University_2")) {
-			if (educationSize >= 2) {
-				replaceTextInParagraph("University_2", this.getEducation().get(0).getUniversityName(), paragraph);
-			} else {
-				// replaceTextInParagraph("University_2", "", paragraph);
-				int indexOfrow = tbl.getRows().indexOf(row);
-				tbl.removeRow(indexOfrow);
-				rowShouldbreak = true;
-				return rowShouldbreak;
-			}
-		}
-
-		if (paragraphText.contains("EducationLocation_2")) {
-			if (educationSize >= 2) {
-				replaceTextInParagraph("EducationLocation_2", this.getEducation().get(0).getUniversityPlace(),
-						paragraph);
-			} else {
-				replaceTextInParagraph("EducationLocation_2", "", paragraph);
-			}
-		}
-
-		if (paragraphText.contains("EducationDate_2")) {
-			if (educationSize >= 2) {
-				replaceTextInParagraph("EducationDate_2",
-						this.getEducation().get(1).getStartDate() + "-" + this.getEducation().get(1).getEndDate(),
-						paragraph);
-			} else {
-				replaceTextInParagraph("EducationDate_2", "", paragraph);
-			}
-		}
-
-		if (paragraphText.contains("Education_2_1")) {
-			if (educationSize >= 2) {
-				replaceTextInParagraph("Education_2_1", this.getEducation().get(1).getThesisTitle(), paragraph);
-			} else {
-				// replaceTextInParagraph("Education_2_1", "", paragraph);
-				int indexOfrow = tbl.getRows().indexOf(row);
-				tbl.removeRow(indexOfrow);
-				rowShouldbreak = true;
-				return rowShouldbreak;
-			}
-		}
-		// REGEX - instead of ifs
-		pattern = Pattern.compile("Education_2_(2|3)");
-		matcher = pattern.matcher(paragraphText);
-		if (matcher.lookingAt()) {
-			if (educationSize >= 2
-					&& this.getEducation().get(1).getKeyModules().size() >= Integer.parseInt(matcher.group(1)) - 1) {
-				replaceTextInParagraph(matcher.group(),
-						this.getEducation().get(1).getKeyModules().get(Integer.parseInt(matcher.group(1)) - 2),
-						paragraph);
-			} else {
-				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
-				bulletPointWasRemoved = true;
-				return bulletPointWasRemoved;
-			}
-		}
-
-		// Compentences
-		// REGEX - instead of ifs
+		
+		// Competences
 		pattern = Pattern.compile("Competence_(\\d)");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
@@ -497,13 +364,11 @@ public class CVTemplate {
 						paragraph);
 			} else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
-				bulletPointWasRemoved = true;
-				return bulletPointWasRemoved;
+				return true;
 			}
 		}
 
 		// Certificates
-		// REGEX - instead of ifs
 		pattern = Pattern.compile("Certificate_(\\d)");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
@@ -513,13 +378,11 @@ public class CVTemplate {
 						paragraph);
 			} else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
-				bulletPointWasRemoved = true;
-				return bulletPointWasRemoved;
+				return true;
 			}
 		}
 
 		// Languages
-		// REGEX - instead of ifs
 		pattern = Pattern.compile("NiveauLanguage_(\\d)");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
@@ -530,13 +393,11 @@ public class CVTemplate {
 						paragraph);
 			} else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
-				bulletPointWasRemoved = true;
-				return bulletPointWasRemoved;
+				return true;
 			}
 		}
 
 		// Interests
-		// REGEX - instead of ifs
 		pattern = Pattern.compile("Interest_(\\d)");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
@@ -545,8 +406,7 @@ public class CVTemplate {
 						this.getInterest().get(Integer.parseInt(matcher.group(1)) - 1).getInterestName(), paragraph);
 			} else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
-				bulletPointWasRemoved = true;
-				return bulletPointWasRemoved;
+				return true;
 			}
 		}
 
