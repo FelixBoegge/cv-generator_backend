@@ -333,7 +333,7 @@ public class CVTemplate {
 			int educationKey = Integer.parseInt(matcher.group(1));
 			int keyModulesKey = Integer.parseInt(matcher.group(2));
 			
-			System.out.println(this.getEducation().get(educationKey - 1).getKeyModules().size()+" size of key modules");
+//			System.out.println(this.getEducation().get(educationKey - 1).getKeyModules().size()+" size of key modules");
 			if (educationSize >= educationKey 
 					&& this.getEducation().get(educationKey - 1).getKeyModules().size() >= keyModulesKey -1) {
 				
