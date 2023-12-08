@@ -70,12 +70,11 @@ public class CVTemplate {
 	@NotNull(message = "provide stream")
 	@Column(name = "stream", nullable = false)
 	@Enumerated(EnumType.STRING)
-	private Stream stream;
-
+	private Stream stream;;
+	
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "picture_profile_id")
-	@JsonManagedReference
-	private ProfilePicture profilePicture;
+    private ProfilePicture profilePicture;
 
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	@JsonManagedReference

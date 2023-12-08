@@ -8,6 +8,6 @@ import com.fdmgroup.CVGenerator.model.ProfilePicture;
 
 public interface ProfilePictureRepository extends JpaRepository<ProfilePicture, Integer> {
 	
-	Optional<ProfilePicture> getProfilePictureById (int id);
+	Optional<ProfilePicture> findById (int id);
 	
 }

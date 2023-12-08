@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.CVTemplate;
@@ -25,6 +27,8 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.MediaType;
+import org.springframework.http.HttpHeaders;
+
 
 @RestController
 @RequestMapping("/api/v1/profile-picture")
@@ -32,102 +36,71 @@ import org.springframework.http.MediaType;
 public class ProfilePictureController {
 	
 	// Dependency injection for ProfilePicture and CVTemplate services
-	private final ProfilePictureService profilePictureService;
-	private final CVTemplateService cvTemplateService;
+		private final ProfilePictureService profilePictureService;
+		private final CVTemplateService cvTemplateService;
+		
+		public ProfilePictureController(ProfilePictureService profilePictureService, CVTemplateService cvTemplateService) {
+			this.profilePictureService = profilePictureService;
+			this.cvTemplateService = cvTemplateService;
+	}
+		
+		@PostMapping(value = "/upload/{cvTemplateId}", consumes = MediaType.APPLICATION_JSON_VALUE)
+		public ResponseEntity<String> uploadProfilePicture(
+				 @RequestBody ProfilePicture profilePicture,
+				 @PathVariable Integer cvTemplateId) {
+			
+		 if (profilePicture == null || profilePicture.getBase64() == null || profilePicture.getBase64().length == 0) {
+			 return ResponseEntity.badRequest().body("Empty Base64 string");
+		 }
+		 
+		 if (profilePicture.getType() == null || profilePicture.getType().isEmpty()) {
+			 return ResponseEntity.badRequest().body("Image type is required");
+	     }
+		
+		 CVTemplate cvTemplate = cvTemplateService.getCVTemplateById(cvTemplateId);
+		 
+		 if (cvTemplate == null) {
+		 		return ResponseEntity.badRequest().body("No CVTemplate with the given ID was found");
+		 }
+		 
+		 profilePicture.setCvTemplate(cvTemplate);
+		 
+		 cvTemplate.setProfilePicture(profilePicture);
+		
+		 profilePicture = profilePictureService.save(profilePicture);
+		 
+		 	return ResponseEntity.ok("Image saved successfully");
+		}
+		
+		@GetMapping("/{profilePictureId}")
+		public ResponseEntity<byte[]> getProfilePictureById(@PathVariable int profilePictureId,
+				@RequestHeader(value = "Content-Type", defaultValue = "image/png") String contentType) {
+		 
+		ProfilePicture profilePicture = profilePictureService.getProfilePictureById(profilePictureId);
+		 
+		if (profilePicture == null || profilePicture.getBase64() == null || profilePicture.getBase64().length == 0) {
+			return ResponseEntity.notFound().build();
+		}
+		
+		HttpHeaders headers = new HttpHeaders();
+		
+		headers.setContentType(MediaType.parseMediaType(contentType));
+		
+		return new ResponseEntity<>(profilePicture.getBase64(), headers, HttpStatus.OK);
+		}
+		
+		@DeleteMapping("/{profilePictureId}")
+		public ResponseEntity<String> deleteProfilePictureById(@PathVariable int profilePictureId) {
+			
+		ProfilePicture profilePicture = profilePictureService.getProfilePictureById(profilePictureId);
+		
+		if (profilePicture == null) {
+			return ResponseEntity.notFound().build();
+		}
+		
+		profilePictureService.deleteProfilePictureById(profilePictureId);
+	
+			return ResponseEntity.ok("Profile picture deleted successfully");
+		}
 
-	public ProfilePictureController(ProfilePictureService profilePictureService, CVTemplateService cvTemplateService) {
-        this.profilePictureService = profilePictureService;
-        this.cvTemplateService = cvTemplateService;
-    }
-	
-	// Endpoint for image upload, accepts image file and CV template ID
-    @PostMapping("/upload/{cvTemplateId}")
-    public ResponseEntity<String> uploadPicture(@RequestParam("profilePicture") MultipartFile file,
-    		@PathVariable("cvTemplateId") Integer cvTemplateId) {
-        try {
-        	// Retrieve a resume template based on the submitted ID
-            CVTemplate cvTemplate = cvTemplateService.getCVTemplateById(cvTemplateId);
-            System.out.println("Original picture byte size - " + file.getBytes().length);
-            
-            // Create a ProfilePicture object from the uploaded file
-            ProfilePicture profilePicture = new ProfilePicture(
-                    file.getBytes(), cvTemplate, file.getContentType());
-            
-            // Save the image to the database using ProfilePictureService
-            profilePicture = profilePictureService.save(profilePicture);     
-            
-            // Return a success response with the ID of the saved image
-            return ResponseEntity.status(HttpStatus.CREATED).body("Profile picture uploaded successfully with ID: " + profilePicture.getId());
-        } catch (IOException e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error uploading profile picture");
-        } catch (ResourceNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("CVTemplate not found");
-        }
-    }
-    
-    // Endpoint to retrieve image as binary data based on image ID
-    @GetMapping(value = "/getAsProfilePicture/{profilePictureId}", produces = { MediaType.IMAGE_JPEG_VALUE, MediaType.IMAGE_PNG_VALUE })
-    public ResponseEntity<byte[]> getProfilePicture(@PathVariable("profilePictureId") Integer profilePictureId) throws IOException {
-        try {
-        	
-        	// Retrieve a ProfilePicture object based on the uploaded ID
-            ProfilePicture profilePicture = profilePictureService.getProfilePictureById(profilePictureId);
-            
-            // Return a response with the image data and the appropriate type
-            return ResponseEntity.ok().contentType(getMediaType(profilePicture.getType())).body(profilePicture.getData());
-        } catch (ResourceNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        }
-    }
-    
-    // Endpoint to delete image based on ID
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProfilePicture(@PathVariable int id) {
-        try {
-        	
-        	// Delete image from database using ProfilePictureService
-            profilePictureService.deleteProfilePictureById(id);
-            return ResponseEntity.status(HttpStatus.OK).build();
-        } catch (ResourceNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-    }
-    
-    // Support method to determine MediaType from the ContentType of an image
-    private MediaType getMediaType(String contentType) {
-        switch (contentType.toLowerCase()) {
-            case "image/jpeg":
-                return MediaType.IMAGE_JPEG;
-            case "image/png":
-                return MediaType.IMAGE_PNG;
-            default:
-                return MediaType.APPLICATION_OCTET_STREAM;
-        }
-    }
-    
 }
-	
-	
-//    private final ProfilePictureService profilePictureService;
-//
-//    public ProfilePictureController(ProfilePictureService profilePictureService) {
-//        this.profilePictureService = profilePictureService;
-//    }
-//
-//    @PostMapping("/upload")
-//    public ResponseEntity<ProfilePicture> uploadProfilePicture(@RequestParam("file") MultipartFile file) {
-//        ProfilePicture profilePicture = profilePictureService.saveProfilePicture(file);
-//        return ResponseEntity.status(HttpStatus.CREATED).body(profilePicture);
-//    }
-//
-//    @GetMapping("/{id}")
-//    public ResponseEntity<ProfilePicture> getProfilePictureById(@PathVariable int id) {
-//        ProfilePicture profilePicture = profilePictureService.getProfilePictureById(id);
-//        return ResponseEntity.status(HttpStatus.OK).body(profilePicture);
-//    }
-//
-//    @DeleteMapping("/{id}")
-//    public ResponseEntity<Void> deleteProfilePicture(@PathVariable int id) {
-//        profilePictureService.deleteProfilePictureById(id);
-//        return ResponseEntity.status(HttpStatus.OK).build();
-//    }
