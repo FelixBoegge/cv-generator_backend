@@ -71,10 +71,10 @@ public class CVTemplate {
 	@Column(name = "stream", nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Stream stream;;
-	
+
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "picture_profile_id")
-    private ProfilePicture profilePicture;
+	private ProfilePicture profilePicture;
 
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	@JsonManagedReference
@@ -121,15 +121,15 @@ public class CVTemplate {
 	}
 
 	public void generateWord() throws IOException {
-
-		String filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
-				.getPath();
-
+		String streamAndLocation = String.format("%s_%s", this.stream, this.location);
+		// FOR NOW GENERATES ONLY INTERNATIONAL
+		String filePathInput = chooseTemplate(streamAndLocation);
+		
 		// fileOutput will create a new directory "CV" in your home directory if it not
 		// already exists.
 		// All generated CV will be put there.
 		Files.createDirectories(Paths.get(System.getProperty("user.home") + "\\CV"));
-		File fileOutput = new File(System.getProperty("user.home") + "\\CV\\CV_" + this.firstName + ".docx");
+		File fileOutput = new File(System.getProperty("user.home") + "\\CV\\CV_" + this.firstName + "_" + streamAndLocation.toLowerCase() +".docx");
 		fileOutput.createNewFile();
 
 		try (FileInputStream inputStream = new FileInputStream(filePathInput)) {
@@ -149,7 +149,6 @@ public class CVTemplate {
 
 							rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak);
 
-
 							if (rowShouldbreak) {
 								rowShouldbreak = false;
 								i--;
@@ -165,6 +164,34 @@ public class CVTemplate {
 			doc.close();
 		}
 
+	}
+	
+	private String chooseTemplate (String streamAndLocation) {
+		String filePathInput = new String();
+
+		switch (streamAndLocation) {
+		case "TECHNICAL_INTERNATIONAL":
+			filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
+					.getPath();
+			break;
+		case "BUSINESS_INTERNATIONAL":
+			filePathInput = getClass().getClassLoader().getResource("files/templates/template_business.docx").getPath();
+			break;
+		case "TECHNICAL_GERMANY":
+			// for now it generates international
+			filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
+			.getPath();
+			break;
+		case "BUSINESS_GERMANY":
+			// for now it generates international
+			filePathInput = getClass().getClassLoader().getResource("files/templates/template_business.docx").getPath();
+			break;
+		default:
+			filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
+					.getPath();
+		}
+		
+		return filePathInput;
 	}
 
 	private void saveFile(File filePath, XWPFDocument doc) throws IOException {
@@ -204,7 +231,8 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int expirienceKey = Integer.parseInt(matcher.group(1));
 			if (experiencesSize >= expirienceKey) {
-				replaceTextInParagraph(matcher.group(), this.getExperience().get(expirienceKey - 1).getJobTitle(), paragraph);
+				replaceTextInParagraph(matcher.group(), this.getExperience().get(expirienceKey - 1).getJobTitle(),
+						paragraph);
 			} else {
 				int indexOfrow = tbl.getRows().indexOf(row);
 				tbl.removeRow(indexOfrow);
@@ -218,7 +246,8 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int expirienceKey = Integer.parseInt(matcher.group(1));
 			if (experiencesSize >= expirienceKey) {
-				replaceTextInParagraph(matcher.group(), this.getExperience().get(expirienceKey - 1).getCompanyName(), paragraph);
+				replaceTextInParagraph(matcher.group(), this.getExperience().get(expirienceKey - 1).getCompanyName(),
+						paragraph);
 			} else {
 				int indexOfrow = tbl.getRows().indexOf(row);
 				tbl.removeRow(indexOfrow);
@@ -226,32 +255,32 @@ public class CVTemplate {
 				return rowShouldbreak;
 			}
 		}
-		
+
 		pattern = Pattern.compile(".*(ExperienceLocation_(\\d))");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
 			int expirienceKey = Integer.parseInt(matcher.group(2));
 			if (experiencesSize >= expirienceKey) {
-				replaceTextInParagraph(matcher.group(1), this.getExperience().get(expirienceKey - 1).getCompanyPlace(), paragraph);
-			} else {
-				replaceTextInParagraph(matcher.group(), "", paragraph);
-			}
-		}
-		
-		pattern = Pattern.compile("ExperienceDate_(\\d)");
-		matcher = pattern.matcher(paragraphText);
-		if (matcher.lookingAt()) {
-			int expirienceKey = Integer.parseInt(matcher.group(1));
-			if (experiencesSize >= expirienceKey) {
-				replaceTextInParagraph(matcher.group(),
-						this.getExperience().get(expirienceKey - 1).getStartDate() + "-" + this.getExperience().get(expirienceKey - 1).getEndDate(),
+				replaceTextInParagraph(matcher.group(1), this.getExperience().get(expirienceKey - 1).getCompanyPlace(),
 						paragraph);
 			} else {
 				replaceTextInParagraph(matcher.group(), "", paragraph);
 			}
 		}
-		
-		//Experience bullet points
+
+		pattern = Pattern.compile("ExperienceDate_(\\d)");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			int expirienceKey = Integer.parseInt(matcher.group(1));
+			if (experiencesSize >= expirienceKey) {
+				replaceTextInParagraph(matcher.group(), this.getExperience().get(expirienceKey - 1).getStartDate() + "-"
+						+ this.getExperience().get(expirienceKey - 1).getEndDate(), paragraph);
+			} else {
+				replaceTextInParagraph(matcher.group(), "", paragraph);
+			}
+		}
+
+		// Experience bullet points
 		pattern = Pattern.compile("Experience_(\\d)_(\\d)");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
@@ -274,14 +303,14 @@ public class CVTemplate {
 			}
 		}
 
-
 		// Education
 		pattern = Pattern.compile("EducationTitle_(\\d)");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
 			int educationKey = Integer.parseInt(matcher.group(1));
 			if (educationSize >= educationKey) {
-				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getStudyTitle(), paragraph);
+				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getStudyTitle(),
+						paragraph);
 			} else {
 				int indexOfrow = tbl.getRows().indexOf(row);
 				tbl.removeRow(indexOfrow);
@@ -289,13 +318,14 @@ public class CVTemplate {
 				return rowShouldbreak;
 			}
 		}
-		
+
 		pattern = Pattern.compile("University_(\\d)");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
 			int educationKey = Integer.parseInt(matcher.group(1));
 			if (educationSize >= educationKey) {
-				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getUniversityName(), paragraph);
+				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getUniversityName(),
+						paragraph);
 			} else {
 				int indexOfrow = tbl.getRows().indexOf(row);
 				tbl.removeRow(indexOfrow);
@@ -309,51 +339,54 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int educationKey = Integer.parseInt(matcher.group(2));
 			if (educationSize >= educationKey) {
-				replaceTextInParagraph(matcher.group(1), this.getEducation().get(educationKey - 1).getUniversityPlace(), paragraph);
-			} else {
-				replaceTextInParagraph(matcher.group(), "", paragraph);
-			}
-		}
-		
-		pattern = Pattern.compile("EducationDate_(\\d)");
-		matcher = pattern.matcher(paragraphText);
-		if (matcher.lookingAt()) {
-			int educationKey = Integer.parseInt(matcher.group(1));
-			if (educationSize >= educationKey) {
-				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey-1).getStartDate() + "-" + this.getEducation().get(educationKey-1).getEndDate(), paragraph);
+				replaceTextInParagraph(matcher.group(1), this.getEducation().get(educationKey - 1).getUniversityPlace(),
+						paragraph);
 			} else {
 				replaceTextInParagraph(matcher.group(), "", paragraph);
 			}
 		}
 
-		//Bullet points for education
+		pattern = Pattern.compile("EducationDate_(\\d)");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			int educationKey = Integer.parseInt(matcher.group(1));
+			if (educationSize >= educationKey) {
+				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getStartDate() + "-"
+						+ this.getEducation().get(educationKey - 1).getEndDate(), paragraph);
+			} else {
+				replaceTextInParagraph(matcher.group(), "", paragraph);
+			}
+		}
+
+		// Bullet points for education
 		pattern = Pattern.compile("Education_(\\d)_(\\d)");
 		matcher = pattern.matcher(paragraphText);
 		if (matcher.lookingAt()) {
 			int educationKey = Integer.parseInt(matcher.group(1));
 			int keyModulesKey = Integer.parseInt(matcher.group(2));
-			
-//			System.out.println(this.getEducation().get(educationKey - 1).getKeyModules().size()+" size of key modules");
-			if (educationSize >= educationKey 
-					&& this.getEducation().get(educationKey - 1).getKeyModules().size() >= keyModulesKey -1) {
-				
+
+			if (educationSize >= educationKey
+					&& this.getEducation().get(educationKey - 1).getKeyModules().size() >= keyModulesKey - 1) {
+
 				if (keyModulesKey == 1) {
-					replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getThesisTitle(), paragraph);
+					replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getThesisTitle(),
+							paragraph);
 				} else {
 					replaceTextInParagraph(matcher.group(),
-							this.getEducation().get(educationKey - 1).getKeyModules().get(keyModulesKey - 2), paragraph);
+							this.getEducation().get(educationKey - 1).getKeyModules().get(keyModulesKey - 2),
+							paragraph);
 				}
-			}else if(keyModulesKey == 1) { 
+			} else if (keyModulesKey == 1) {
 				int indexOfrow = tbl.getRows().indexOf(row);
 				tbl.removeRow(indexOfrow);
 				rowShouldbreak = true;
 				return rowShouldbreak;
-			}else {
+			} else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
 				return true;
 			}
 		}
-		
+
 		// Competences
 		pattern = Pattern.compile("Competence_(\\d)");
 		matcher = pattern.matcher(paragraphText);
