@@ -186,6 +186,15 @@ public class CVTemplate {
 			// for now it generates international
 			filePathInput = getClass().getClassLoader().getResource("files/templates/template_business.docx").getPath();
 			break;
+		case "TECHNICAL_POLISH":
+			// for now it generates international
+			filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
+			.getPath();
+			break;
+		case "BUSINESS_POLISH":
+			// for now it generates international
+			filePathInput = getClass().getClassLoader().getResource("files/templates/template_business.docx").getPath();
+			break;
 		default:
 			filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
 					.getPath();
