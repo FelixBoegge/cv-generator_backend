@@ -2,11 +2,14 @@ package com.fdmgroup.CVGenerator.model;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.lang.reflect.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -123,16 +126,15 @@ public class CVTemplate {
 	public void generateWord() throws IOException {
 		String streamAndLocation = String.format("%s_%s", this.stream, this.location);
 		// FOR NOW GENERATES ONLY INTERNATIONAL
-		String filePathInput = chooseTemplate(streamAndLocation);
 		
 		// fileOutput will create a new directory "CV" in your home directory if it not
 		// already exists.
 		// All generated CV will be put there.
-		Files.createDirectories(Paths.get(System.getProperty("user.home") + "\\CV"));
-		File fileOutput = new File(System.getProperty("user.home") + "\\CV\\CV_" + this.firstName + "_" + streamAndLocation.toLowerCase() +".docx");
+		Files.createDirectories(Paths.get(System.getProperty("user.home") + File.separator + "CV"));
+		File fileOutput = new File(System.getProperty("user.home") + File.separator + "CV" + File.separator + "CV_" + this.firstName + "_" + streamAndLocation.toLowerCase() + ".docx");
 		fileOutput.createNewFile();
 
-		try (FileInputStream inputStream = new FileInputStream(filePathInput)) {
+		try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
 			XWPFDocument doc = new XWPFDocument(inputStream);
 
 			boolean rowShouldbreak = false;
@@ -166,38 +168,38 @@ public class CVTemplate {
 
 	}
 	
-	private String chooseTemplate (String streamAndLocation) {
-		String filePathInput = new String();
+	private InputStream chooseTemplate (String streamAndLocation) {
+		InputStream filePathInput = null;
 
 		switch (streamAndLocation) {
 		case "TECHNICAL_INTERNATIONAL":
-			filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
-					.getPath();
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx")
+					;
 			break;
 		case "BUSINESS_INTERNATIONAL":
-			filePathInput = getClass().getClassLoader().getResource("files/templates/template_business.docx").getPath();
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_business.docx");
 			break;
 		case "TECHNICAL_GERMANY":
 			// for now it generates international
-			filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
-			.getPath();
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx")
+		;
 			break;
 		case "BUSINESS_GERMANY":
 			// for now it generates international
-			filePathInput = getClass().getClassLoader().getResource("files/templates/template_business.docx").getPath();
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_business.docx");
 			break;
 		case "TECHNICAL_POLAND":
 			// for now it generates international
-			filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
-			.getPath();
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx")
+			;
 			break;
 		case "BUSINESS_POLAND":
 			// for now it generates international
-			filePathInput = getClass().getClassLoader().getResource("files/templates/template_business.docx").getPath();
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_business.docx");
 			break;
 		default:
-			filePathInput = getClass().getClassLoader().getResource("files/templates/template_technical.docx")
-					.getPath();
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx")
+					;
 		}
 		
 		return filePathInput;
