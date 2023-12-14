@@ -1,28 +1,29 @@
 package com.fdmgroup.CVGenerator.model;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.reflect.*;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
+import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
-import org.apache.poi.xwpf.usermodel.UnderlinePatterns;
+import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.apache.poi.xwpf.usermodel.XWPFRun;
 import org.apache.poi.xwpf.usermodel.XWPFTable;
 import org.apache.poi.xwpf.usermodel.XWPFTableCell;
 import org.apache.poi.xwpf.usermodel.XWPFTableRow;
-import org.hibernate.internal.build.AllowSysOut;
+import org.xml.sax.InputSource;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
@@ -31,12 +32,10 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
@@ -126,12 +125,13 @@ public class CVTemplate {
 	public void generateWord() throws IOException {
 		String streamAndLocation = String.format("%s_%s", this.stream, this.location);
 		// FOR NOW GENERATES ONLY INTERNATIONAL
-		
+
 		// fileOutput will create a new directory "CV" in your home directory if it not
 		// already exists.
 		// All generated CV will be put there.
 		Files.createDirectories(Paths.get(System.getProperty("user.home") + File.separator + "CV"));
-		File fileOutput = new File(System.getProperty("user.home") + File.separator + "CV" + File.separator + "CV_" + this.firstName + "_" + streamAndLocation.toLowerCase() + ".docx");
+		File fileOutput = new File(System.getProperty("user.home") + File.separator + "CV" + File.separator + "CV_"
+				+ this.firstName + "_" + streamAndLocation.toLowerCase() + ".docx");
 		fileOutput.createNewFile();
 
 		try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
@@ -164,25 +164,24 @@ public class CVTemplate {
 
 			saveFile(fileOutput, doc);
 			doc.close();
+//			inputStream.close();
 		}
 
 	}
-	
-	private InputStream chooseTemplate (String streamAndLocation) {
+
+	private InputStream chooseTemplate(String streamAndLocation) {
 		InputStream filePathInput = null;
 
 		switch (streamAndLocation) {
 		case "TECHNICAL_INTERNATIONAL":
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx")
-					;
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx");
 			break;
 		case "BUSINESS_INTERNATIONAL":
 			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_business.docx");
 			break;
 		case "TECHNICAL_GERMANY":
 			// for now it generates international
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx")
-		;
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx");
 			break;
 		case "BUSINESS_GERMANY":
 			// for now it generates international
@@ -190,18 +189,16 @@ public class CVTemplate {
 			break;
 		case "TECHNICAL_POLAND":
 			// for now it generates international
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx")
-			;
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx");
 			break;
 		case "BUSINESS_POLAND":
 			// for now it generates international
 			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_business.docx");
 			break;
 		default:
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx")
-					;
+			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx");
 		}
-		
+
 		return filePathInput;
 	}
 
@@ -226,6 +223,36 @@ public class CVTemplate {
 		// REGEX pattern and matcher
 		Pattern pattern;
 		Matcher matcher;
+
+		// PICTURE ADDING:
+		if (paragraphText.contains("Picture_1")) {
+			// replace alias with empty string
+			replaceTextInParagraph("Picture_1", "", paragraph);
+			
+			try {
+				XWPFRun run = paragraph.createRun();
+				
+				InputStream inputStreamFromDatabase = new ByteArrayInputStream(this.profilePicture.getBase64());
+				
+				// IT DOESN'T MATTER WHAT FORMAT WE USE - DON'T KNOW WHY.
+				// IF WE CHOOSE JPEG HERE AND UPLOAD PNG IN FORNTEND - IT STILL WORKS. 
+				int imageType = XWPFDocument.PICTURE_TYPE_JPEG;
+//				int imageType = XWPFDocument.PICTURE_TYPE_PNG;
+				
+				
+//				File image = new File("");	//I'm not using it. If we use picture file - we add path here. 
+//				FileInputStream imageData = new FileInputStream(image); //I'm not using it because we don't input from file
+//				String imageFileName = image.getName();	//we need to pass fileName to addPicture() method - don't know why.
+
+				int width = 127;
+				int height = 118;
+
+				// if we put null instead of imageFileName - it still works
+				run.addPicture(inputStreamFromDatabase, imageType, null, Units.toEMU(width), Units.toEMU(height));
+			} catch (Exception e) {
+				System.out.println("ERROR IN PICTURE ADDING");
+			}
+		}
 
 		// name
 		if (paragraphText.contains("Firstname")) {
