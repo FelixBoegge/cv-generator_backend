@@ -5,7 +5,9 @@ import java.net.URI;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -60,30 +62,18 @@ public class CVTemplateController {
 	}
 
 	@PostMapping
-	public ResponseEntity<CVTemplate> addCVTemplate(@Valid @RequestBody CVTemplate CVTemplate) {
-		CVTemplate createdCVTemplate = service.addCVTemplate(CVTemplate);
-		if (createdCVTemplate != null) {
+	public ResponseEntity<byte[]> addCVTemplate(@Valid @RequestBody CVTemplate CVTemplate) {
+		try {
+			byte[] documentContent = CVTemplate.generateWord();
+			service.addCVTemplate(CVTemplate);
+	
+			HttpHeaders headers = new HttpHeaders();
+			headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
 			
-			try {
-				createdCVTemplate.generateWord();
-			} catch (IOException e) {
-				return ResponseEntity
-						.status(HttpStatus.NOT_FOUND)
-						.build();
-			}
-
-			URI location = ServletUriComponentsBuilder
-					.fromCurrentRequest()
-					.path("/{id}")
-					.buildAndExpand(createdCVTemplate.getId())
-					.toUri();
-			return ResponseEntity
-					.created(location)
-					.build();
+			return ResponseEntity.ok().headers(headers).body(documentContent);
+		} catch (IOException e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
 		}
-		return ResponseEntity
-				.status(HttpStatus.CONFLICT)
-				.build();
 	}
 
 	@PutMapping("/{id}")

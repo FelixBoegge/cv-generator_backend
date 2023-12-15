@@ -1,5 +1,7 @@
 package com.fdmgroup.CVGenerator.model;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -14,6 +16,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.apache.poi.util.Units;
 import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
 import org.apache.poi.xwpf.usermodel.UnderlinePatterns;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
@@ -123,51 +126,42 @@ public class CVTemplate {
 		this.interest = interest;
 	}
 
-	public void generateWord() throws IOException {
-		String streamAndLocation = String.format("%s_%s", this.stream, this.location);
-		// FOR NOW GENERATES ONLY INTERNATIONAL
-		
-		// fileOutput will create a new directory "CV" in your home directory if it not
-		// already exists.
-		// All generated CV will be put there.
-		Files.createDirectories(Paths.get(System.getProperty("user.home") + File.separator + "CV"));
-		File fileOutput = new File(System.getProperty("user.home") + File.separator + "CV" + File.separator + "CV_" + this.firstName + "_" + streamAndLocation.toLowerCase() + ".docx");
-		fileOutput.createNewFile();
+	public byte[] generateWord() throws IOException {
+        String streamAndLocation = String.format("%s_%s", this.stream, this.location);
+        // Create a ByteArrayOutputStream to store the document as bytes
+        try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
+            // FOR NOW GENERATES ONLY INTERNATIONAL
+            try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
+                XWPFDocument doc = new XWPFDocument(inputStream);
 
-		try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
-			XWPFDocument doc = new XWPFDocument(inputStream);
+                boolean rowShouldbreak = false;
 
-			boolean rowShouldbreak = false;
+                for (XWPFTable tbl : doc.getTables()) {
+                    stuff: for (int i = 0; i < tbl.getRows().size(); i++) {
+                        XWPFTableRow row = tbl.getRows().get(i);
 
-			for (XWPFTable tbl : doc.getTables()) {
+                        for (XWPFTableCell cell : row.getTableCells()) {
+                            for (int j = 0; j < cell.getParagraphs().size(); j++) {
+                                XWPFParagraph paragraph = cell.getParagraphs().get(j);
 
-				stuff: for (int i = 0; i < tbl.getRows().size(); i++) {
+                                rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak);
 
-					XWPFTableRow row = tbl.getRows().get(i);
+                                if (rowShouldbreak) {
+                                    rowShouldbreak = false;
+                                    i--;
+                                    continue stuff;
+                                }
+                            }
+                        }
+                    }
+                }
+                doc.write(byteArrayOutputStream); //save the document to the ByteArrayOutputStream
+                doc.close();
+            }
+            return byteArrayOutputStream.toByteArray();
+        }
+    }
 
-					for (XWPFTableCell cell : row.getTableCells()) {
-						for (int j = 0; j < cell.getParagraphs().size(); j++) {
-							XWPFParagraph paragraph = cell.getParagraphs().get(j);
-
-							rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak);
-
-							if (rowShouldbreak) {
-								rowShouldbreak = false;
-								i--;
-								continue stuff;
-							}
-						}
-					}
-
-				}
-			}
-
-			saveFile(fileOutput, doc);
-			doc.close();
-		}
-
-	}
-	
 	private InputStream chooseTemplate (String streamAndLocation) {
 		InputStream filePathInput = null;
 
@@ -226,7 +220,7 @@ public class CVTemplate {
 		// REGEX pattern and matcher
 		Pattern pattern;
 		Matcher matcher;
-
+		
 		// name
 		if (paragraphText.contains("Firstname")) {
 			replaceTextInParagraph("Firstname", this.getFirstName(), paragraph);
