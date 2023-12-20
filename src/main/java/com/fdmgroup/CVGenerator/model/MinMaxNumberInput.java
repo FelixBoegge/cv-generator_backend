@@ -139,12 +139,12 @@ public class MinMaxNumberInput {
 		this.minCompetence = minCompetence;
 	}
 
-	public int getMaxCometence() {
+	public int getMaxCompetence() {
 		return maxCompetence;
 	}
 
-	public void setMaxCometence(int maxCometence) {
-		this.maxCompetence = maxCometence;
+	public void setMaxCompetence(int maxCompetence) {
+		this.maxCompetence = maxCompetence;
 	}
 
 	public int getMinCertificate() {
