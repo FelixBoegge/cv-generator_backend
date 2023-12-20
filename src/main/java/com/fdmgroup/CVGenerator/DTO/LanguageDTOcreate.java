@@ -1,7 +1,7 @@
 package com.fdmgroup.CVGenerator.DTO;
 
 import com.fdmgroup.CVGenerator.model.CVTemplate;
-import com.fdmgroup.CVGenerator.model.LanguageLevel;
+import com.fdmgroup.CVGenerator.model.enums.LanguageLevel;
 
 public class LanguageDTOcreate {
 	

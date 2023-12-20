@@ -2,9 +2,9 @@ package com.fdmgroup.CVGenerator.DTO;
 
 import java.util.List;
 
-import com.fdmgroup.CVGenerator.model.Location;
 import com.fdmgroup.CVGenerator.model.ProfilePicture;
-import com.fdmgroup.CVGenerator.model.Stream;
+import com.fdmgroup.CVGenerator.model.enums.Location;
+import com.fdmgroup.CVGenerator.model.enums.Stream;
 
 public class CVTemplateDTOcreate {
 

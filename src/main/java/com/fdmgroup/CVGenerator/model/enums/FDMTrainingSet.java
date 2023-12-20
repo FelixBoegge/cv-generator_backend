@@ -1,4 +1,4 @@
-package com.fdmgroup.CVGenerator.model;
+package com.fdmgroup.CVGenerator.model.enums;
 
 import java.util.List;
 

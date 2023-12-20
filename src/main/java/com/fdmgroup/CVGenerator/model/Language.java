@@ -1,6 +1,7 @@
 package com.fdmgroup.CVGenerator.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fdmgroup.CVGenerator.model.enums.LanguageLevel;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
