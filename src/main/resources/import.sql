@@ -1,34 +1,6 @@
 --CV Template
 INSERT INTO CV_Template(CV_id, first_name, last_name, location, stream) VALUES (nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'GERMANY', 'TECHNICAL');
 
-
--- FDM Training
--- INSERT INTO FDM_TRAINING(fdm_training_id, CV_id, name, start_date, end_date) VALUES (nextval('fdmTraining_id_seq'), 1, 'Java Development', '05/2023', '07/2023');
--- 
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Professional Skills');
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'SQL');
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'UNIX');
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Java Fundamentals');
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Java OOD Intermediate and Advanced');
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Java Data Access');
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Spring Framework');
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'REST & Microservces');
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'React Framework');
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Agile Project Management');
--- INSERT INTO training_content(fdm_training_id, training_element) VALUES (1, 'Group Project');
--- 
--- 
--- Skill Sets
--- INSERT INTO SKILL_SETS(skill_set_id, CV_id, name) VALUES (nextval('skillSet_id_seq'), 1, 'Programming languages');
--- 
--- INSERT INTO skills(skill_set_id, skill) VALUES (1, 'Java');
--- INSERT INTO skills(skill_set_id, skill) VALUES (1, 'Python');
--- INSERT INTO skills(skill_set_id, skill) VALUES (1, 'JavaScript');
--- INSERT INTO skills(skill_set_id, skill) VALUES (1, 'SQL');
--- INSERT INTO skills(skill_set_id, skill) VALUES (1, 'C++');
--- INSERT INTO skills(skill_set_id, skill) VALUES (1, 'MATLAB');
-
-
 -- Education
 INSERT INTO Education(education_id, CV_id, degree, study_title, university_name, university_place, start_date, end_date, thesis_title) VALUES (nextval('education_id_seq'), 1, 'B. Sc.', 'Mechatronics', 'HS Osnabrück', 'Osnabrück', '10/2011', '10/2015', 'Construction of a load handling device');
 

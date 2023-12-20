@@ -18,10 +18,10 @@ public enum FDMTrainingSet
 			"Group Project"
 	)),
 	BUSINESS_TRAINING(List.of(
-			"Professional Skils",
+			"Professional Skills",
 			"SQL",
 			"Excel VBA",
-			"Proect Management Office",
+			"Project Management Office",
 			"Requirements Engineering, Workshops and Business Process Modelling",
 			"System Modelling Techniques, Testing, Benefits Realisation and Change Management",
 			"Final Project",
