@@ -12,6 +12,8 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import java.util.Base64;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 @Entity
 @Table(name = "profile_pictures")
 public class ProfilePicture {
@@ -26,6 +28,7 @@ public class ProfilePicture {
 	    private byte[] base64;
 
 	    @OneToOne
+		@JsonBackReference
 	    @JoinColumn(name = "CV_id")
 	    private CVTemplate cvTemplate;
 	    

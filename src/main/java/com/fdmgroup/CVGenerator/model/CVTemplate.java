@@ -78,6 +78,7 @@ public class CVTemplate {
 	private Stream stream;;
 
 	@OneToOne(cascade = CascadeType.ALL)
+	@JsonManagedReference
 	@JoinColumn(name = "picture_profile_id")
 	private ProfilePicture profilePicture;
 
