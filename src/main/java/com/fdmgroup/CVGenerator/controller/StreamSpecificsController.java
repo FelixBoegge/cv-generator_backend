@@ -39,11 +39,18 @@ public class StreamSpecificsController {
 				.body(streamSpecificsService.getAllStreamSpecifics());
 	}
 
-    @GetMapping("/{id}")
-    public ResponseEntity<StreamSpecifics> getStreamSpecificsById(@PathVariable int id) {
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .body(streamSpecificsService.getStreamSpecificsById(id));
+//    @GetMapping("/{id}")
+//    public ResponseEntity<StreamSpecifics> getStreamSpecificsById(@PathVariable int id) {
+//        return ResponseEntity
+//                .status(HttpStatus.OK)
+//                .body(streamSpecificsService.getStreamSpecificsById(id));
+//    }
+    
+    @GetMapping("/{stream}")
+    public ResponseEntity<StreamSpecifics> getStreamSpecificsByStream(@PathVariable String stream) {
+    	return ResponseEntity
+    			.status(HttpStatus.OK)
+    			.body(streamSpecificsService.getStreamSpecificByStream(stream));
     }
     
     @PostMapping
