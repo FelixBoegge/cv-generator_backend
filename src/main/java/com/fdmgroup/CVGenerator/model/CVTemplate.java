@@ -11,6 +11,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.apache.poi.util.Units;
+import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
+import org.apache.poi.xwpf.usermodel.TextAlignment;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.apache.poi.xwpf.usermodel.XWPFRun;
@@ -209,9 +211,8 @@ public class CVTemplate {
 		Pattern pattern;
 		Matcher matcher;
 
-		// PICTURE ADDING:
+		// picture:
 		if (paragraphText.contains("Picture_1")) {
-			// replace alias with empty string
 			replaceTextInParagraph("Picture_1", "", paragraph);
 			
 			try {
@@ -219,21 +220,13 @@ public class CVTemplate {
 				
 				InputStream inputStreamFromDatabase = new ByteArrayInputStream(this.profilePicture.getBase64());
 				
-				// IT DOESN'T MATTER WHAT FORMAT WE USE - DON'T KNOW WHY.
-				// IF WE CHOOSE JPEG HERE AND UPLOAD PNG IN FORNTEND - IT STILL WORKS. 
 				int imageType = XWPFDocument.PICTURE_TYPE_JPEG;
-//				int imageType = XWPFDocument.PICTURE_TYPE_PNG;
-				
-				
-//				File image = new File("");	//I'm not using it. If we use picture file - we add path here. 
-//				FileInputStream imageData = new FileInputStream(image); //I'm not using it because we don't input from file
-//				String imageFileName = image.getName();	//we need to pass fileName to addPicture() method - don't know why.
 
 				int width = 127;
 				int height = 118;
 
-				// if we put null instead of imageFileName - it still works
-				run.addPicture(inputStreamFromDatabase, imageType, null, Units.toEMU(width), Units.toEMU(height));
+				run.addPicture(inputStreamFromDatabase, imageType, "Profile Picture", Units.toEMU(width), Units.toEMU(height));
+				paragraph.setAlignment(ParagraphAlignment.CENTER);
 			} catch (Exception e) {
 				System.out.println("ERROR IN PICTURE ADDING");
 			}
