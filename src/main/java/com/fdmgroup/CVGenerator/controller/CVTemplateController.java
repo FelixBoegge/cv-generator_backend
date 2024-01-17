@@ -111,5 +111,21 @@ public class CVTemplateController {
 				.status(HttpStatus.NOT_FOUND)
 				.build();
 	}
+	
+	@GetMapping("/CreatePDF/{id}")
+	public ResponseEntity<CVTemplate> createPDFFile(@PathVariable int id) throws IOException {
+		CVTemplate CVTemplate = service.getCVTemplateById(id);
+		if (CVTemplate != null) {
+			
+			CVTemplate.generatePDF();
+			
+			return ResponseEntity
+					.status(HttpStatus.OK)
+					.body(CVTemplate);
+		}
+		return ResponseEntity
+				.status(HttpStatus.NOT_FOUND)
+				.build();
+	}
 
 }

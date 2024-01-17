@@ -24,6 +24,8 @@ import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fdmgroup.CVGenerator.model.enums.Location;
 import com.fdmgroup.CVGenerator.model.enums.Stream;
 
+import fr.opensagres.poi.xwpf.converter.pdf.PdfConverter;
+import fr.opensagres.poi.xwpf.converter.pdf.PdfOptions;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -131,7 +133,7 @@ public class CVTemplate {
                 boolean rowShouldbreak = false;
 
                 for (XWPFTable tbl : doc.getTables()) {
-                    stuff: for (int i = 0; i < tbl.getRows().size(); i++) {
+                    rowLoop: for (int i = 0; i < tbl.getRows().size(); i++) {
                         XWPFTableRow row = tbl.getRows().get(i);
 
                         for (XWPFTableCell cell : row.getTableCells()) {
@@ -143,7 +145,7 @@ public class CVTemplate {
                                 if (rowShouldbreak) {
                                     rowShouldbreak = false;
                                     i--;
-                                    continue stuff;
+                                    continue rowLoop;
                                 }
                             }
                         }
@@ -480,7 +482,43 @@ public class CVTemplate {
 		}
 	}
 
-	public void generatePDF() {
+	public byte[] generatePDF() throws IOException {
+		String streamAndLocation = String.format("%s_%s", this.stream, this.location);
+        // Create a ByteArrayOutputStream to store the document as bytes
+        try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
+            // FOR NOW GENERATES ONLY INTERNATIONAL
+            try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
+                XWPFDocument doc = new XWPFDocument(inputStream);
+
+                boolean rowShouldbreak = false;
+
+                for (XWPFTable tbl : doc.getTables()) {
+                    rowLoop: for (int i = 0; i < tbl.getRows().size(); i++) {
+                        XWPFTableRow row = tbl.getRows().get(i);
+
+                        for (XWPFTableCell cell : row.getTableCells()) {
+                            for (int j = 0; j < cell.getParagraphs().size(); j++) {
+                                XWPFParagraph paragraph = cell.getParagraphs().get(j);
+
+                                rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak);
+
+                                if (rowShouldbreak) {
+                                    rowShouldbreak = false;
+                                    i--;
+                                    continue rowLoop;
+                                }
+                            }
+                        }
+                    }
+                }
+                //the generated word document is converted to a pdf file and written to the ByteArrayOutputStream
+                PdfOptions pdfOptions = PdfOptions.create(); 
+                PdfConverter.getInstance().convert(doc, byteArrayOutputStream, pdfOptions); //save the document to the ByteArrayOutputStream
+                doc.close();
+            }
+            return byteArrayOutputStream.toByteArray();
+        }
+		
 	}
 
 	public int getId() {
