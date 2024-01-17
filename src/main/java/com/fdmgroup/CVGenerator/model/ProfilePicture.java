@@ -32,9 +32,6 @@ public class ProfilePicture {
 	    @JoinColumn(name = "CV_id")
 	    private CVTemplate cvTemplate;
 	    
-	    @Column(name = "type")
-	    private String type;
-	    
 	    public ProfilePicture() {
 		}
 	    
@@ -56,6 +53,9 @@ public class ProfilePicture {
 	    }
 
 	    public void setBase64(String base64) {
+	    	System.out.println("/////////////");
+	    	System.out.println(base64);
+	    	System.out.println(Base64.getDecoder().decode(base64));
 	        this.base64 = Base64.getDecoder().decode(base64);
 	    }
 
@@ -65,14 +65,6 @@ public class ProfilePicture {
 
 	    public void setCvTemplate(CVTemplate cvTemplate) {
 	        this.cvTemplate = cvTemplate;
-	    }
-
-	    public String getType() {
-	        return type;
-	    }
-
-	    public void setType(String type) {
-	        this.type = type;
 	    }
 	}
 

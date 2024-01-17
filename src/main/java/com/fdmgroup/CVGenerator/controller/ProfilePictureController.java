@@ -52,10 +52,6 @@ public class ProfilePictureController {
 		 if (profilePicture == null || profilePicture.getBase64() == null || profilePicture.getBase64().length == 0) {
 			 return ResponseEntity.badRequest().body("Empty Base64 string");
 		 }
-		 
-		 if (profilePicture.getType() == null || profilePicture.getType().isEmpty()) {
-			 return ResponseEntity.badRequest().body("Image type is required");
-	     }
 		
 		 CVTemplate cvTemplate = cvTemplateService.getCVTemplateById(cvTemplateId);
 		 
