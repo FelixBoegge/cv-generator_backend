@@ -37,3 +37,5 @@ INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES 
 INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'German', 'C1');
 INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'Finnish', 'B2');
 INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'Spanish', 'B2');
+
+-- Language
