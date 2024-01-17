@@ -66,7 +66,7 @@ public class CVTemplateController {
 		try {
 			byte[] documentContent = CVTemplate.generateWord();
 			service.addCVTemplate(CVTemplate);
-	
+			
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
 			

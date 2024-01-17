@@ -216,7 +216,7 @@ public class CVTemplate {
 		// picture:
 		if (paragraphText.contains("Picture_1")) {
 			replaceTextInParagraph("Picture_1", "", paragraph);
-			
+						
 			try {
 				XWPFRun run = paragraph.createRun();
 				
