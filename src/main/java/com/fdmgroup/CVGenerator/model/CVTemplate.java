@@ -122,6 +122,17 @@ public class CVTemplate {
 		this.interest = interest;
 	}
 
+	public byte[] generateDocument(String format) throws IOException {
+		if ("Word".equals(format)) {
+			return generateWord();
+		} else if ("PDF".equals(format)) {
+			return generatePDF();
+		}
+	
+		// Handle unsupported format or other cases
+		throw new IllegalArgumentException("Unsupported document format: " + format);
+	}
+	
 	public byte[] generateWord() throws IOException {
         String streamAndLocation = String.format("%s_%s", this.stream, this.location);
         // Create a ByteArrayOutputStream to store the document as bytes

@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -62,16 +63,19 @@ public class CVTemplateController {
 	}
 
 	@PostMapping
-	public ResponseEntity<byte[]> addCVTemplate(@Valid @RequestBody CVTemplate CVTemplate) {
+	public ResponseEntity<byte[]> addCVTemplate(
+			@Valid @RequestBody CVTemplate cvTemplate,
+			@RequestParam(name = "format", defaultValue = "Word") String format) {
 		try {
-			byte[] documentContent = CVTemplate.generateWord();
-			service.addCVTemplate(CVTemplate);
-			
+			byte[] documentContent = cvTemplate.generateDocument(format);
+
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-			
+
+			service.addCVTemplate(cvTemplate);
+
 			return ResponseEntity.ok().headers(headers).body(documentContent);
-		} catch (IOException e) {
+		} catch (IOException | IllegalArgumentException e) {
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
 		}
 	}
