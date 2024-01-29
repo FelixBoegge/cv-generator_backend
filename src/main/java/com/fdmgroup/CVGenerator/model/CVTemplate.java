@@ -45,6 +45,15 @@ import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "CV_Template")
+/**
+ * CVTemplate is the class with the most logic and where most other objects in the backend come together.
+ * In CVTemplate the data of the object a CV is represented.
+ * 
+ * The methods are mostly getters an setters, except for the methods creating CV files.
+ * For the creation of the CV files Apache POI was used and for PDF fr.opensagres.xdocreport was used,
+ * which is able to convert a Apache POI XWPFDocument object to a PDF file.
+ * 
+ */
 public class CVTemplate {
 
 	@Id
@@ -101,7 +110,7 @@ public class CVTemplate {
 	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
 	@JsonManagedReference
 	private List<Interest> interest;
-
+	
 	public CVTemplate() {
 	}
 
@@ -122,6 +131,14 @@ public class CVTemplate {
 		this.interest = interest;
 	}
 
+	/**
+	 * Method to be called by a Controller. It chooses depending on the given string if the generated file should be a PDF or word file.
+	 * It calls respectively the method generateWord() or generatePDF(). These methods then return a byte array which contains file as bytes.
+	 *  
+	 * @param format The format string decides whether a PDF or word file is generated. Can only be "Word" or "PDF". Everything else results in an error being thrown. 
+	 * @return returns an byte array containing the file converted to bytes. 
+	 * @throws IOException Throws an exception, if @param format receives an illegal string. Format can only "Word" or "PDF".
+	 */
 	public byte[] generateDocument(String format) throws IOException {
 		if ("Word".equals(format)) {
 			return generateWord();
@@ -132,7 +149,16 @@ public class CVTemplate {
 		// Handle unsupported format or other cases
 		throw new IllegalArgumentException("Unsupported document format: " + format);
 	}
-	
+	/**
+	 * This methods loads from src/main/resources/files the template file corresponding to the stream and location (choosing stream and location not yet properly implemented).
+	 * The logic behind this method is to first choose which template word file to use and load it. After that a XWPFDocument (Apache POI) is created. This loaded file uses a table for formatting because of that we have to first iterate through the whole table.
+	 * After the table we iterate through the paragraph inside of the single cells inside of the table. On every paragraph that is found the method checkParagraphForAction() is called.
+	 * This method will change the id in the template file to the actual value that is in the CVTemplate object.
+	 * Also if the CVTemplate object has more than 3 experiences or educations these will be ignored. The template file decides how many things will be possible to place.
+	 * 
+	 * @return Returns a byte array of the generated file.
+	 * @throws IOException Throws an IOException if the template file is not found.
+	 */
 	public byte[] generateWord() throws IOException {
         String streamAndLocation = String.format("%s_%s", this.stream, this.location);
         // Create a ByteArrayOutputStream to store the document as bytes
@@ -142,7 +168,9 @@ public class CVTemplate {
                 XWPFDocument doc = new XWPFDocument(inputStream);
 
                 boolean rowShouldbreak = false;
-
+                
+                //The loop to iterate over the template word file. It needs to check every paragraph to check for a possible action.
+                //The loop iterating over the rows has to be skipped if something has to be removed from the template file. For example if there are only 2 experiences in the CVTemplate object there has to be one experience removed from the CV.
                 for (XWPFTable tbl : doc.getTables()) {
                     rowLoop: for (int i = 0; i < tbl.getRows().size(); i++) {
                         XWPFTableRow row = tbl.getRows().get(i);
@@ -169,6 +197,12 @@ public class CVTemplate {
         }
     }
 
+	/**
+	 * Method to help choose the correct template to be loaded in generateWord() and generatePDF(). May become obsolete in future Iterations.
+	 * 
+	 * @param streamAndLocation The given string through which is decided what template has to be used Currently only International is supported.
+	 * @return Returns a string containing the file path to the actual location of the template file.
+	 */
 	private InputStream chooseTemplate (String streamAndLocation) {
 		InputStream filePathInput = null;
 
@@ -202,12 +236,32 @@ public class CVTemplate {
 		return filePathInput;
 	}
 
+	/**
+	 * This is a helper method to save and document to a specified path. Is currently not used anymore because of the byte array solution.
+	 * However, it can stay for testing purposes.
+	 * 
+	 * @param filePath The string in which the path is stored where the generated file is stored.
+	 * @param doc The XWPFDocument which should be saved as a file.
+	 * @throws IOException Throws an IOException if the path is not correct or accessible.
+	 */
 	private void saveFile(File filePath, XWPFDocument doc) throws IOException {
 		try (FileOutputStream out = new FileOutputStream(filePath)) {
 			doc.write(out);
 		}
 	}
 
+	/**
+	 * Method to check what action should be used for each id in a paragraph. Uses regex to find multiple instances of a id.
+	 * Gives all parameters of where a paragraph is to be able to remove it properly. The boolean rowShouldbreak is used to state if in a previous iteration something was deleted. 
+	 * Calls the method
+	 * 
+	 * @param paragraph The paragraph inside of a cell containing ids.
+	 * @param cell The cell which can contain multiple paragraphs.
+	 * @param row The row which can contain multiple cells. 
+	 * @param tbl The table which can contain multiple rows.
+	 * @param rowShouldbreak A boolean to show if in previous iteration something was deleted to avoid accessing wrong objects after deletion.
+	 * @return Returns the boolean rowShouldBreak to show the calling instances if something needs to change in loop.
+	 */
 	private boolean checkParagraphForAction(XWPFParagraph paragraph, XWPFTableCell cell, XWPFTableRow row,
 			XWPFTable tbl, boolean rowShouldbreak) {
 
@@ -474,7 +528,16 @@ public class CVTemplate {
 
 		return false;
 	}
-
+	
+	/**
+	 * Method that replaces the given key (id) with the actual data from the object (content).
+	 * All paragraphs poses runs, which save formatting data. These need to be removed and new one needs to be created.
+	 * To add to this all text formatting like for example setting something bold is done here.
+	 *   
+	 * @param key The key in the template file.
+	 * @param content The content that should replace the key in the file.
+	 * @param paragraph The paragraph object containing the Apache POI data.
+	 */
 	private void replaceTextInParagraph(String key, String content, XWPFParagraph paragraph) {
 		String paragraphText = paragraph.getParagraphText();
 		if (paragraphText.contains(key)) {
@@ -492,7 +555,18 @@ public class CVTemplate {
 
 		}
 	}
-
+	
+	/**
+	 * This methods loads from src/main/resources/files the template file corresponding to the stream and location (choosing stream and location not yet properly implemented).
+	 * The logic behind this method is to first choose which template word file to use and load it. After that a XWPFDocument (Apache POI) is created. This loaded file uses a table for formatting because of that we have to first iterate through the whole table.
+	 * After the table we iterate through the paragraph inside of the single cells inside of the table. On every paragraph that is found the method checkParagraphForAction() is called.
+	 * This method will change the id in the template file to the actual value that is in the CVTemplate object.
+	 * Also if the CVTemplate object has more than 3 experiences or educations these will be ignored. The template file decides how many things will be possible to place.
+	 * The only difference to generateWord() is that this method converts the generated word file in the end to a PDF file with fr.opensagres.xdocreport (This method should be changed in the future).
+	 * 
+	 * @return Returns a byte array of the generated file.
+	 * @throws IOException Throws an IOException if the template file is not found.
+	 */
 	public byte[] generatePDF() throws IOException {
 		String streamAndLocation = String.format("%s_%s", this.stream, this.location);
         // Create a ByteArrayOutputStream to store the document as bytes
@@ -579,14 +653,6 @@ public class CVTemplate {
 	public void setStream(Stream stream) {
 		this.stream = stream;
 	}
-
-	// public byte[] getProfilePicture() {
-	// return profilePicture;
-	// }
-	//
-	// public void setProfilePicture(byte[] profilePicture) {
-	// this.profilePicture = profilePicture;
-	// }
 
 	public List<Experience> getExperience() {
 		return experience;
