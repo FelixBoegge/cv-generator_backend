@@ -21,6 +21,11 @@ import com.fdmgroup.CVGenerator.service.StreamSpecificsService;
 
 import jakarta.validation.Valid;
 
+/**
+ * Controller class for handling HTTP requests related to StreamSpecifics entities.
+ * Provides endpoints for retrieving, adding, updating, and deleting StreamSpecifics.
+ *
+ */
 @RestController
 @RequestMapping(value = "/api/v1/stream-specifics")
 @CrossOrigin(origins="http://localhost:3000")
@@ -31,7 +36,12 @@ public class StreamSpecificsController {
     public StreamSpecificsController(StreamSpecificsService streamSpecificsService) {
         this.streamSpecificsService = streamSpecificsService;
     }
-
+    
+    /**
+     * Retrieves a list of all StreamSpecifics entities.
+     *
+     * @return A ResponseEntity containing a list of StreamSpecifics entities with HTTP status OK.
+     */
     @GetMapping
 	public ResponseEntity<List<StreamSpecifics>> getStreamSpecifics() {
 		return ResponseEntity
@@ -46,6 +56,12 @@ public class StreamSpecificsController {
 //                .body(streamSpecificsService.getStreamSpecificsById(id));
 //    }
     
+    /**
+     * Retrieves a StreamSpecifics entity by its stream name.
+     *
+     * @param stream The name of the stream.
+     * @return A ResponseEntity containing the StreamSpecifics entity with HTTP status OK.
+     */
     @GetMapping("/{stream}")
     public ResponseEntity<StreamSpecifics> getStreamSpecificsByStream(@PathVariable String stream) {
     	return ResponseEntity
@@ -53,6 +69,12 @@ public class StreamSpecificsController {
     			.body(streamSpecificsService.getStreamSpecificByStream(stream));
     }
     
+    /**
+     * Adds a new StreamSpecifics entity.
+     *
+     * @param streamSpecific The StreamSpecifics entity to add.
+     * @return A ResponseEntity containing the added StreamSpecifics entity with HTTP status Created.
+     */
     @PostMapping
     public ResponseEntity<StreamSpecifics> addStreamSpecific(@Valid @RequestBody StreamSpecifics streamSpecific) {
         streamSpecificsService.addStreamSpecific(streamSpecific);
@@ -66,11 +88,24 @@ public class StreamSpecificsController {
                 .body(streamSpecific);
     }
     
+    /**
+     * Updates a StreamSpecifics entity by its stream name.
+     *
+     * @param streamSpecific The updated StreamSpecifics entity.
+     * @param stream         The name of the stream to update.
+     * @return A ResponseEntity containing the updated StreamSpecifics entity with HTTP status OK.
+     */
     @PutMapping("/{stream}")
     public ResponseEntity<StreamSpecifics> updateStreamSpecific(@Valid @RequestBody StreamSpecifics streamSpecific, @PathVariable String stream) {
         return ResponseEntity.ok(streamSpecificsService.updateStreamSpecificByStream(streamSpecific, stream));
     }
     
+    /**
+     * Deletes a StreamSpecifics entity by its stream name.
+     *
+     * @param stream The name of the stream to delete.
+     * @return An empty ResponseEntity with HTTP status OK.
+     */
     @DeleteMapping("/{stream}")
     public ResponseEntity<Void> deleteStreamSpecific(@PathVariable String stream) {
     	streamSpecificsService.deleteStreamSpecificByStream(stream);
