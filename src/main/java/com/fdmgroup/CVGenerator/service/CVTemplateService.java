@@ -10,6 +10,11 @@ import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.CVTemplate;
 import com.fdmgroup.CVGenerator.repository.CVTemplateRepository;
 
+/**
+ * Service class for managing CV templates.
+ * Handles operations like retrieving, adding, updating, and deleting CV templates.
+ *
+ */
 @Service
 public class CVTemplateService {
 	

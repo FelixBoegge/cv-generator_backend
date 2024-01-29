@@ -1,10 +1,14 @@
 package com.fdmgroup.CVGenerator.service;
 
 import org.springframework.stereotype.Service;
-
 import com.fdmgroup.CVGenerator.model.MinMaxNumberInput;
 import com.fdmgroup.CVGenerator.repository.MinMaxNumberInputRepository;
 
+/**
+ * Service class for managing minimum and maximum values for various input fields (in sets).
+ * Handles operations like retrieving and updating the minimum and maximum values.
+ *
+ */
 @Service
 public class MinMaxNumberInputService {
 	

@@ -9,6 +9,12 @@ import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.ProfilePicture;
 import com.fdmgroup.CVGenerator.repository.ProfilePictureRepository;
 
+
+/**
+ * Service class for managing profile pictures.
+ * Handles operations like saving, deleting, and retrieving profile pictures.
+ *
+ */
 @Service
 public class ProfilePictureService {
 
