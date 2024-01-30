@@ -27,6 +27,16 @@ import com.fdmgroup.CVGenerator.service.CVTemplateService;
 
 import jakarta.validation.Valid;
 
+
+/**
+ * The CVTemplateController class handles HTTP requests related to CVTemplate entities.
+ * It provides endpoints for retrieving, adding, updating, and deleting CVTemplate instances.
+ * Additionally, it supports the generation of documents (Word and PDF) based on CVTemplate data.
+ * 
+ * @RestController (Spring MVC controller.)
+ * @RequestMapping("/api/v1/cv-template") Base URL mapping for all endpoints in this controller.
+ * @CrossOrigin(origins="http://localhost:3000") (Cross-Origin Resource Sharing (CORS).)
+ */
 @RestController
 @RequestMapping("/api/v1/cv-template")
 @CrossOrigin(origins="http://localhost:3000")
@@ -35,13 +45,23 @@ public class CVTemplateController {
 	@Autowired private CVTemplateService service;
 	@Autowired private CVTemplateMapper cvTemplateMapper;
 	
-
+	/**
+     * Constructs a new CVTemplateController with the specified services and mapper.
+     *
+     * @param service The CVTemplateService for handling business logic.
+     * @param cvTemplateMapper The CVTemplateMapper for converting DTOs to entities.
+     */
 	public CVTemplateController(CVTemplateService service, CVTemplateMapper cvTemplateMapper) {
 		super();
 		this.service = service;
 		this.cvTemplateMapper = cvTemplateMapper;
 	}
-
+	
+    /**
+     * Retrieves a list of all CVTemplate instances.
+     *
+     * @return ResponseEntity with the list of CVTemplate instances and HTTP status OK.
+     */
 	@GetMapping
 	public ResponseEntity<List<CVTemplate>> getCVTemplates() {
 		return ResponseEntity
@@ -49,6 +69,13 @@ public class CVTemplateController {
 				.body(service.getAllCVTemplate());
 	}
 
+    /**
+     * Retrieves a specific CVTemplate instance by ID.
+     *
+     * @param id The ID of the CVTemplate to retrieve.
+     * @return ResponseEntity with the retrieved CVTemplate instance and HTTP status OK,
+     * or HTTP status NOT_FOUND if the CVTemplate is not found.
+     */
 	@GetMapping("/{id}")
 	public ResponseEntity<CVTemplate> getCVTemplateById(@PathVariable int id) {
 		CVTemplate CVTemplate = service.getCVTemplateById(id);
@@ -61,7 +88,15 @@ public class CVTemplateController {
 				.status(HttpStatus.NOT_FOUND)
 				.build();
 	}
-
+	
+    /**
+     * Adds a new CVTemplate instance and returns its generated document based on the specified format.
+     *
+     * @param cvTemplate The CVTemplate instance to add.
+     * @param format The desired format for the generated document (default is Word).
+     * @return ResponseEntity with the generated document content and HTTP status OK,
+     * or HTTP status INTERNAL_SERVER_ERROR if an exception occurs during document generation.
+     */
 	@PostMapping
 	public ResponseEntity<byte[]> addCVTemplate(
 			@Valid @RequestBody CVTemplate cvTemplate,
@@ -80,6 +115,14 @@ public class CVTemplateController {
 		}
 	}
 
+    /**
+     * Updates an existing CVTemplate instance by ID.
+     *
+     * @param CVTemplate The updated CVTemplate instance.
+     * @param id The ID of the CVTemplate to update.
+     * @return ResponseEntity with the updated CVTemplate instance and HTTP status OK,
+     * or HTTP status NOT_FOUND if the CVTemplate is not found.
+     */
 	@PutMapping("/{id}")
 	public ResponseEntity<CVTemplate> updateCVTemplate(@Valid @RequestBody CVTemplate CVTemplate, @PathVariable int id) {
 		CVTemplate updatedCVTemplate = service.updateCVTemplate(CVTemplate, id);
@@ -92,6 +135,12 @@ public class CVTemplateController {
 				.build();
 	}
 
+	/**
+     * Deletes a specific CVTemplate instance by ID.
+     *
+     * @param id The ID of the CVTemplate to delete.
+     * @return ResponseEntity with HTTP status OK.
+     */
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteCVTemplate(@PathVariable int id) {
 		service.deleteCVTemplate(id);
@@ -100,6 +149,14 @@ public class CVTemplateController {
 				.build();
 	}
 	
+	/**
+     * Generates a Word document for a specific CVTemplate instance by ID.
+     *
+     * @param id The ID of the CVTemplate to generate the Word document for.
+     * @return ResponseEntity with the generated Word document and HTTP status OK,
+     * or HTTP status NOT_FOUND if the CVTemplate is not found.
+     * @throws IOException if an I/O exception occurs during document generation.
+     */
 	@GetMapping("/CreateFile/{id}")
 	public ResponseEntity<CVTemplate> createWordFile(@PathVariable int id) throws IOException {
 		CVTemplate CVTemplate = service.getCVTemplateById(id);
@@ -116,6 +173,14 @@ public class CVTemplateController {
 				.build();
 	}
 	
+	/**
+     * Generates a PDF document for a specific CVTemplate instance by ID.
+     *
+     * @param id The ID of the CVTemplate to generate the PDF document for.
+     * @return ResponseEntity with the generated PDF document and HTTP status OK,
+     * or HTTP status NOT_FOUND if the CVTemplate is not found.
+     * @throws IOException if an I/O exception occurs during document generation.
+     */
 	@GetMapping("/CreatePDF/{id}")
 	public ResponseEntity<CVTemplate> createPDFFile(@PathVariable int id) throws IOException {
 		CVTemplate CVTemplate = service.getCVTemplateById(id);
