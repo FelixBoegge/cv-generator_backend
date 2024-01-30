@@ -21,17 +21,20 @@ public class MinMaxNumberInputController {
 	
 	private final MinMaxNumberInputService service;
 
+	// Constructor injection of MinMaxNumberInputService
 	public MinMaxNumberInputController(MinMaxNumberInputService service) {
 		this.service = service;
 	}
 	
+	// GET mapping to retrieve minimum and maximum number input settings
 	@GetMapping
 	public ResponseEntity<MinMaxNumberInput> getMinMaxNumberInput() {
 		return ResponseEntity
-				.status(HttpStatus.OK)
-				.body(service.getMinMaxNumberInput());
+				.status(HttpStatus.OK)// Respond with 200 OK status
+				.body(service.getMinMaxNumberInput());// Return MinMaxNumberInput retrieved from the service
 	}
 	
+	// PUT mapping to update minimum and maximum number input settings
 	@PutMapping
 	public ResponseEntity<MinMaxNumberInput> updateMinMaxNumberInput(@Valid @RequestBody MinMaxNumberInput minMaxNumberInput) {
 		return ResponseEntity.ok(service.updateMinMaxNumberInput(minMaxNumberInput));
