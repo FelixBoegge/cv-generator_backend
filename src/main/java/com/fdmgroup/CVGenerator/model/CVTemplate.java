@@ -20,6 +20,7 @@ import org.apache.poi.xwpf.usermodel.XWPFTable;
 import org.apache.poi.xwpf.usermodel.XWPFTableCell;
 import org.apache.poi.xwpf.usermodel.XWPFTableRow;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fdmgroup.CVGenerator.model.enums.Location;
 import com.fdmgroup.CVGenerator.model.enums.Stream;
@@ -35,6 +36,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
@@ -80,7 +82,12 @@ public class CVTemplate {
 	@NotNull(message = "provide stream")
 	@Column(name = "stream", nullable = false)
 	@Enumerated(EnumType.STRING)
-	private Stream stream;;
+	private Stream stream;
+	
+//	@ManyToOne(cascade = CascadeType.ALL)
+//    @JoinColumn(name = "user_id")
+//	@JsonBackReference
+//	private User user;
 
 	@OneToOne(cascade = CascadeType.ALL)
 	@JsonManagedReference
@@ -111,10 +118,12 @@ public class CVTemplate {
 	@JsonManagedReference
 	private List<Interest> interest;
 	
+
 	public CVTemplate() {
 	}
 
-	public CVTemplate(String firstName, String lastName, Location location, Stream stream,
+	public CVTemplate(String firstName, String lastName, Location location, Stream stream, 
+//			User user,
 			ProfilePicture profilePicture, List<Experience> experience, List<Education> education,
 			List<Competence> competence, List<Certificate> certificate, List<Language> language,
 			List<Interest> interest) {
@@ -122,6 +131,7 @@ public class CVTemplate {
 		this.lastName = lastName;
 		this.location = location;
 		this.stream = stream;
+//		this.user = user;
 		this.profilePicture = profilePicture;
 		this.experience = experience;
 		this.education = education;
@@ -653,6 +663,14 @@ public class CVTemplate {
 	public void setStream(Stream stream) {
 		this.stream = stream;
 	}
+	
+//	public User getUser() {
+//		return user;
+//	}
+//
+//	public void setUser(User user) {
+//		this.user = user;
+//	}
 
 	public List<Experience> getExperience() {
 		return experience;

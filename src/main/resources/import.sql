@@ -1,4 +1,8 @@
---CV Template
+-- User
+--INSERT INTO User(user_id, first_name, last_name, email, password, user_role) VALUES (nextval('user_id_seq'), 'Felix', 'Bögge', 'fb@gmail.com', 'password', 'CONSULTANT');
+
+-- CV Template
+--INSERT INTO CV_Template(user_id, CV_id, first_name, last_name, location, stream) VALUES (1, nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'GERMANY', 'TECHNICAL');
 INSERT INTO CV_Template(CV_id, first_name, last_name, location, stream) VALUES (nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'GERMANY', 'TECHNICAL');
 
 -- Education
@@ -37,5 +41,3 @@ INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES 
 INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'German', 'C1');
 INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'Finnish', 'B2');
 INSERT INTO Languages(CV_ID, language_id, language_type, language_level) VALUES (1,nextval('language_id_seq'), 'Spanish', 'B2');
-
--- Language
