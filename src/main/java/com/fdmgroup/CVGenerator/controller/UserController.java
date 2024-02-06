@@ -1,11 +1,26 @@
 package com.fdmgroup.CVGenerator.controller;
 
+import java.net.URI;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.service.UserService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("api/v1/user")
@@ -18,10 +33,110 @@ public class UserController {
 		this.userService = userService;
 	}
 	
+	//_____________________________________________________________________________________________
+	@GetMapping
+	public ResponseEntity<List<User>> getAllUsers() {
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.body(userService.getAllUser());
+	}
 	
+	// GET mappings by specifier (id, firstName/lastName, role, email)_____________________________
+	// id
+	@GetMapping("/{id}")
+	public ResponseEntity<User> getUserById(@PathVariable int id) {
+		User userById = userService.getUserById(id);
+		if (userById != null) {
+			return ResponseEntity
+					.status(HttpStatus.OK)
+					.body(userById);
+		}
+		return ResponseEntity
+				.status(HttpStatus.NOT_FOUND)
+				.build();
+	}
 	
+	// firstName/ lastName
+	@GetMapping("/name/{firstName}{lastName}")
+	public ResponseEntity<List<User>> getUserByFirstNameAndLastName(
+			@PathVariable String firstName, @PathVariable String lastName) {
+		List<User> userByFullName = userService.getUserByFistNameAndLastName(firstName, lastName);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.body(userByFullName);	
+	}
 	
+	// role
+	@GetMapping("/role/{role}")
+	public ResponseEntity<List<User>> getUserByRole(@PathVariable String role) {
+		List<User> userByRole = userService.getUserByRole(role);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.body(userByRole);	
+	}
 	
+	// email
+	@GetMapping("/email/{email}")
+	public ResponseEntity<User> getUserByEmail(@PathVariable String email) {
+		User userByEmail = userService.getUserByEmail(email);
+		if (userByEmail != null) {
+			return ResponseEntity
+					.status(HttpStatus.OK)
+					.body(userByEmail);
+		}
+		return ResponseEntity
+				.status(HttpStatus.NOT_FOUND)
+				.build();
+	}
 	
-
+	//_____________________________________________________________________________________________
+	@PostMapping
+	public ResponseEntity<User> addUser(@Valid @RequestBody User user) {
+		User createdUser = userService.addUser(user);
+		URI location = ServletUriComponentsBuilder
+				.fromCurrentRequest()
+				.path("/{id}")
+				.buildAndExpand(createdUser.getId())
+				.toUri();
+		return ResponseEntity
+				.created(location)
+				.body(createdUser);
+	}
+	
+	// PUT mappings by specifier (id, email)_______________________________________________________
+	// id
+	@PutMapping("/{id}")
+	public ResponseEntity<User> updateUserById(
+			@Valid @RequestBody User user, @PathVariable int id) {
+		return ResponseEntity
+				.ok(userService.updateUserById(user, id));
+	}
+	
+	// email
+	@PutMapping("/email/{email}")
+	public ResponseEntity<User> updateUserByEmail(
+			@Valid @RequestBody User user, @PathVariable String email) {
+		return ResponseEntity
+				.ok(userService.updateUserByEmail(user, email));
+	}
+	
+	// DELETE mappings by specifier (id, email)____________________________________________________
+	// id
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteUserById(@PathVariable int id) {
+		userService.deleteUserById(id);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.build();
+	}
+	
+	// email
+	@DeleteMapping("/email/{email}")
+	public ResponseEntity<Void> deleteUserByEmail(@PathVariable String email) {
+		userService.deleteUserByEmail(email);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.build();
+	}
+	
 }

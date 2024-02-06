@@ -41,12 +41,12 @@ public class UserService {
 	}
 	
 	// email --> optUser
-	public Optional<User> getUserByEmail(String email) {
+	public User getUserByEmail(String email) {
 		Optional<User> optUserEmailGet = userRepo.findByEmail(email);
 		if (optUserEmailGet.isEmpty()) {
 			throw new ResourceNotFoundException("User with email '" + email + "' not found");
 		}
-		return Optional.ofNullable(optUserEmailGet.get());
+		return optUserEmailGet.get();
 	}
 	
 	// role --> List<User>
