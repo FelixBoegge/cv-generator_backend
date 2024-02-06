@@ -63,6 +63,11 @@ public class CVTemplate {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "CVTemplate_id_gen")
 	@Column(name = "CV_id")
 	private int id;
+	
+	@ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "user_id", nullable = false)
+	@JsonBackReference
+	private User user;
 
 	@NotBlank(message = "provide first name")
 	@Size(min = 2, max = 64, message = "First name must have 2-64 characters")
@@ -84,11 +89,6 @@ public class CVTemplate {
 	@Enumerated(EnumType.STRING)
 	private Stream stream;
 	
-//	@ManyToOne(cascade = CascadeType.ALL)
-//    @JoinColumn(name = "user_id")
-//	@JsonBackReference
-//	private User user;
-
 	@OneToOne(cascade = CascadeType.ALL)
 	@JsonManagedReference
 	@JoinColumn(name = "picture_profile_id")
@@ -122,16 +122,15 @@ public class CVTemplate {
 	public CVTemplate() {
 	}
 
-	public CVTemplate(String firstName, String lastName, Location location, Stream stream, 
-//			User user,
+	public CVTemplate(User user, String firstName, String lastName, Location location, Stream stream, 
 			ProfilePicture profilePicture, List<Experience> experience, List<Education> education,
 			List<Competence> competence, List<Certificate> certificate, List<Language> language,
 			List<Interest> interest) {
+		this.user = user;
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.location = location;
 		this.stream = stream;
-//		this.user = user;
 		this.profilePicture = profilePicture;
 		this.experience = experience;
 		this.education = education;
@@ -664,13 +663,13 @@ public class CVTemplate {
 		this.stream = stream;
 	}
 	
-//	public User getUser() {
-//		return user;
-//	}
-//
-//	public void setUser(User user) {
-//		this.user = user;
-//	}
+	public User getUser() {
+		return user;
+	}
+
+	public void setUser(User user) {
+		this.user = user;
+	}
 
 	public List<Experience> getExperience() {
 		return experience;

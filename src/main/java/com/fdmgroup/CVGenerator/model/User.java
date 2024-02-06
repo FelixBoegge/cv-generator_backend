@@ -21,7 +21,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name="Users")
+@Table(name = "Users")
 public class User {
 	
 	@Id
@@ -42,7 +42,7 @@ public class User {
 	
 	@NotBlank(message = "provide email address")
 	@Size(min = 2, max = 64, message = "Email address must have 2-64 characters")
-	@Column(name = "email", nullable = false)
+	@Column(name = "email", nullable = false, unique = true)
 	private String email;
 	
 	@NotBlank(message = "provide password")
@@ -55,9 +55,9 @@ public class User {
 	@Enumerated(EnumType.STRING)
 	private UserRole role;
 	
-//	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-//	@JsonManagedReference
-//	private List<CVTemplate> CVs;
+	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+	@JsonManagedReference
+	private List<CVTemplate> CVs;
 
 	public User() {}
 
@@ -66,14 +66,13 @@ public class User {
 			@NotBlank(message = "provide last name") @Size(min = 2, max = 64, message = "Last name must have 2-64 characters") String lastName,
 			@NotBlank(message = "provide email address") @Size(min = 2, max = 64, message = "Email address must have 2-64 characters") String email,
 			@NotBlank(message = "provide password") @Size(min = 6, max = 64, message = "Password must have 6-64 characters") String password,
-			@NotNull(message = "provide user role") UserRole role) {
-//			List<CVTemplate> cVs) {
+			@NotNull(message = "provide user role") UserRole role, List<CVTemplate> cVs) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.email = email;
 		this.password = password;
 		this.role = role;
-//		CVs = cVs;
+		CVs = cVs;
 	}
 
 
@@ -126,12 +125,12 @@ public class User {
 		this.role = role;
 	}
 
-//	public List<CVTemplate> getCVs() {
-//		return CVs;
-//	}
-//
-//	public void setCVs(List<CVTemplate> cVs) {
-//		CVs = cVs;
-//	}
-//	
+	public List<CVTemplate> getCVs() {
+		return CVs;
+	}
+
+	public void setCVs(List<CVTemplate> cVs) {
+		CVs = cVs;
+	}
+	
 }
