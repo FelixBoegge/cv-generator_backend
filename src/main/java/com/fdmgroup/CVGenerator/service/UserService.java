@@ -8,23 +8,25 @@ import org.springframework.stereotype.Service;
 import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.repository.UserRepository;
+import com.fdmgroup.CVGenerator.repository.UserRoleRepository;
 
 @Service
 public class UserService {
 	
 	private final UserRepository userRepo;
+	private final UserRoleRepository userRoleRepo;
 
-	public UserService(UserRepository userRepo) {
+	public UserService(UserRepository userRepo, UserRoleRepository userRoleRepo) {
 		this.userRepo = userRepo;
+		this.userRoleRepo = userRoleRepo;
 	}
-	
-	
+
 	// Get all Users_______________________________________________________________________________
 	public List<User> getAllUser() {
 		return userRepo.findAll();
 	}
 	
-	// Get User(s) by specifier ___________________________________________________________________
+	// Get User(s) by specifier____________________________________________________________________
 	// id --> optUser
 	public User getUserById(int id) {
 		Optional<User> optUserIdGet = userRepo.findById(id);
@@ -51,16 +53,14 @@ public class UserService {
 	
 	// role --> List<User>
 	public List<User> getUserByRole(String role) {
-		List<User> userByRole = userRepo.findByRole(role);
+		List<User> userByRole = userRepo.findByRole(userRoleRepo.findByRoleName(role));
 		return userByRole;
 	}
-	
 	
 	// Add User____________________________________________________________________________________
 	public User addUser(User user) {
 		return userRepo.save(user);
 	}
-	
 	
 	// Update User by specifier____________________________________________________________________
 	// id
@@ -82,7 +82,6 @@ public class UserService {
 		user.setId(optUserEmailUpdate.get().getId());
 		return userRepo.save(user);
 	}
-	
 	
 	// Delete User by specifier____________________________________________________________________
 	// id

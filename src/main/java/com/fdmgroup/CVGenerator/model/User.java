@@ -2,17 +2,17 @@ package com.fdmgroup.CVGenerator.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
-import com.fdmgroup.CVGenerator.model.enums.UserRole;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
@@ -50,29 +50,24 @@ public class User {
 	@Column(name = "password", nullable = false)
 	private String password;
 	
-	@NotNull(message = "provide user role")
-	@Column(name = "user_role")
-	@Enumerated(EnumType.STRING)
+	@ManyToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "user_role_id", nullable = false)
+	@JsonBackReference
 	private UserRole role;
 	
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+//	@JoinColumn(name = "user_id", nullable = false)
 	@JsonManagedReference
 	private List<CVTemplate> CVs;
 
 	public User() {}
 
-	public User(
-			@NotBlank(message = "provide first name") @Size(min = 2, max = 64, message = "First name must have 2-64 characters") String firstName,
-			@NotBlank(message = "provide last name") @Size(min = 2, max = 64, message = "Last name must have 2-64 characters") String lastName,
-			@NotBlank(message = "provide email address") @Size(min = 2, max = 64, message = "Email address must have 2-64 characters") String email,
-			@NotBlank(message = "provide password") @Size(min = 6, max = 64, message = "Password must have 6-64 characters") String password,
-			@NotNull(message = "provide user role") UserRole role, List<CVTemplate> cVs) {
+	public User(String firstName, String lastName, String email,  String password, UserRole role) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.email = email;
 		this.password = password;
 		this.role = role;
-		CVs = cVs;
 	}
 
 
@@ -131,6 +126,11 @@ public class User {
 
 	public void setCVs(List<CVTemplate> cVs) {
 		CVs = cVs;
+	}
+	
+	@Override
+	public String toString() {
+		return firstName + lastName + " - " + role;
 	}
 	
 }

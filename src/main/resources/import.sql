@@ -1,5 +1,8 @@
+-- User Role
+INSERT INTO User_Roles(user_role_id, role_name) VALUES (nextval('user_role_id_seq'), 'Admin');
+
 -- User
-INSERT INTO Users(user_id, first_name, last_name, email, password, user_role) VALUES (nextval('user_id_seq'), 'Felix', 'Bögge', 'fb@gmail.com', 'password', 'CONSULTANT');
+INSERT INTO Users(user_id, first_name, last_name, email, password, user_role_id) VALUES (nextval('user_id_seq'), 'Felix', 'Bögge', 'fb@gmail.com', 'password', 1);
 
 -- CV Template
 INSERT INTO CV_Template(user_id, CV_id, first_name, last_name, location, stream) VALUES (1, nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'GERMANY', 'TECHNICAL');
