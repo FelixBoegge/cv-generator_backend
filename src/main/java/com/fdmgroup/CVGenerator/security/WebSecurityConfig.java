@@ -9,22 +9,28 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
+import lombok.RequiredArgsConstructor;
+
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class WebSecurityConfig {
 	
 	private final JwtAuthenticationFilter jwtAuthenticationFilter;
-	
-	public WebSecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
-		this.jwtAuthenticationFilter = jwtAuthenticationFilter;
-	}
 
 	//Spring Security is enabled by default
 	//If there was no this method everything would be restricted
-	//We would need to get authorized to enter h2 (redirect to spring security login page) or to use postman (don't know how to authorize in postman)
+	//We would need to get authorized to enter h2 (redirect to spring security login page) or to use postman (don't know how to authorize in postman)\
+	/** 
+	 * Method authenticates user
+	 * @param object of class HttpSecurity
+	 * @return	object of class HttpSecurity.builder
+	 * @throws Exception
+	 */
 	@Bean
 	public SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
-		http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+		// add jwtAuthenticationFilter before anything
+		http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);	
 		
 		http
 			.headers().disable()	//without this browser won't show h2 database
