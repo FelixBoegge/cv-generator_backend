@@ -1,18 +1,8 @@
 package com.fdmgroup.CVGenerator;
 
-import java.util.ArrayList;
-import java.util.Properties;
-
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.ApplicationListener;
-import org.springframework.context.annotation.Bean;
 
-import com.fdmgroup.CVGenerator.model.User;
-import com.fdmgroup.CVGenerator.model.UserRole;
-import com.fdmgroup.CVGenerator.service.UserRoleService;
-import com.fdmgroup.CVGenerator.service.UserService;
 
 @SpringBootApplication
 public class CvGeneratorBackendNewApplication {
