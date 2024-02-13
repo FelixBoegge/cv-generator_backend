@@ -52,6 +52,10 @@ public class WebSecurityConfig {
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/auth/login")).permitAll()		//our login controller is accessible for all
 				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/min-max-number-input")).permitAll()
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/stream-specifics")).permitAll()
+				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/test/admin")).hasRole("ADMIN")
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/user")).hasRole("ADMIN")
