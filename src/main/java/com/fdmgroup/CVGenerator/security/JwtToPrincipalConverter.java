@@ -37,7 +37,7 @@ public class JwtToPrincipalConverter {
 	 */
 	public UserPrincipal convert(DecodedJWT jwt) {
 		return UserPrincipal.builder() // we return UserPrincpal builder (Lombok)
-				.userId(Long.valueOf(jwt.getSubject())) // passing to it ID form decoded token (when we create token in
+				.userId(Integer.valueOf(jwt.getSubject())) // passing to it ID form decoded token (when we create token in
 														// JwtProperties.issue() we use ID as subject, so here we grab
 														// this ID from decoded token)
 				.userEmail(jwt.getClaim("e").asString()) // and userEmail from decoded token (we added userEmail under

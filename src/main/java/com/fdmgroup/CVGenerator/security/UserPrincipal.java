@@ -20,7 +20,7 @@ import lombok.Getter;
 @Builder	//(Lombok) adds builder() method which creates object of this class (instead of normal new syntax)
 public class UserPrincipal implements UserDetails {
 	
-	private final Long userId;
+	private final int userId;
 	
 	private final String userEmail;
 	

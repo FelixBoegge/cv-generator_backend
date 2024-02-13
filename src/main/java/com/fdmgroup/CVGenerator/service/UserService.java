@@ -10,16 +10,13 @@ import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.repository.UserRepository;
 import com.fdmgroup.CVGenerator.repository.UserRoleRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class UserService {
 	
 	private final UserRepository userRepo;
-	private final UserRoleRepository userRoleRepo;
-
-	public UserService(UserRepository userRepo, UserRoleRepository userRoleRepo) {
-		this.userRepo = userRepo;
-		this.userRoleRepo = userRoleRepo;
-	}
 
 	// Get all Users_______________________________________________________________________________
 	public List<User> getAllUser() {
@@ -28,7 +25,7 @@ public class UserService {
 	
 	// Get User(s) by specifier____________________________________________________________________
 	// id --> optUser
-	public User getUserById(Long id) {
+	public User getUserById(int id) {
 		Optional<User> optUserIdGet = userRepo.findById(id);
 		if (optUserIdGet.isEmpty()) {
 			throw new ResourceNotFoundException("User with id: " + id + " not found!");
@@ -53,7 +50,7 @@ public class UserService {
 	
 	// role --> List<User>
 	public List<User> getUserByRole(String role) {
-		List<User> userByRole = userRepo.findByRole(userRoleRepo.findByRoleName(role));
+		List<User> userByRole = userRepo.findByRole(role);
 		return userByRole;
 	}
 	
@@ -64,7 +61,7 @@ public class UserService {
 	
 	// Update User by specifier____________________________________________________________________
 	// id
-	public User updateUserById(User user, Long id) {
+	public User updateUserById(User user, int id) {
 		Optional<User> optUserIdUpdate = userRepo.findById(id);
 		if (optUserIdUpdate.isEmpty()) {
 			throw new ResourceNotFoundException("User with id: " + id + " not found!");
@@ -85,7 +82,7 @@ public class UserService {
 	
 	// Delete User by specifier____________________________________________________________________
 	// id
-	public void deleteUserById(Long id) {
+	public void deleteUserById(int id) {
 		Optional<User> optUserIdDelete = userRepo.findById(id);
 		if (optUserIdDelete.isEmpty()) {
 			throw new ResourceNotFoundException("User with id: " + id + " not found!");

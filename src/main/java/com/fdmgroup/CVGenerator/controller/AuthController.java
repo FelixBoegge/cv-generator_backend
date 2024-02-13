@@ -1,9 +1,5 @@
 package com.fdmgroup.CVGenerator.controller;
 
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,8 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.fdmgroup.CVGenerator.model.LoginRequest;
 import com.fdmgroup.CVGenerator.model.LoginResponse;
-import com.fdmgroup.CVGenerator.security.JwtIssuer;
-import com.fdmgroup.CVGenerator.security.UserPrincipal;
+import com.fdmgroup.CVGenerator.service.AuthService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -25,8 +20,7 @@ import lombok.RequiredArgsConstructor;
 public class AuthController {
 	
 
-	private final JwtIssuer jwtIssuer; //Lombok creates constructor which initializes this property
-	private final AuthenticationManager authenticationManager;
+	private final AuthService authService;
 	
 	
 //	public AuthController(JwtIssuer jwtIssuer, AuthenticationManager authenticationManager) {
@@ -37,16 +31,7 @@ public class AuthController {
 
 	@PostMapping("/login")
 	public LoginResponse login(@RequestBody @Validated LoginRequest request) {
-		var authentication = authenticationManager.authenticate(
-				new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
-		);
-		SecurityContextHolder.getContext().setAuthentication(authentication);
-		var principal = (UserPrincipal) authentication.getPrincipal();
-		
-		var roles = principal.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList();
-	
-		var token = jwtIssuer.issue(principal.getUserId(), principal.getUserEmail(), roles);
-		return new LoginResponse(token);
+		return authService.attemptLogin(request.getEmail(), request.getPassword());
 	}
 	
 }

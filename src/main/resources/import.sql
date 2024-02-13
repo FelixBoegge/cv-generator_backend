@@ -1,11 +1,11 @@
 -- User Role
-INSERT INTO User_Roles(user_role_id, role_name) VALUES (nextval('user_role_id_seq'), 'Admin');
-INSERT INTO User_Roles(user_role_id, role_name) VALUES (nextval('user_role_id_seq'), 'Consultant');
+-- INSERT INTO User_Roles(user_role_id, role_name) VALUES (nextval('user_role_id_seq'), 'Admin');
+-- INSERT INTO User_Roles(user_role_id, role_name) VALUES (nextval('user_role_id_seq'), 'Consultant');
 
 -- User
-INSERT INTO Users(user_id, first_name, last_name, email, password, user_role_id) VALUES (nextval('user_id_seq'), 'Obiwan', 'Kenobi', 'obikenobi@gmail.com', '$2a$12$8bNVv3HkS.rQGyHP/UFv0uQwA3lxtXzHCfij6/XR3ViZipzbjEt0i', 1);
-INSERT INTO Users(user_id, first_name, last_name, email, password, user_role_id) VALUES (nextval('user_id_seq'), 'Anakin', 'Skywalker', 'any@gmail.com', '$2a$12$8bNVv3HkS.rQGyHP/UFv0uQwA3lxtXzHCfij6/XR3ViZipzbjEt0i', 2);
-INSERT INTO Users(user_id, first_name, last_name, email, password, user_role_id) VALUES (nextval('user_id_seq'), 'Felix', 'Bögge', 'fb@gmail.com', '$2a$12$8bNVv3HkS.rQGyHP/UFv0uQwA3lxtXzHCfij6/XR3ViZipzbjEt0i', 1);
+INSERT INTO Users(user_id, first_name, last_name, email, password, user_role) VALUES (nextval('user_id_seq'), 'Obiwan', 'Kenobi', 'admin@gmail.com', '$2a$12$8bNVv3HkS.rQGyHP/UFv0uQwA3lxtXzHCfij6/XR3ViZipzbjEt0i', 'ROLE_ADMIN');
+INSERT INTO Users(user_id, first_name, last_name, email, password, user_role) VALUES (nextval('user_id_seq'), 'Anakin', 'Skywalker', 'consultant@gmail.com', '$2a$12$8bNVv3HkS.rQGyHP/UFv0uQwA3lxtXzHCfij6/XR3ViZipzbjEt0i', 'ROLE_CONSULTANT');
+INSERT INTO Users(user_id, first_name, last_name, email, password, user_role) VALUES (nextval('user_id_seq'), 'Felix', 'Bögge', 'fb@gmail.com', '$2a$12$8bNVv3HkS.rQGyHP/UFv0uQwA3lxtXzHCfij6/XR3ViZipzbjEt0i', 'ROLE_ADMIN');
 
 -- CV Template
 INSERT INTO CV_Template(user_id, CV_id, first_name, last_name, location, stream) VALUES (3, nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'GERMANY', 'TECHNICAL');

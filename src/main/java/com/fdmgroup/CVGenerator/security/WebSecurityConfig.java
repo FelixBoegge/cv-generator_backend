@@ -6,6 +6,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -21,19 +22,7 @@ import lombok.RequiredArgsConstructor;
 public class WebSecurityConfig {
 	
 	private final JwtAuthenticationFilter jwtAuthenticationFilter;
-
 	private final CustomUserDetailsService customUserDetailsService;
-	
-	
-
-//	public WebSecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter,
-//			CustomUserDetailsService customUserDetailsService) {
-//		this.jwtAuthenticationFilter = jwtAuthenticationFilter;
-//		this.customUserDetailsService = customUserDetailsService;
-//	}
-
-
-
 
 	//Spring Security is enabled by default
 	//If there was no this method everything would be restricted
@@ -50,16 +39,23 @@ public class WebSecurityConfig {
 		http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);	
 		
 		http
-			.headers().disable()	//without this browser won't show h2 database
-			.cors().disable()	//only for tutorial
-			.csrf().disable()	//only for tutorial
-			.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
-			.formLogin().disable()		//it disables spring security login form
-			.securityMatcher("/**")		//it makes this configuration work on whole application
-			.authorizeHttpRequests((t) -> t
-				.requestMatchers(AntPathRequestMatcher.antMatcher("/h2-console/**")).permitAll()	//our database (/h2-console/**) is accessible for all
-				.requestMatchers(AntPathRequestMatcher.antMatcher("/api/v1/auth/login")).permitAll()		//our login controller is accessible for all
-				.anyRequest().authenticated()	//anything else requires authentication (it means, at the moment postman is blocked)
+			.headers(AbstractHttpConfigurer::disable)						//without this browser won't show h2 database
+			.cors(AbstractHttpConfigurer::disable)							//only for tutorial
+			.csrf(AbstractHttpConfigurer::disable)							//only for tutorial
+			.sessionManagement(s -> s.sessionCreationPolicy(
+					SessionCreationPolicy.STATELESS))
+			.formLogin(AbstractHttpConfigurer::disable)						//it disables spring security login form
+			.securityMatcher("/**")											//it makes this configuration work on whole application
+			.authorizeHttpRequests(registry -> registry
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/h2-console/**")).permitAll()			//our database (/h2-console/**) is accessible for all
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/auth/login")).permitAll()		//our login controller is accessible for all
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/test/admin")).hasRole("ADMIN")
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/user")).hasRole("ADMIN")
+				.anyRequest().authenticated()								//anything else requires authentication (it means, at the moment postman is blocked)
 			);
 		
 		return http.build();
@@ -71,12 +67,15 @@ public class WebSecurityConfig {
 		return new BCryptPasswordEncoder();
 	}
 	
+	
 	@Bean
 	public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
-		return http.getSharedObject(AuthenticationManagerBuilder.class)
-				.userDetailsService(customUserDetailsService)
-				.passwordEncoder(passwordEncoder())
-				.and().build();
+		var builder = http.getSharedObject(AuthenticationManagerBuilder.class);
+		builder
+			.userDetailsService(customUserDetailsService)
+			.passwordEncoder(passwordEncoder());
+		
+		return builder.build();
 	}
 
 }
