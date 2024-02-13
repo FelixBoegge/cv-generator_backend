@@ -10,8 +10,14 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Getter;
 
+/**
+ * UserPrincipal
+ * @param userId
+ * @param userEmail
+ * @param authorities
+ */
 @Getter
-@Builder
+@Builder	//(Lombok) adds builder() method which creates object of this class (instead of normal new syntax)
 public class UserPrincipal implements UserDetails {
 	
 	private final Long userId;
