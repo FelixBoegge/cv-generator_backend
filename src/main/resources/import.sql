@@ -1,11 +1,14 @@
 -- User Role
 INSERT INTO User_Roles(user_role_id, role_name) VALUES (nextval('user_role_id_seq'), 'Admin');
+INSERT INTO User_Roles(user_role_id, role_name) VALUES (nextval('user_role_id_seq'), 'Consultant');
 
 -- User
-INSERT INTO Users(user_id, first_name, last_name, email, password, user_role_id) VALUES (nextval('user_id_seq'), 'Felix', 'Bögge', 'fb@gmail.com', 'password', 1);
+INSERT INTO Users(user_id, first_name, last_name, email, password, user_role_id) VALUES (nextval('user_id_seq'), 'Obiwan', 'Kenobi', 'obikenobi@gmail.com', '$2a$12$8bNVv3HkS.rQGyHP/UFv0uQwA3lxtXzHCfij6/XR3ViZipzbjEt0i', 1);
+INSERT INTO Users(user_id, first_name, last_name, email, password, user_role_id) VALUES (nextval('user_id_seq'), 'Anakin', 'Skywalker', 'any@gmail.com', '$2a$12$8bNVv3HkS.rQGyHP/UFv0uQwA3lxtXzHCfij6/XR3ViZipzbjEt0i', 2);
+INSERT INTO Users(user_id, first_name, last_name, email, password, user_role_id) VALUES (nextval('user_id_seq'), 'Felix', 'Bögge', 'fb@gmail.com', '$2a$12$8bNVv3HkS.rQGyHP/UFv0uQwA3lxtXzHCfij6/XR3ViZipzbjEt0i', 1);
 
 -- CV Template
-INSERT INTO CV_Template(user_id, CV_id, first_name, last_name, location, stream) VALUES (1, nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'GERMANY', 'TECHNICAL');
+INSERT INTO CV_Template(user_id, CV_id, first_name, last_name, location, stream) VALUES (3, nextval('CVTemplate_id_seq'), 'Felix', 'Bögge', 'GERMANY', 'TECHNICAL');
 
 -- Education
 INSERT INTO Education(education_id, CV_id, degree, study_title, university_name, university_place, start_date, end_date, thesis_title) VALUES (nextval('education_id_seq'), 1, 'B. Sc.', 'Mechatronics', 'HS Osnabrück', 'Osnabrück', '10/2011', '10/2015', 'Construction of a load handling device');

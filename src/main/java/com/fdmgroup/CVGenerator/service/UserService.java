@@ -28,7 +28,7 @@ public class UserService {
 	
 	// Get User(s) by specifier____________________________________________________________________
 	// id --> optUser
-	public User getUserById(int id) {
+	public User getUserById(Long id) {
 		Optional<User> optUserIdGet = userRepo.findById(id);
 		if (optUserIdGet.isEmpty()) {
 			throw new ResourceNotFoundException("User with id: " + id + " not found!");
@@ -64,7 +64,7 @@ public class UserService {
 	
 	// Update User by specifier____________________________________________________________________
 	// id
-	public User updateUserById(User user, int id) {
+	public User updateUserById(User user, Long id) {
 		Optional<User> optUserIdUpdate = userRepo.findById(id);
 		if (optUserIdUpdate.isEmpty()) {
 			throw new ResourceNotFoundException("User with id: " + id + " not found!");
@@ -85,7 +85,7 @@ public class UserService {
 	
 	// Delete User by specifier____________________________________________________________________
 	// id
-	public void deleteUserById(int id) {
+	public void deleteUserById(Long id) {
 		Optional<User> optUserIdDelete = userRepo.findById(id);
 		if (optUserIdDelete.isEmpty()) {
 			throw new ResourceNotFoundException("User with id: " + id + " not found!");

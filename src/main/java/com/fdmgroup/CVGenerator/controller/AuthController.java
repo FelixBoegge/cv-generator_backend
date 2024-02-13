@@ -1,7 +1,9 @@
 package com.fdmgroup.CVGenerator.controller;
 
-import java.util.List;
-
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.fdmgroup.CVGenerator.model.LoginRequest;
 import com.fdmgroup.CVGenerator.model.LoginResponse;
 import com.fdmgroup.CVGenerator.security.JwtIssuer;
+import com.fdmgroup.CVGenerator.security.UserPrincipal;
 
 @RestController
 @RequestMapping(value = "/api/v1/auth")
@@ -19,14 +22,26 @@ import com.fdmgroup.CVGenerator.security.JwtIssuer;
 public class AuthController {
 	
 	private final JwtIssuer jwtIssuer;
+	private final AuthenticationManager authenticationManager;
 	
-	public AuthController(JwtIssuer jwtIssuer) {
+	
+	public AuthController(JwtIssuer jwtIssuer, AuthenticationManager authenticationManager) {
 		this.jwtIssuer = jwtIssuer;
+		this.authenticationManager = authenticationManager;
 	}
 
+
 	@PostMapping("/login")
-	public LoginResponse login(@RequestBody @Validated LoginRequest request) {		
-		var token = jwtIssuer.issue(1L, request.getEmail(), List.of("USER"));
+	public LoginResponse login(@RequestBody @Validated LoginRequest request) {
+		var authentication = authenticationManager.authenticate(
+				new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
+		);
+		SecurityContextHolder.getContext().setAuthentication(authentication);
+		var principal = (UserPrincipal) authentication.getPrincipal();
+		
+		var roles = principal.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList();
+	
+		var token = jwtIssuer.issue(principal.getUserId(), principal.getUserEmail(), roles);
 		return new LoginResponse(token);
 	}
 }

@@ -3,6 +3,7 @@ package com.fdmgroup.CVGenerator.model;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
@@ -17,7 +18,6 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @Entity
@@ -28,7 +28,7 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "user_gen")
 	@SequenceGenerator(name = "user_gen", sequenceName = "user_id_seq", allocationSize = 1)
 	@Column(name="user_id")
-	private int id;
+	private Long id;
 	
 	@NotBlank(message = "provide first name")
 	@Size(min = 2, max = 64, message = "First name must have 2-64 characters")
@@ -48,6 +48,7 @@ public class User {
 	@NotBlank(message = "provide password")
 	@Size(min = 6, max = 64, message = "Password must have 6-64 characters")
 	@Column(name = "password", nullable = false)
+	@JsonIgnore
 	private String password;
 	
 	@ManyToOne(cascade = CascadeType.ALL)
@@ -72,11 +73,11 @@ public class User {
 
 
 
-	public int getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 

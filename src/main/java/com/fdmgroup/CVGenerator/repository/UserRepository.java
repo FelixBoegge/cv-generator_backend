@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.model.UserRole;
 
-public interface UserRepository extends JpaRepository<User, Integer>{
+public interface UserRepository extends JpaRepository<User, Long>{
 	
 	List<User> findByFirstNameAndLastName(String firstName, String lastName);
 	
