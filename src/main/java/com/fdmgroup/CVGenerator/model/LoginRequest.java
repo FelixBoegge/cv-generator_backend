@@ -1,5 +1,8 @@
 package com.fdmgroup.CVGenerator.model;
 
+/**
+ * LoginRequest represents data of login request (@see AuthController)
+ */
 public class LoginRequest {
 	private String email;
 	private String password;
