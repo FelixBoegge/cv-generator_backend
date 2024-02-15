@@ -40,7 +40,7 @@ public class JwtToPrincipalConverter {
 				.userId(Integer.valueOf(jwt.getSubject())) // passing to it ID form decoded token (when we create token in
 														// JwtProperties.issue() we use ID as subject, so here we grab
 														// this ID from decoded token)
-				.userEmail(jwt.getClaim("e").asString()) // and userEmail from decoded token (we added userEmail under
+				.userEmail(jwt.getClaim("email").asString()) // and userEmail from decoded token (we added userEmail under
 															// key "e" to token in JwtProperties.issue())
 				.authorities(extractedAuthoritiesFromClaim(jwt)) // and authorities from decoded token (we added
 																	// userRoles

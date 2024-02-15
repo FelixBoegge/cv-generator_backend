@@ -29,9 +29,6 @@ public class CustomUserDetailsService implements UserDetailsService {
 				.authorities(List.of(new SimpleGrantedAuthority(user.getRole())))
 				.password(user.getPassword())
 				.build();
-
 	}
 	
-	
-
 }

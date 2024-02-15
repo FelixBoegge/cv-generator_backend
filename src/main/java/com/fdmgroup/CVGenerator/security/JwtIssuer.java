@@ -40,7 +40,7 @@ public class JwtIssuer {
 				.withExpiresAt(Instant.now().plus(Duration.of(1, ChronoUnit.DAYS))) // token expires after one day
 																					// (should be ~5 minutes, and then
 																					// refresh)
-				.withClaim("e", userEmail).withClaim("a", userRoles)
+				.withClaim("email", userEmail).withClaim("a", userRoles)
 //				.sign(Algorithm.HMAC256("secret"))		//token sign - "secret" is our secret key and it is hashed by algorithm HMAC256. Never do that!
 				.sign(Algorithm.HMAC256(properties.getSecretKey())); // Instead get secret key from separate class (and
 																		// finally from application properties)

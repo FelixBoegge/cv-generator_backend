@@ -1,6 +1,7 @@
 package com.fdmgroup.CVGenerator.controller;
 
 import java.net.URI;
+import java.security.Principal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.service.UserService;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 @RestController
@@ -54,6 +56,15 @@ public class UserController {
 		return ResponseEntity
 				.status(HttpStatus.NOT_FOUND)
 				.build();
+	}
+	
+	@GetMapping("/you")
+	public ResponseEntity<User> getYourUser(HttpServletRequest request) {
+		Principal principal = request.getUserPrincipal();
+		User user = userService.getUserByEmail(principal.getName());
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.body(user);
 	}
 	
 	// firstName/ lastName

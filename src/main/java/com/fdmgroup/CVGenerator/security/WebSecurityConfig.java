@@ -2,6 +2,7 @@ package com.fdmgroup.CVGenerator.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -52,13 +53,16 @@ public class WebSecurityConfig {
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/auth/login")).permitAll()		//our login controller is accessible for all
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/api/v1/min-max-number-input")).permitAll()
+						.antMatcher(HttpMethod.GET, "/api/v1/min-max-number-input")).permitAll()
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/stream-specifics")).permitAll()
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/test/admin")).hasRole("ADMIN")
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/user")).hasRole("ADMIN")
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/cv-template/user/**")).permitAll()
+					
 				.anyRequest().authenticated()								//anything else requires authentication (it means, at the moment postman is blocked)
 			);
 		

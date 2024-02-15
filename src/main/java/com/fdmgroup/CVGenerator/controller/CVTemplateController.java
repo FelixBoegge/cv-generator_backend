@@ -1,10 +1,9 @@
 package com.fdmgroup.CVGenerator.controller;
 
 import java.io.IOException;
-import java.net.URI;
+import java.security.Principal;
 import java.util.List;
 
-import org.aspectj.lang.annotation.RequiredTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -20,12 +19,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.fdmgroup.CVGenerator.mapper.CVTemplateMapper;
 import com.fdmgroup.CVGenerator.model.CVTemplate;
 import com.fdmgroup.CVGenerator.service.CVTemplateService;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 
@@ -43,18 +42,18 @@ import jakarta.validation.Valid;
 @CrossOrigin(origins="http://localhost:3000")
 public class CVTemplateController {
 	
-	@Autowired private CVTemplateService service;
+	@Autowired private CVTemplateService cvTemplateService;
 	@Autowired private CVTemplateMapper cvTemplateMapper;
 	
 	/**
-     * Constructs a new CVTemplateController with the specified services and mapper.
+     * Constructs a new CVTemplateController with the specified cvTemplateServices and mapper.
      *
-     * @param service The CVTemplateService for handling business logic.
+     * @param cvTemplateService The CVTemplateService for handling business logic.
      * @param cvTemplateMapper The CVTemplateMapper for converting DTOs to entities.
      */
-	public CVTemplateController(CVTemplateService service, CVTemplateMapper cvTemplateMapper) {
+	public CVTemplateController(CVTemplateService cvTemplateService, CVTemplateMapper cvTemplateMapper) {
 		super();
-		this.service = service;
+		this.cvTemplateService = cvTemplateService;
 		this.cvTemplateMapper = cvTemplateMapper;
 	}
 	
@@ -67,7 +66,7 @@ public class CVTemplateController {
 	public ResponseEntity<List<CVTemplate>> getCVTemplates() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
-				.body(service.getAllCVTemplate());
+				.body(cvTemplateService.getAllCVTemplate());
 	}
 
     /**
@@ -79,7 +78,7 @@ public class CVTemplateController {
      */
 	@GetMapping("/{id}")
 	public ResponseEntity<CVTemplate> getCVTemplateById(@PathVariable int id) {
-		CVTemplate CVTemplate = service.getCVTemplateById(id);
+		CVTemplate CVTemplate = cvTemplateService.getCVTemplateById(id);
 		if (CVTemplate != null) {
 			return ResponseEntity
 					.status(HttpStatus.OK)
@@ -88,6 +87,16 @@ public class CVTemplateController {
 		return ResponseEntity
 				.status(HttpStatus.NOT_FOUND)
 				.build();
+	}
+	
+	
+	@GetMapping("/your-cvs")
+	public ResponseEntity<List<CVTemplate>> getCVTemplateByUser(HttpServletRequest request) {
+		Principal principal = request.getUserPrincipal();
+		List<CVTemplate> cvTemplatesByUser = cvTemplateService.getCVTemplateByUser(principal.getName());
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.body(cvTemplatesByUser);
 	}
 	
     /**
@@ -108,7 +117,7 @@ public class CVTemplateController {
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
 
-			service.addCVTemplate(cvTemplate);
+			cvTemplateService.addCVTemplate(cvTemplate);
 
 			return ResponseEntity.ok().headers(headers).body(documentContent);
 		} catch (IOException | IllegalArgumentException e) {
@@ -126,7 +135,7 @@ public class CVTemplateController {
      */
 	@PutMapping("/{id}")
 	public ResponseEntity<CVTemplate> updateCVTemplate(@Valid @RequestBody CVTemplate CVTemplate, @PathVariable int id) {
-		CVTemplate updatedCVTemplate = service.updateCVTemplate(CVTemplate, id);
+		CVTemplate updatedCVTemplate = cvTemplateService.updateCVTemplate(CVTemplate, id);
 		if (updatedCVTemplate != null) {
 			return ResponseEntity
 					.ok(updatedCVTemplate);
@@ -144,7 +153,7 @@ public class CVTemplateController {
      */
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteCVTemplate(@PathVariable int id) {
-		service.deleteCVTemplate(id);
+		cvTemplateService.deleteCVTemplate(id);
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.build();
@@ -160,7 +169,7 @@ public class CVTemplateController {
      */
 	@GetMapping("/CreateFile/{id}")
 	public ResponseEntity<CVTemplate> createWordFile(@PathVariable int id) throws IOException {
-		CVTemplate CVTemplate = service.getCVTemplateById(id);
+		CVTemplate CVTemplate = cvTemplateService.getCVTemplateById(id);
 		if (CVTemplate != null) {
 			
 			CVTemplate.generateWord();
@@ -184,7 +193,7 @@ public class CVTemplateController {
      */
 	@GetMapping("/CreatePDF/{id}")
 	public ResponseEntity<CVTemplate> createPDFFile(@PathVariable int id) throws IOException {
-		CVTemplate CVTemplate = service.getCVTemplateById(id);
+		CVTemplate CVTemplate = cvTemplateService.getCVTemplateById(id);
 		if (CVTemplate != null) {
 			
 			CVTemplate.generatePDF();
