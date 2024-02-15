@@ -12,6 +12,9 @@ import com.fdmgroup.CVGenerator.security.UserPrincipal;
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * AuthService tries to authenticate user (by email address and password) and return authentication token if succeed.
+ */
 @Service
 @RequiredArgsConstructor
 public class AuthService {

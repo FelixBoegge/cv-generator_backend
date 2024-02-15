@@ -9,7 +9,7 @@ import com.auth0.jwt.interfaces.DecodedJWT;
 import lombok.RequiredArgsConstructor;
 
 /**
- * JwtProperties is class which decodes token (and verifies sign of token)
+ * JwtDecoder is class which decodes token (and verifies sign of token)
  * 
  * @param object of class JwtProperties which stores secret key which (hashed)
  *               is sign of token

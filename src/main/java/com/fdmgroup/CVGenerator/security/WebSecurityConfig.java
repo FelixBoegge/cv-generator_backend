@@ -17,6 +17,23 @@ import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Configuration of Spring Security. 
+ * In WebSecurityConfig you can define:
+ * <ul>
+ * <li> which endpoints (methods in controllers) are permitted to which users (e.g. only ADMIN user can access /api/v1/user endpoint), </li>
+ * <li> form of authentication (e.g. default Spring Security login form), </li>
+ * <li> sending headers, accepting redirections, using data from different domains and other. </li>
+ * </ul>
+ * 
+ * If you add Spring Security in pom file it is enabled by default. Every pages or endpoints are restricted. Pages redirect to Pring Security Login Page by default.
+ * To change default rules you need to add method 
+ * 		@Bean
+ * 		public SecurityFilterChain applicationSecurity(HttpSecurity http){}
+ * 
+ *  @param object of class JwtAuthenticationFilter
+ *  @param object of class CustomUserDetailsService
+ */
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -25,20 +42,26 @@ public class WebSecurityConfig {
 	private final JwtAuthenticationFilter jwtAuthenticationFilter;
 	private final CustomUserDetailsService customUserDetailsService;
 
-	//Spring Security is enabled by default
-	//If there was no this method everything would be restricted
-	//We would need to get authorized to enter h2 (redirect to spring security login page) or to use postman (don't know how to authorize in postman)\
 	/** 
-	 * Method authenticates user
+	 * Method authenticates user and changes default rules of Spring Security.
+	 * Method defines:
+	 * <ul>
+	 * <li> which endpoints (methods in controllers) are permitted to which users (e.g. only ADMIN user can access /api/v1/user endpoint), </li>
+	 * <li> form of authentication (e.g. default Spring Security login form), </li>
+	 * <li> sending headers, accepting redirections, using data from different domains and other. </li>
+	 * </ul>
+	 * 
 	 * @param object of class HttpSecurity
 	 * @return	object of class HttpSecurity.builder
 	 * @throws Exception
 	 */
 	@Bean
 	public SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
-		// add jwtAuthenticationFilter before anything
+		
+		// before anything happen jwtAuthenticationFilter retrieves token from HTTP request header andauthenticates UserPrincipal
 		http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);	
 		
+		// user is already authenticated by jwtAuthenticationFilter, and application knows it's role
 		http
 			.headers(AbstractHttpConfigurer::disable)						//without this browser won't show h2 database
 			.cors(AbstractHttpConfigurer::disable)							//only for tutorial
@@ -48,34 +71,58 @@ public class WebSecurityConfig {
 			.formLogin(AbstractHttpConfigurer::disable)						//it disables spring security login form
 			.securityMatcher("/**")											//it makes this configuration work on whole application
 			.authorizeHttpRequests(registry -> registry
+				//H2 database (/h2-console/**) is accessible for all
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/h2-console/**")).permitAll()			//our database (/h2-console/**) is accessible for all
+						.antMatcher("/h2-console/**")).permitAll()
+				
+				//auth/login endpoint in AuthController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/api/v1/auth/login")).permitAll()		//our login controller is accessible for all
+						.antMatcher("/api/v1/auth/login")).permitAll()
+				
+				//min-max-number-input endpoint in MinMaxNumberInputController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher(HttpMethod.GET, "/api/v1/min-max-number-input")).permitAll()
+				
+				//stream-specifics endpoint in StreamSpecificsController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/stream-specifics")).permitAll()
+				
+				//test/admin endpoint in TestController is accessible for ADMIN only
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/test/admin")).hasRole("ADMIN")
+				
+				//user endpoint in UserController is accessible for ADMIN only
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/user")).hasRole("ADMIN")
+				
+				//cv templates by user is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/cv-template/user/**")).permitAll()
-					
-				.anyRequest().authenticated()								//anything else requires authentication (it means, at the moment postman is blocked)
+				
+				//anything else requires authentication (any role)
+				//anything else requires authentication (it means, at the moment postman is blocked)
+				.anyRequest().authenticated()	
 			);
 		
 		return http.build();
 	}
 	
-	
+	/**
+	 * Method creates password encoder.
+	 * Passwords stored in database are hashed (encrypted), so to login we have to hash passed password with the same algorithm to compare it with the one in database
+	 * @return object of class BCryptPasswordEncoder()
+	 */
 	@Bean
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();
 	}
 	
-	
+	/**
+	 * Method authenticates user when login
+	 * @param object of class HttpSecurity
+	 * @return object of class AuthenticationManagerBuilder
+	 * @throws Exception
+	 */
 	@Bean
 	public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
 		var builder = http.getSharedObject(AuthenticationManagerBuilder.class);

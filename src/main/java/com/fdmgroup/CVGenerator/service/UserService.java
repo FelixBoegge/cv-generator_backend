@@ -12,6 +12,9 @@ import com.fdmgroup.CVGenerator.repository.UserRoleRepository;
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * UserService retrieves Users from database.
+ */
 @Service
 @RequiredArgsConstructor
 public class UserService {
