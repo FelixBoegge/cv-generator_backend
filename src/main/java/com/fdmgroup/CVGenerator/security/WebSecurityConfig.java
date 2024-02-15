@@ -87,6 +87,10 @@ public class WebSecurityConfig {
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/stream-specifics")).permitAll()
 				
+				//retrieve all CVs accessible for all (just for demo puruposes)
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/cv-template")).permitAll()
+				
 				//test/admin endpoint in TestController is accessible for ADMIN only
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/test/admin")).hasRole("ADMIN")
