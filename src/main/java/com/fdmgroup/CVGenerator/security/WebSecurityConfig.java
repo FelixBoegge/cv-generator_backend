@@ -85,7 +85,7 @@ public class WebSecurityConfig {
 				
 				//stream-specifics endpoint in StreamSpecificsController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/api/v1/stream-specifics")).permitAll()
+						.antMatcher("/api/v1/stream-specifics/**")).permitAll()
 				
 				//retrieve all CVs accessible for all (just for demo puruposes)
 				.requestMatchers(AntPathRequestMatcher

@@ -30,7 +30,7 @@ import lombok.RequiredArgsConstructor;
 @CrossOrigin(origins="http://localhost:3000")
 public class AuthController {
 	private final AuthService authService;
-	private final UserService userService;
+//	private final UserService userService;
 
 	/**
 	 * Method authenticates user (email address and password) and returns hashed security token.
@@ -41,7 +41,7 @@ public class AuthController {
 	@PostMapping("/login")
 	public ResponseEntity<LoginResponse> login(@RequestBody @Validated LoginRequest request) {
 		LoginResponse loginResponse = authService.attemptLogin(request.getEmail(), request.getPassword());
-		User userLoggingIn = userService.getUserByEmail(request.getEmail()); //WHAT IS THIS?
+//		User userLoggingIn = userService.getUserByEmail(request.getEmail()); //WHAT IS THIS?
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(loginResponse);
