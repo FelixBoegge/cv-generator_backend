@@ -22,7 +22,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "Users")
+@Table(name = "users")
 public class User {
 	
 	@Id
@@ -49,7 +49,7 @@ public class User {
 	@NotBlank(message = "provide password")
 	@Size(min = 6, max = 64, message = "Password must have 6-64 characters")
 	@Column(name = "password", nullable = false)
-	@JsonIgnore
+//	@JsonIgnore
 	private String password;
 	
 //	@ManyToOne(cascade = CascadeType.ALL)
@@ -78,7 +78,7 @@ public class User {
 
 	@Override
 	public String toString() {
-		return firstName + lastName + " - " + role;
+		return firstName + " " + lastName + " - " + role;
 	}
 	
 }
