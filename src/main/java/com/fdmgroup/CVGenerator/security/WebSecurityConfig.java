@@ -70,11 +70,7 @@ public class WebSecurityConfig {
 					SessionCreationPolicy.STATELESS))
 			.formLogin(AbstractHttpConfigurer::disable)						//it disables spring security login form
 			.securityMatcher("/**")											//it makes this configuration work on whole application
-			.authorizeHttpRequests(registry -> registry
-//				//H2 database (/h2-console/**) is accessible for all
-//				.requestMatchers(AntPathRequestMatcher
-//						.antMatcher("/h2-console/**")).permitAll()
-				
+			.authorizeHttpRequests(registry -> registry	
 				//auth/login endpoint in AuthController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/auth/login")).permitAll()
@@ -85,18 +81,18 @@ public class WebSecurityConfig {
 				
 				//stream-specifics endpoint in StreamSpecificsController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/api/v1/stream-specifics/**")).permitAll()
+						.antMatcher(HttpMethod.GET, "/api/v1/stream-specifics/**")).permitAll()
 				
 				//save CV only accessible for consultants
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/api/v1/cv-template/save")).permitAll()//.hasRole("CONSULTANT")
+						.antMatcher("/api/v1/cv-template/save")).hasRole("CONSULTANT")
 				
-				//test/admin endpoint in TestController is accessible for ADMIN only
+				//generate CV only accessible for consultants
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/api/v1/test/admin")).hasRole("ADMIN")
+						.antMatcher("/api/v1/cv-template/generate")).hasRole("CONSULTANT")
 				
-//				.requestMatchers(AntPathRequestMatcher
-//						.antMatcher("/api/v1/test/cv-template")).hasRole("ADMIN")
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/test/cv-template")).hasRole("ADMIN")
 				
 				//user endpoint in UserController is accessible for ADMIN only
 				.requestMatchers(AntPathRequestMatcher
@@ -105,6 +101,14 @@ public class WebSecurityConfig {
 				//cv templates by user is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/cv-template/user/**")).permitAll()
+				
+				//test/admin endpoint in TestController is accessible for ADMIN only
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/test/admin")).hasRole("ADMIN")
+				
+//				//H2 database (/h2-console/**) is accessible for all
+//				.requestMatchers(AntPathRequestMatcher
+//						.antMatcher("/h2-console/**")).permitAll()
 				
 				//anything else requires authentication (any role)
 				//anything else requires authentication (it means, at the moment postman is blocked)

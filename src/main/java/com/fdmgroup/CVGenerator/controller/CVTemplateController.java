@@ -98,11 +98,9 @@ public class CVTemplateController {
 			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO) {
 		User user = userService.getUserByEmail(principal.getUserEmail());
 		cvTemplateService.addCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user));
-
 		return ResponseEntity
 				.status(HttpStatus.CREATED)
 				.build();
-
 	}
 	
 
@@ -114,21 +112,26 @@ public class CVTemplateController {
      * @return ResponseEntity with the generated document content and HTTP status OK,
      * or HTTP status INTERNAL_SERVER_ERROR if an exception occurs during document generation.
      */
-	@PostMapping
-	public ResponseEntity<byte[]> addCVTemplate(
-			@Valid @RequestBody CVTemplate cvTemplate,
+	@PostMapping("/generate")
+	public ResponseEntity<byte[]> generateCVTemplateFile(
+			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO,
+			@AuthenticationPrincipal UserPrincipal principal,
 			@RequestParam(name = "format", defaultValue = "Word") String format) {
 		try {
-			byte[] documentContent = cvTemplate.generateDocument(format);
-
+			User user = userService.getUserByEmail(principal.getUserEmail());
+			CVTemplate cvTemplateToGenerate = cvTemplateMapper.toEntity(cvTemplateDTO, user);
+			byte[] documentContent = cvTemplateToGenerate.generateDocument(format);
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-
-			cvTemplateService.addCVTemplate(cvTemplate);
-
-			return ResponseEntity.ok().headers(headers).body(documentContent);
+			return ResponseEntity
+					.ok()
+					.headers(headers)
+					.body(documentContent);
+			
 		} catch (IOException | IllegalArgumentException e) {
-			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+			return ResponseEntity
+					.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.build();
 		}
 	}
 
