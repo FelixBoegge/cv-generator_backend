@@ -48,13 +48,13 @@ public class CVTemplateService {
 		return cvTemplatesByUser;
 	}
 
-	public CVTemplate getCVTemplateByFirstNameAndLastName(String firstName, String lastName) {
-		Optional<CVTemplate> optCVTemplate = cvTemplateRepo.findByFirstNameAndLastName(firstName, lastName);
-		if (optCVTemplate.isEmpty()) {
-			throw new ResourceNotFoundException("CVTemplate with first name '" + firstName + "' and last name '" + lastName + "' not found");
-		}
-		return optCVTemplate.get();
-	}
+//	public CVTemplate getCVTemplateByFirstNameAndLastName(String firstName, String lastName) {
+//		Optional<CVTemplate> optCVTemplate = cvTemplateRepo.findByFirstNameAndLastName(firstName, lastName);
+//		if (optCVTemplate.isEmpty()) {
+//			throw new ResourceNotFoundException("CVTemplate with first name '" + firstName + "' and last name '" + lastName + "' not found");
+//		}
+//		return optCVTemplate.get();
+//	}
 
 	public CVTemplate addCVTemplate(CVTemplate CVTemplate) {
 		return cvTemplateRepo.save(CVTemplate);

@@ -1,6 +1,7 @@
 package com.fdmgroup.CVGenerator.service;
 
 import org.springframework.stereotype.Service;
+
 import com.fdmgroup.CVGenerator.model.MinMaxNumberInput;
 import com.fdmgroup.CVGenerator.repository.MinMaxNumberInputRepository;
 
@@ -26,5 +27,9 @@ public class MinMaxNumberInputService {
 		newSet.setId(1);
 		return minMaxNumberInputRepo.save(newSet);
 	};
+	
+	public MinMaxNumberInput addMinMaxNumberInput(MinMaxNumberInput newSet) {
+        return minMaxNumberInputRepo.save(newSet);
+    };
 
 }

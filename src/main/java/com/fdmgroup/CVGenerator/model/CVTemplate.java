@@ -19,7 +19,7 @@ import org.apache.poi.xwpf.usermodel.XWPFTable;
 import org.apache.poi.xwpf.usermodel.XWPFTableCell;
 import org.apache.poi.xwpf.usermodel.XWPFTableRow;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fdmgroup.CVGenerator.model.enums.Location;
 import com.fdmgroup.CVGenerator.model.enums.Stream;
@@ -37,15 +37,19 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+
+@Getter
+@Setter
+@NoArgsConstructor
 @Entity
-@Table(name = "CV_Template")
+@Table(name = "cv_templates")
 /**
  * CVTemplate is the class with the most logic and where most other objects in the backend come together.
  * In CVTemplate the data of the object a CV is represented.
@@ -60,23 +64,13 @@ public class CVTemplate {
 	@Id
 	@SequenceGenerator(name = "CVTemplate_id_gen", sequenceName = "CVTemplate_id_seq", allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "CVTemplate_id_gen")
-	@Column(name = "CV_id")
+	@Column(name = "cv_id")
 	private int id;
 	
 	@ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "user_id", nullable = false)
-	@JsonBackReference
+	@JsonIgnore
 	private User user;
-
-	@NotBlank(message = "provide first name")
-	@Size(min = 2, max = 64, message = "First name must have 2-64 characters")
-	@Column(name = "first_name", nullable = false)
-	private String firstName;
-
-	@NotBlank(message = "provide last name")
-	@Size(min = 2, max = 64, message = "Last name must have 2-64 characters")
-	@Column(name = "last_name", nullable = false)
-	private String lastName;
 
 	@NotNull(message = "provide location")
 	@Column(name = "location", nullable = false)
@@ -87,56 +81,45 @@ public class CVTemplate {
 	@Column(name = "stream", nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Stream stream;
+
+	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "cv_id")
+	private List<Experience> experiences;
+
+	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "cv_id")
+	private List<Education> educations;
+
+	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "cv_id")
+	private List<Competence> competences;
+
+	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "cv_id")
+	private List<Certificate> certificates;
+
+	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "cv_id")
+	private List<Language> languages;
+
+	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "cv_id")
+	private List<Interest> interests;
 	
-	@OneToOne(cascade = CascadeType.ALL)
-	@JsonManagedReference
-	@JoinColumn(name = "picture_profile_id")
-	private ProfilePicture profilePicture;
-
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<Experience> experience;
-
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<Education> education;
-
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<Competence> competence;
-
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<Certificate> certificate;
-
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<Language> language;
-
-	@OneToMany(mappedBy = "cvTemplate", cascade = CascadeType.ALL)
-	@JsonManagedReference
-	private List<Interest> interest;
-	
-
-	public CVTemplate() {
-	}
 
 	public CVTemplate(User user, String firstName, String lastName, Location location, Stream stream, 
 			ProfilePicture profilePicture, List<Experience> experience, List<Education> education,
 			List<Competence> competence, List<Certificate> certificate, List<Language> language,
 			List<Interest> interest) {
 		this.user = user;
-		this.firstName = firstName;
-		this.lastName = lastName;
 		this.location = location;
 		this.stream = stream;
-		this.profilePicture = profilePicture;
-		this.experience = experience;
-		this.education = education;
-		this.competence = competence;
-		this.certificate = certificate;
-		this.language = language;
-		this.interest = interest;
+		this.experiences = experience;
+		this.educations = education;
+		this.competences = competence;
+		this.certificates = certificate;
+		this.languages = language;
+		this.interests = interest;
 	}
 
 	/**
@@ -273,12 +256,12 @@ public class CVTemplate {
 	private boolean checkParagraphForAction(XWPFParagraph paragraph, XWPFTableCell cell, XWPFTableRow row,
 			XWPFTable tbl, boolean rowShouldbreak) {
 
-		int experiencesSize = this.getExperience().size();
-		int educationSize = this.getEducation().size();
-		int competencesSize = this.getCompetence().size();
-		int certificatesSize = this.getCertificate().size();
-		int languagesSize = this.getLanguage().size();
-		int interestSize = this.getInterest().size();
+		int experiencesSize = this.getExperiences().size();
+		int educationSize = this.getEducations().size();
+		int competencesSize = this.getCompetences().size();
+		int certificatesSize = this.getCertificates().size();
+		int languagesSize = this.getLanguages().size();
+		int interestSize = this.getInterests().size();
 
 		String paragraphText = paragraph.getText();
 
@@ -293,7 +276,7 @@ public class CVTemplate {
 			try {
 				XWPFRun run = paragraph.createRun();
 				
-				InputStream inputStreamFromDatabase = new ByteArrayInputStream(this.profilePicture.getBase64());
+				InputStream inputStreamFromDatabase = new ByteArrayInputStream(this.user.getProfilePicture().getBase64());
 				
 				int imageType = XWPFDocument.PICTURE_TYPE_JPEG;
 
@@ -309,11 +292,11 @@ public class CVTemplate {
 		
 		// name
 		if (paragraphText.contains("Firstname")) {
-			replaceTextInParagraph("Firstname", this.getFirstName(), paragraph);
+			replaceTextInParagraph("Firstname", this.user.getFirstName(), paragraph);
 		}
 
 		if (paragraphText.contains("Lastname")) {
-			replaceTextInParagraph("Lastname", this.getLastName(), paragraph);
+			replaceTextInParagraph("Lastname", this.user.getLastName(), paragraph);
 		}
 
 		// Experience
@@ -322,7 +305,7 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int expirienceKey = Integer.parseInt(matcher.group(1));
 			if (experiencesSize >= expirienceKey) {
-				replaceTextInParagraph(matcher.group(), this.getExperience().get(expirienceKey - 1).getJobTitle(),
+				replaceTextInParagraph(matcher.group(), this.getExperiences().get(expirienceKey - 1).getJobTitle(),
 						paragraph);
 			} else {
 				int indexOfrow = tbl.getRows().indexOf(row);
@@ -337,7 +320,7 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int expirienceKey = Integer.parseInt(matcher.group(1));
 			if (experiencesSize >= expirienceKey) {
-				replaceTextInParagraph(matcher.group(), this.getExperience().get(expirienceKey - 1).getCompanyName(),
+				replaceTextInParagraph(matcher.group(), this.getExperiences().get(expirienceKey - 1).getCompanyName(),
 						paragraph);
 			} else {
 				int indexOfrow = tbl.getRows().indexOf(row);
@@ -352,7 +335,7 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int expirienceKey = Integer.parseInt(matcher.group(2));
 			if (experiencesSize >= expirienceKey) {
-				replaceTextInParagraph(matcher.group(1), this.getExperience().get(expirienceKey - 1).getCompanyPlace(),
+				replaceTextInParagraph(matcher.group(1), this.getExperiences().get(expirienceKey - 1).getCompanyPlace(),
 						paragraph);
 			} else {
 				replaceTextInParagraph(matcher.group(), "", paragraph);
@@ -364,8 +347,8 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int expirienceKey = Integer.parseInt(matcher.group(1));
 			if (experiencesSize >= expirienceKey) {
-				replaceTextInParagraph(matcher.group(), this.getExperience().get(expirienceKey - 1).getStartDate() + "-"
-						+ this.getExperience().get(expirienceKey - 1).getEndDate(), paragraph);
+				replaceTextInParagraph(matcher.group(), this.getExperiences().get(expirienceKey - 1).getStartDate() + "-"
+						+ this.getExperiences().get(expirienceKey - 1).getEndDate(), paragraph);
 			} else {
 				replaceTextInParagraph(matcher.group(), "", paragraph);
 			}
@@ -378,9 +361,9 @@ public class CVTemplate {
 			int expirienceKey = Integer.parseInt(matcher.group(1));
 			int keySkillKey = Integer.parseInt(matcher.group(2));
 			if (experiencesSize >= expirienceKey
-					&& this.getExperience().get(expirienceKey - 1).getPositionsFeatures().size() >= keySkillKey) {
+					&& this.getExperiences().get(expirienceKey - 1).getPositionFeatures().size() >= keySkillKey) {
 				replaceTextInParagraph(matcher.group(),
-						this.getExperience().get(expirienceKey - 1).getPositionsFeatures().get(keySkillKey - 1),
+						this.getExperiences().get(expirienceKey - 1).getPositionFeatures().get(keySkillKey - 1),
 						paragraph);
 			} else if (keySkillKey == 1) {
 				int indexOfrow = tbl.getRows().indexOf(row);
@@ -400,7 +383,7 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int educationKey = Integer.parseInt(matcher.group(1));
 			if (educationSize >= educationKey) {
-				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getStudyTitle(),
+				replaceTextInParagraph(matcher.group(), this.getEducations().get(educationKey - 1).getStudyTitle(),
 						paragraph);
 			} else {
 				int indexOfrow = tbl.getRows().indexOf(row);
@@ -415,7 +398,7 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int educationKey = Integer.parseInt(matcher.group(1));
 			if (educationSize >= educationKey) {
-				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getUniversityName(),
+				replaceTextInParagraph(matcher.group(), this.getEducations().get(educationKey - 1).getUniversityName(),
 						paragraph);
 			} else {
 				int indexOfrow = tbl.getRows().indexOf(row);
@@ -430,7 +413,7 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int educationKey = Integer.parseInt(matcher.group(2));
 			if (educationSize >= educationKey) {
-				replaceTextInParagraph(matcher.group(1), this.getEducation().get(educationKey - 1).getUniversityPlace(),
+				replaceTextInParagraph(matcher.group(1), this.getEducations().get(educationKey - 1).getUniversityPlace(),
 						paragraph);
 			} else {
 				replaceTextInParagraph(matcher.group(), "", paragraph);
@@ -442,8 +425,8 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int educationKey = Integer.parseInt(matcher.group(1));
 			if (educationSize >= educationKey) {
-				replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getStartDate() + "-"
-						+ this.getEducation().get(educationKey - 1).getEndDate(), paragraph);
+				replaceTextInParagraph(matcher.group(), this.getEducations().get(educationKey - 1).getStartDate() + "-"
+						+ this.getEducations().get(educationKey - 1).getEndDate(), paragraph);
 			} else {
 				replaceTextInParagraph(matcher.group(), "", paragraph);
 			}
@@ -457,14 +440,14 @@ public class CVTemplate {
 			int keyModulesKey = Integer.parseInt(matcher.group(2));
 
 			if (educationSize >= educationKey
-					&& this.getEducation().get(educationKey - 1).getKeyModules().size() >= keyModulesKey - 1) {
+					&& this.getEducations().get(educationKey - 1).getKeyModules().size() >= keyModulesKey - 1) {
 
 				if (keyModulesKey == 1) {
-					replaceTextInParagraph(matcher.group(), this.getEducation().get(educationKey - 1).getThesisTitle(),
+					replaceTextInParagraph(matcher.group(), this.getEducations().get(educationKey - 1).getThesisTitle(),
 							paragraph);
 				} else {
 					replaceTextInParagraph(matcher.group(),
-							this.getEducation().get(educationKey - 1).getKeyModules().get(keyModulesKey - 2),
+							this.getEducations().get(educationKey - 1).getKeyModules().get(keyModulesKey - 2),
 							paragraph);
 				}
 			} else if (keyModulesKey == 1) {
@@ -484,7 +467,7 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			if (competencesSize >= Integer.parseInt(matcher.group(1))) {
 				replaceTextInParagraph(matcher.group(),
-						this.getCompetence().get(Integer.parseInt(matcher.group(1)) - 1).getCompetenceName(),
+						this.getCompetences().get(Integer.parseInt(matcher.group(1)) - 1).getCompetenceName(),
 						paragraph);
 			} else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
@@ -498,7 +481,7 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			if (certificatesSize >= Integer.parseInt(matcher.group(1))) {
 				replaceTextInParagraph(matcher.group(),
-						this.getCertificate().get(Integer.parseInt(matcher.group(1)) - 1).getCertificateName(),
+						this.getCertificates().get(Integer.parseInt(matcher.group(1)) - 1).getCertificateName(),
 						paragraph);
 			} else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
@@ -512,8 +495,8 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			if (languagesSize >= Integer.parseInt(matcher.group(1))) {
 				replaceTextInParagraph(matcher.group(),
-						this.getLanguage().get(Integer.parseInt(matcher.group(1)) - 1).getLanguageType() + ": "
-								+ this.getLanguage().get(Integer.parseInt(matcher.group(1)) - 1).getLanguageLevel(),
+						this.getLanguages().get(Integer.parseInt(matcher.group(1)) - 1).getLanguageType() + ": "
+								+ this.getLanguages().get(Integer.parseInt(matcher.group(1)) - 1).getLanguageLevel(),
 						paragraph);
 			} else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
@@ -527,7 +510,7 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			if (interestSize >= Integer.parseInt(matcher.group(1))) {
 				replaceTextInParagraph(matcher.group(),
-						this.getInterest().get(Integer.parseInt(matcher.group(1)) - 1).getInterestName(), paragraph);
+						this.getInterests().get(Integer.parseInt(matcher.group(1)) - 1).getInterestName(), paragraph);
 			} else {
 				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
 				return true;
@@ -614,113 +597,10 @@ public class CVTemplate {
 		
 	}
 
-	public int getId() {
-		return id;
-	}
-
-	public void setId(int id) {
-		this.id = id;
-	}
-
-	public String getFirstName() {
-		return firstName;
-	}
-
-	public void setFirstName(String firstName) {
-		this.firstName = firstName;
-	}
-
-	public String getLastName() {
-		return lastName;
-	}
-
-	public void setLastName(String lastName) {
-		this.lastName = lastName;
-	}
-
-	public Location getLocation() {
-		return location;
-	}
-
-	public void setLocation(Location location) {
-		this.location = location;
-	}
-
-	public void setProfilePicture(ProfilePicture profilePicture) {
-		this.profilePicture = profilePicture;
-	}
-
-	public Stream getStream() {
-		return stream;
-	}
-
-	public ProfilePicture getProfilePicture() {
-		return profilePicture;
-	}
-
-	public void setStream(Stream stream) {
-		this.stream = stream;
-	}
-	
-	public User getUser() {
-		return user;
-	}
-
-	public void setUser(User user) {
-		this.user = user;
-	}
-
-	public List<Experience> getExperience() {
-		return experience;
-	}
-
-	public void setExperience(List<Experience> experience) {
-		this.experience = experience;
-	}
-
-	public List<Education> getEducation() {
-		return education;
-	}
-
-	public void setEducation(List<Education> education) {
-		this.education = education;
-	}
-
-	public List<Competence> getCompetence() {
-		return competence;
-	}
-
-	public void setCompetence(List<Competence> competence) {
-		this.competence = competence;
-	}
-
-	public List<Certificate> getCertificate() {
-		return certificate;
-	}
-
-	public void setCertificate(List<Certificate> certificate) {
-		this.certificate = certificate;
-	}
-
-	public List<Language> getLanguage() {
-		return language;
-	}
-
-	public void setLanguage(List<Language> language) {
-		this.language = language;
-	}
-
-	public List<Interest> getInterest() {
-		return interest;
-	}
-
-	public void setInterest(List<Interest> interest) {
-		this.interest = interest;
-	}
 
 	@Override
 	public String toString() {
-		return "CVTemplate [id=" + id + ", firstName=" + firstName + ", lastName=" + lastName + "]";
+		return "CVTemplate [id=" + id + ", firstName=" + user.getFirstName() + ", lastName=" + user.getLastName() + "]";
 	}
 
 }

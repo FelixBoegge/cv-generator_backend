@@ -7,9 +7,16 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+
+@Getter
+@Setter
+@NoArgsConstructor
 @Entity
-@Table(name = "Min_Max_Number_Inputs")
+@Table(name = "min_max_number_inputs")
 public class MinMaxNumberInput {
 
 	@Id
@@ -18,24 +25,54 @@ public class MinMaxNumberInput {
 	@Column(name = "min_max_number_inputs_id")
 	private int id;
 
+	@Column(name = "min_experiences", nullable = false)
 	private int minExperience;
+	
+	@Column(name = "max_experiences", nullable = false)
 	private int maxExperience;
+	
+	@Column(name = "min_educations", nullable = false)
 	private int minEducation;
+	
+	@Column(name = "max_educations", nullable = false)
 	private int maxEducation;
+	
+	@Column(name = "min_position_features", nullable = false)
 	private int minPositionFeature;
+	
+	@Column(name = "max_position_features", nullable = false)
 	private int maxPositionFeature;
+	
+	@Column(name = "min_key_modules", nullable = false)
 	private int minKeyModule;
+	
+	@Column(name = "max_key_modules", nullable = false)
 	private int maxKeyModule;
+	
+	@Column(name = "min_competences", nullable = false)
 	private int minCompetence;
+	
+	@Column(name = "max_competences", nullable = false)
 	private int maxCompetence;
+	
+	@Column(name = "min_certificates", nullable = false)
 	private int minCertificate;
+	
+	@Column(name = "max_certificates", nullable = false)
 	private int maxCertificate;
+	
+	@Column(name = "min_languages", nullable = false)
 	private int minLanguage;
+	
+	@Column(name = "max_languages", nullable = false)
 	private int maxLanguage;
+	
+	@Column(name = "min_interests", nullable = false)
 	private int minInterest;
+	
+	@Column(name = "max_interests", nullable = false)
 	private int maxInterest;
 
-	public MinMaxNumberInput() {}
 
 	public MinMaxNumberInput(int minExperience, int maxExperience, int minEducation, int maxEducation,
 			int minPositionFeature, int maxPositionFeature, int minKeyModule, int maxKeyModule, int minCompetence,
@@ -58,141 +95,5 @@ public class MinMaxNumberInput {
 		this.minInterest = minInterest;
 		this.maxInterest = maxInterest;
 	}
-
-	public int getId() {
-		return id;
-	}
-
-	public void setId(int id) {
-		this.id = id;
-	}
-
-	public int getMinExperience() {
-		return minExperience;
-	}
-
-	public void setMinExperience(int minExperience) {
-		this.minExperience = minExperience;
-	}
-
-	public int getMaxExperience() {
-		return maxExperience;
-	}
-
-	public void setMaxExperience(int maxExperience) {
-		this.maxExperience = maxExperience;
-	}
-
-	public int getMinEducation() {
-		return minEducation;
-	}
-
-	public void setMinEducation(int minEducation) {
-		this.minEducation = minEducation;
-	}
-
-	public int getMaxEducation() {
-		return maxEducation;
-	}
-
-	public void setMaxEducation(int maxEducation) {
-		this.maxEducation = maxEducation;
-	}
-
-	public int getMinPositionFeature() {
-		return minPositionFeature;
-	}
-
-	public void setMinPositionFeature(int minPositionFeature) {
-		this.minPositionFeature = minPositionFeature;
-	}
-
-	public int getMaxPositionFeature() {
-		return maxPositionFeature;
-	}
-
-	public void setMaxPositionFeature(int maxPositionFeature) {
-		this.maxPositionFeature = maxPositionFeature;
-	}
-
-	public int getMinKeyModule() {
-		return minKeyModule;
-	}
-
-	public void setMinKeyModule(int minKeyModule) {
-		this.minKeyModule = minKeyModule;
-	}
-
-	public int getMaxKeyModule() {
-		return maxKeyModule;
-	}
-
-	public void setMaxKeyModule(int maxKeyModule) {
-		this.maxKeyModule = maxKeyModule;
-	}
-
-	public int getMinCompetence() {
-		return minCompetence;
-	}
-
-	public void setMinCompetence(int minCompetence) {
-		this.minCompetence = minCompetence;
-	}
-
-	public int getMaxCompetence() {
-		return maxCompetence;
-	}
-
-	public void setMaxCompetence(int maxCompetence) {
-		this.maxCompetence = maxCompetence;
-	}
-
-	public int getMinCertificate() {
-		return minCertificate;
-	}
-
-	public void setMinCertificate(int minCertificate) {
-		this.minCertificate = minCertificate;
-	}
-
-	public int getMaxCertificate() {
-		return maxCertificate;
-	}
-
-	public void setMaxCertificate(int maxCertificate) {
-		this.maxCertificate = maxCertificate;
-	}
-
-	public int getMinLanguage() {
-		return minLanguage;
-	}
-
-	public void setMinLanguage(int minLanguage) {
-		this.minLanguage = minLanguage;
-	}
-
-	public int getMaxLanguage() {
-		return maxLanguage;
-	}
-
-	public void setMaxLanguage(int maxLanguage) {
-		this.maxLanguage = maxLanguage;
-	}
-
-	public int getMinInterest() {
-		return minInterest;
-	}
-
-	public void setMinInterest(int minInterest) {
-		this.minInterest = minInterest;
-	}
-
-	public int getMaxInterest() {
-		return maxInterest;
-	}
-
-	public void setMaxInterest(int maxInterest) {
-		this.maxInterest = maxInterest;
-	}
-
+	
 }

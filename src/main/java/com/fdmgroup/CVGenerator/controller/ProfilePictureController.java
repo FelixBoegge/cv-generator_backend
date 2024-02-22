@@ -61,9 +61,8 @@ public class ProfilePictureController {
 		 		return ResponseEntity.badRequest().body("No CVTemplate with the given ID was found");
 		 }
 		 
-		 profilePicture.setCvTemplate(cvTemplate);
 		 
-		 cvTemplate.setProfilePicture(profilePicture);
+		 cvTemplate.getUser().setProfilePicture(profilePicture);
 		
 		 profilePicture = profilePictureService.save(profilePicture);
 		 

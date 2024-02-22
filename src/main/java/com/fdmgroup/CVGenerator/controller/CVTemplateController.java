@@ -1,14 +1,13 @@
 package com.fdmgroup.CVGenerator.controller;
 
 import java.io.IOException;
-import java.security.Principal;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,12 +19,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fdmgroup.CVGenerator.DTO.CVTemplateDTOcreate;
 import com.fdmgroup.CVGenerator.mapper.CVTemplateMapper;
 import com.fdmgroup.CVGenerator.model.CVTemplate;
+import com.fdmgroup.CVGenerator.model.User;
+import com.fdmgroup.CVGenerator.security.UserPrincipal;
 import com.fdmgroup.CVGenerator.service.CVTemplateService;
+import com.fdmgroup.CVGenerator.service.UserService;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 
 /**
@@ -40,22 +43,12 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/cv-template")
 @CrossOrigin(origins="http://localhost:3000")
+@RequiredArgsConstructor
 public class CVTemplateController {
 	
-	@Autowired private CVTemplateService cvTemplateService;
-	@Autowired private CVTemplateMapper cvTemplateMapper;
-	
-	/**
-     * Constructs a new CVTemplateController with the specified cvTemplateServices and mapper.
-     *
-     * @param cvTemplateService The CVTemplateService for handling business logic.
-     * @param cvTemplateMapper The CVTemplateMapper for converting DTOs to entities.
-     */
-	public CVTemplateController(CVTemplateService cvTemplateService, CVTemplateMapper cvTemplateMapper) {
-		super();
-		this.cvTemplateService = cvTemplateService;
-		this.cvTemplateMapper = cvTemplateMapper;
-	}
+	private final CVTemplateService cvTemplateService;
+	private final UserService userService;
+	private final CVTemplateMapper cvTemplateMapper;
 	
     /**
      * Retrieves a list of all CVTemplate instances.
@@ -91,14 +84,28 @@ public class CVTemplateController {
 	
 	
 	@GetMapping("/your-cvs")
-	public ResponseEntity<List<CVTemplate>> getCVTemplateByUser(HttpServletRequest request) {
-		Principal principal = request.getUserPrincipal();
-		List<CVTemplate> cvTemplatesByUser = cvTemplateService.getCVTemplateByUser(principal.getName());
+	public ResponseEntity<List<CVTemplate>> getCVTemplateByUser(@AuthenticationPrincipal UserPrincipal principal) {	
+		List<CVTemplate> cvTemplatesByUser = cvTemplateService.getCVTemplateByUser(principal.getUserEmail());
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(cvTemplatesByUser);
 	}
 	
+	
+	@PostMapping("/save")
+	public ResponseEntity<Void> saveCVTemplate(
+			@AuthenticationPrincipal UserPrincipal principal,
+			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO) {
+		User user = userService.getUserByEmail(principal.getUserEmail());
+		cvTemplateService.addCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user));
+
+		return ResponseEntity
+				.status(HttpStatus.CREATED)
+				.build();
+
+	}
+	
+
     /**
      * Adds a new CVTemplate instance and returns its generated document based on the specified format.
      *

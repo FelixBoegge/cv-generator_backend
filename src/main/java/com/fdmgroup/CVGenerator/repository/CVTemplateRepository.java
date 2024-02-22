@@ -10,7 +10,7 @@ import com.fdmgroup.CVGenerator.model.User;
 
 public interface CVTemplateRepository extends JpaRepository<CVTemplate, Integer> {
 	
-	Optional<CVTemplate> findByFirstNameAndLastName(String firstName, String lastName);
+//	Optional<CVTemplate> findByFirstNameAndLastName(String firstName, String lastName);
 	
 	List<CVTemplate> findByUser(User user);
 

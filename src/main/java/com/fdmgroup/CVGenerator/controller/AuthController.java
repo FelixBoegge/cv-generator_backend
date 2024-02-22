@@ -41,7 +41,6 @@ public class AuthController {
 	@PostMapping("/login")
 	public ResponseEntity<LoginResponse> login(@RequestBody @Validated LoginRequest request) {
 		LoginResponse loginResponse = authService.attemptLogin(request.getEmail(), request.getPassword());
-//		User userLoggingIn = userService.getUserByEmail(request.getEmail()); //WHAT IS THIS?
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(loginResponse);

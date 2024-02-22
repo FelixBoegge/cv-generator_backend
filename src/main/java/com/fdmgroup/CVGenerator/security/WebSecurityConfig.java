@@ -71,9 +71,9 @@ public class WebSecurityConfig {
 			.formLogin(AbstractHttpConfigurer::disable)						//it disables spring security login form
 			.securityMatcher("/**")											//it makes this configuration work on whole application
 			.authorizeHttpRequests(registry -> registry
-				//H2 database (/h2-console/**) is accessible for all
-				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/h2-console/**")).permitAll()
+//				//H2 database (/h2-console/**) is accessible for all
+//				.requestMatchers(AntPathRequestMatcher
+//						.antMatcher("/h2-console/**")).permitAll()
 				
 				//auth/login endpoint in AuthController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
@@ -87,13 +87,16 @@ public class WebSecurityConfig {
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/stream-specifics/**")).permitAll()
 				
-				//retrieve all CVs accessible for all (just for demo puruposes)
+				//save CV only accessible for consultants
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/api/v1/cv-template")).permitAll()
+						.antMatcher("/api/v1/cv-template/save")).permitAll()//.hasRole("CONSULTANT")
 				
 				//test/admin endpoint in TestController is accessible for ADMIN only
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/test/admin")).hasRole("ADMIN")
+				
+//				.requestMatchers(AntPathRequestMatcher
+//						.antMatcher("/api/v1/test/cv-template")).hasRole("ADMIN")
 				
 				//user endpoint in UserController is accessible for ADMIN only
 				.requestMatchers(AntPathRequestMatcher

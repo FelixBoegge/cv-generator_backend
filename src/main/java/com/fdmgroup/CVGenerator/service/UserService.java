@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.repository.UserRepository;
-import com.fdmgroup.CVGenerator.repository.UserRoleRepository;
 
 import lombok.RequiredArgsConstructor;
 

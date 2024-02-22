@@ -1,71 +1,48 @@
 package com.fdmgroup.CVGenerator.model;
 
+import java.util.Base64;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Lob;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import java.util.Base64;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 
+@Getter
+@NoArgsConstructor
 @Entity
 @Table(name = "profile_pictures")
+
 public class ProfilePicture {
+	
 	@Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "picture_gen")
-    @SequenceGenerator(name = "picture_gen", sequenceName = "picture_id_seq", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "picture_id_gen")
+    @SequenceGenerator(name = "picture_id_gen", sequenceName = "picture_id_seq", allocationSize = 1)
 	@Column(name = "picture_profile_id")    
 	private int id;
+	
+    @Lob
+    @Column(name = "picture_data", length = 2000000, columnDefinition = "BLOB")
+    private byte[] base64;
 
-	    @Lob
-	    @Column(name = "picture_data", length = 2000000, columnDefinition = "BLOB")
-	    private byte[] base64;
-
-	    @OneToOne
-		@JsonBackReference
-	    @JoinColumn(name = "CV_id")
-	    private CVTemplate cvTemplate;
-	    
-	    public ProfilePicture() {
-		}
-	    
-	    public ProfilePicture(CVTemplate cvTemplate) {
-			super();
-			this.cvTemplate = cvTemplate;
-		}
-	    
-	    public int getId() {
-	        return id;
-	    }
-
-	    public void setId(int id) {
-	        this.id = id;
-	    }
-
-	    public byte[] getBase64() {
-	        return base64;
-	    }
-
-	    public void setBase64(String base64) {
-	    	System.out.println("/////////////");
-	    	System.out.println(base64);
-	    	System.out.println(Base64.getDecoder().decode(base64));
-	        this.base64 = Base64.getDecoder().decode(base64);
-	    }
-
-	    public CVTemplate getCvTemplate() {
-	        return cvTemplate;
-	    }
-
-	    public void setCvTemplate(CVTemplate cvTemplate) {
-	        this.cvTemplate = cvTemplate;
-	    }
+	
+    public ProfilePicture(byte[] base64) {
+		this.base64 = base64;
 	}
+    
+    
+    public void setId(int id) {
+        this.id = id;
+    }
 
+    public void setBase64(String base64) {
+        this.base64 = Base64.getDecoder().decode(base64);
+    }
 
+}

@@ -36,28 +36,30 @@ public class CvGeneratorBackendNewApplication {
 	@Bean
     ApplicationListener<ApplicationReadyEvent> applicationReadyListener(UserService userService) {
         return event -> {
+        	
+        	Boolean listenerExecuted = false;
+        	if (!listenerExecuted) {	
+	            userService.addUser(new User(
+	            		"Jack",
+	            		"Reacher",
+	            		"jack.reacher@gmail.com",
+	            		"$2a$12$QDYVMFsYWkbwDnqITuEkvOxs5qAkRmErh/Zj3dVWnB6XMEynAV6Te",
+	            		"ROLE_ADMIN"));
+	            
+	            userService.addUser(new User(
+	            		"John",
+	            		"Wick",
+	            		"john.wick@web.de",
+	            		"$2a$12$QDYVMFsYWkbwDnqITuEkvOxs5qAkRmErh/Zj3dVWnB6XMEynAV6Te",
+	            		"ROLE_CONSULTANT"));
+	            
+	            listenerExecuted = true;
+        	}
+        	
         	ArrayList<User> users = (ArrayList<User>) userService.getAllUser();
             for (User user : users) {
                 System.out.println(user);
             }
-//        	Boolean listenerExecuted = false;
-//        	if (!listenerExecuted) {	
-//	            userService.addUser(new User(
-//	            		"Jack",
-//	            		"Reacher",
-//	            		"jack.reacher@gmail.com",
-//	            		"$2a$12$QDYVMFsYWkbwDnqITuEkvOxs5qAkRmErh/Zj3dVWnB6XMEynAV6Te",
-//	            		"ROLE_ADMIN"));
-//	            
-//	            userService.addUser(new User(
-//	            		"John",
-//	            		"Wick",
-//	            		"john.wick@web.de",
-//	            		"$2a$12$QDYVMFsYWkbwDnqITuEkvOxs5qAkRmErh/Zj3dVWnB6XMEynAV6Te",
-//	            		"ROLE_CONSULTANT"));
-//	            
-//	            listenerExecuted = true;
-//        	}
         };
     }
 

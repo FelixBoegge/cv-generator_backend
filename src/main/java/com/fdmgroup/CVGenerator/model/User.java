@@ -2,7 +2,6 @@ package com.fdmgroup.CVGenerator.model;
 
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
@@ -11,7 +10,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
@@ -52,18 +53,18 @@ public class User {
 //	@JsonIgnore
 	private String password;
 	
-//	@ManyToOne(cascade = CascadeType.ALL)
-//	@JoinColumn(name = "user_role_id", nullable = false)
-//	@JsonBackReference
+	@OneToOne(cascade = CascadeType.ALL, orphanRemoval= true)
+	@JoinColumn(name = "user_id")
+	private ProfilePicture profilePicture;
+	
 	@NotBlank(message = "provide user role")
 	@Size(min = 2, max = 32, message = "User role must have 2-32 characters")
 	@Column(name = "user_role", nullable = false)
 	private String role;
 	
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-//	@JoinColumn(name = "user_id", nullable = false)
 	@JsonManagedReference
-	private List<CVTemplate> CVs;
+	private List<CVTemplate> cvs;
 
 	public User() {}
 
@@ -74,7 +75,6 @@ public class User {
 		this.password = password;
 		this.role = role;
 	}
-
 
 	@Override
 	public String toString() {

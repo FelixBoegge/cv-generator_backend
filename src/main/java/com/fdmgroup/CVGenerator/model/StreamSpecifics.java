@@ -13,9 +13,16 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+
+@Getter
+@Setter
+@NoArgsConstructor
 @Entity
-@Table(name = "Stream_Specifics")
+@Table(name = "stream_specifics")
 public class StreamSpecifics {
 	
 	@Id
@@ -29,55 +36,20 @@ public class StreamSpecifics {
 	private String stream;
 	
 	@ElementCollection(targetClass = String.class)
-	@CollectionTable(name = "training_content", joinColumns = @JoinColumn(name = "stream_specifics_id"))
-	@Column(name = "training_element")
+	@CollectionTable(name = "stream_specifics_training_features", joinColumns = @JoinColumn(name = "stream_specifics_id"))
+	@Column(name = "stream_specifics_training_features")
 	private List<String> trainingFeatures;
 	
 	@ElementCollection(targetClass = String.class)
-	@CollectionTable(name = "stream_specific_competences", joinColumns = @JoinColumn(name = "stream_specifics_id"))
-	@Column(name = "stream_specific_competence")
+	@CollectionTable(name = "stream_specifics_preset_competences", joinColumns = @JoinColumn(name = "stream_specifics_id"))
+	@Column(name = "stream_specifics_preset_competences")
 	private List<String> presetCompetences;
 	
-	
-	public StreamSpecifics() {}
 
 	public StreamSpecifics(String stream, List<String> trainingFeatures, List<String> presetCompetences) {
 		this.stream = stream;
 		this.trainingFeatures = trainingFeatures;
 		this.presetCompetences = presetCompetences;
 	}
-
-	public int getId() {
-		return id;
-	}
-
-	public void setId(int id) {
-		this.id = id;
-	}
-
-	public String getStream() {
-		return stream;
-	}
-
-	public void setStream(String stream) {
-		this.stream = stream;
-	}
-
-	public List<String> getTrainingFeatures() {
-		return trainingFeatures;
-	}
-
-	public void setTrainingFeatures(List<String> trainingFeatures) {
-		this.trainingFeatures = trainingFeatures;
-	}
-
-	public List<String> getPresetCompetences() {
-		return presetCompetences;
-	}
-
-	public void setPresetCompetences(List<String> presetCompetences) {
-		this.presetCompetences = presetCompetences;
-	}
-
 
 }
