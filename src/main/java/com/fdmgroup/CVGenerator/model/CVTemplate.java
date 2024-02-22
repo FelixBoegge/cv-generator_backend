@@ -19,8 +19,7 @@ import org.apache.poi.xwpf.usermodel.XWPFTable;
 import org.apache.poi.xwpf.usermodel.XWPFTableCell;
 import org.apache.poi.xwpf.usermodel.XWPFTableRow;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fdmgroup.CVGenerator.model.enums.Location;
 import com.fdmgroup.CVGenerator.model.enums.Stream;
 
@@ -69,7 +68,7 @@ public class CVTemplate {
 	
 	@ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "user_id", nullable = false)
-	@JsonIgnore
+	@JsonBackReference
 	private User user;
 
 	@NotNull(message = "provide location")

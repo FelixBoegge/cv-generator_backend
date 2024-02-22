@@ -144,14 +144,23 @@ public class CVTemplateController {
      * or HTTP status NOT_FOUND if the CVTemplate is not found.
      */
 	@PutMapping("/{id}")
-	public ResponseEntity<CVTemplate> updateCVTemplate(@Valid @RequestBody CVTemplate CVTemplate, @PathVariable int id) {
-		CVTemplate updatedCVTemplate = cvTemplateService.updateCVTemplate(CVTemplate, id);
-		if (updatedCVTemplate != null) {
+	public ResponseEntity<CVTemplate> updateCVTemplate(
+			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO,
+			@PathVariable int id,
+			@AuthenticationPrincipal UserPrincipal principal) {
+		
+		User user = userService.getUserByEmail(principal.getUserEmail());
+		CVTemplate CVTemplateToUpdate = cvTemplateService.getCVTemplateById(id);
+		CVTemplate newCVTemplate = cvTemplateMapper.toEntity(cvTemplateDTO, user);
+		
+		if (CVTemplateToUpdate.getUser() != user) {
 			return ResponseEntity
-					.ok(updatedCVTemplate);
+					.status(HttpStatus.UNAUTHORIZED)
+					.build();
 		}
+		cvTemplateService.updateCVTemplate(newCVTemplate, id);
 		return ResponseEntity
-				.status(HttpStatus.NOT_FOUND)
+				.status(HttpStatus.OK)
 				.build();
 	}
 
@@ -162,7 +171,16 @@ public class CVTemplateController {
      * @return ResponseEntity with HTTP status OK.
      */
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteCVTemplate(@PathVariable int id) {
+	public ResponseEntity<Void> deleteCVTemplate(
+			@PathVariable int id,
+			@AuthenticationPrincipal UserPrincipal principal) {
+		CVTemplate cvTemplateToDelete = cvTemplateService.getCVTemplateById(id);
+		User user = userService.getUserByEmail(principal.getUserEmail());
+		if (cvTemplateToDelete.getUser() != user) {
+			return ResponseEntity
+					.status(HttpStatus.UNAUTHORIZED)
+					.build();
+		}
 		cvTemplateService.deleteCVTemplate(id);
 		return ResponseEntity
 				.status(HttpStatus.OK)
