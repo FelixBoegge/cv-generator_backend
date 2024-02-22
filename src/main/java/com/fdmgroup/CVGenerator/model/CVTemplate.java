@@ -20,6 +20,8 @@ import org.apache.poi.xwpf.usermodel.XWPFTableCell;
 import org.apache.poi.xwpf.usermodel.XWPFTableRow;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import com.fdmgroup.CVGenerator.model.enums.Location;
 import com.fdmgroup.CVGenerator.model.enums.Stream;
 
@@ -43,12 +45,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
-@Getter
-@Setter
-@NoArgsConstructor
-@Entity
-@Table(name = "cv_templates")
 /**
  * CVTemplate is the class with the most logic and where most other objects in the backend come together.
  * In CVTemplate the data of the object a CV is represented.
@@ -58,6 +54,12 @@ import lombok.Setter;
  * which is able to convert a Apache POI XWPFDocument object to a PDF file.
  * 
  */
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name = "cv_templates")
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class CVTemplate {
 
 	@Id
@@ -68,7 +70,7 @@ public class CVTemplate {
 	
 	@ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "user_id", nullable = false)
-	@JsonBackReference
+//	@JsonBackReference
 	private User user;
 
 	@NotNull(message = "provide location")

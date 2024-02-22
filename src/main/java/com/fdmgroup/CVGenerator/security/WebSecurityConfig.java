@@ -70,38 +70,73 @@ public class WebSecurityConfig {
 					SessionCreationPolicy.STATELESS))
 			.formLogin(AbstractHttpConfigurer::disable)						//it disables spring security login form
 			.securityMatcher("/**")											//it makes this configuration work on whole application
-			.authorizeHttpRequests(registry -> registry	
+			.authorizeHttpRequests(registry -> registry
+				
+				//Login enpoint________________________________________________________________________________________
 				//auth/login endpoint in AuthController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/auth/login")).permitAll()
 				
-				//min-max-number-input endpoint in MinMaxNumberInputController is accessible for all
+				//Min-max-number-input endpoints_______________________________________________________________________
+				//min-max-number-input GET endpoint in MinMaxNumberInputController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher(HttpMethod.GET, "/api/v1/min-max-number-input")).permitAll()
+				//min-max-number-input all but GET endpoint in MinMaxNumberInputController are accessible only for admins
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher(HttpMethod.POST, "/api/v1/min-max-number-input")).hasRole("ADMIN")
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher(HttpMethod.PUT, "/api/v1/min-max-number-input")).hasRole("ADMIN")
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher(HttpMethod.DELETE, "/api/v1/min-max-number-input")).hasRole("ADMIN")
 				
-				//stream-specifics endpoint in StreamSpecificsController is accessible for all
+				//Stream-specifics endpoints___________________________________________________________________________
+				//stream-specifics GET endpoint in StreamSpecificsController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher(HttpMethod.GET, "/api/v1/stream-specifics/**")).permitAll()
+				//stream-specifics all but gET endpoint in StreamSpecificsController are accessible only for admins 
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher(HttpMethod.POST, "/api/v1/stream-specifics")).hasRole("ADMIN")
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher(HttpMethod.DELETE, "/api/v1/stream-specifics/**")).hasRole("ADMIN")
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher(HttpMethod.PUT, "/api/v1/stream-specifics(**")).hasRole("ADMIN")
 				
+				//CVTemplate endpoints_________________________________________________________________________________
+				// GET all cv-templates is only accessible by admins
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher(HttpMethod.GET, "/api/v1/cv-template")).hasRole("ADMIN")
+				// GET your own CVs is only accessible by consultants
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/your-cvs")).hasRole("CONSULTANT")
 				//save CV only accessible for consultants
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/cv-template/save")).hasRole("CONSULTANT")
-				
 				//generate CV only accessible for consultants
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/cv-template/generate")).hasRole("CONSULTANT")
-				
+				// PUT CV by id and with token is only accessible by consultants
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/api/v1/test/cv-template")).hasRole("ADMIN")
-				
-				//user endpoint in UserController is accessible for ADMIN only
+						.antMatcher(HttpMethod.PUT, "/api/v1/cv-template/**")).hasRole("CONSULTANT")
+				// DELETE CV by id and with token is only accessible by consultants
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher(HttpMethod.DELETE, "/api/v1/cv-template/**")).hasRole("CONSULTANT")
+			
+				//User endpoints_______________________________________________________________________________________
+				//GET all users is only accessible by admins
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/user")).hasRole("ADMIN")
-				
-				//cv templates by user is accessible for all
+				//GET user by name is only accessible by admins
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/api/v1/cv-template/user/**")).permitAll()
+						.antMatcher("/api/v1/user/name/**")).hasRole("ADMIN")
+				//GET user by role is only accessible by admins
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/user/role/**")).hasRole("ADMIN")
+				//GET user by email is only accessible by admins
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/user/email/**")).hasRole("ADMIN")
+
 				
+				//Test
 				//test/admin endpoint in TestController is accessible for ADMIN only
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/test/admin")).hasRole("ADMIN")
@@ -111,7 +146,6 @@ public class WebSecurityConfig {
 //						.antMatcher("/h2-console/**")).permitAll()
 				
 				//anything else requires authentication (any role)
-				//anything else requires authentication (it means, at the moment postman is blocked)
 				.anyRequest().authenticated()	
 			);
 		
