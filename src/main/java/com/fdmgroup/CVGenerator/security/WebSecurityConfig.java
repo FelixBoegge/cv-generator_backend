@@ -103,6 +103,9 @@ public class WebSecurityConfig {
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/cv-template/user/**")).permitAll()
 				
+				//location is accessible for all
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/location")).permitAll()
 				//anything else requires authentication (any role)
 				//anything else requires authentication (it means, at the moment postman is blocked)
 				.anyRequest().authenticated()	
