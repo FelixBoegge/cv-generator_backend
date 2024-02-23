@@ -60,29 +60,6 @@ public class CVTemplateController {
 	private final CVTemplateService cvTemplateService;
 	private final UserService userService;
 	private final CVTemplateMapper cvTemplateMapper;
-	@Autowired
-	private CVTemplateService cvTemplateService;
-	@Autowired
-	private CVTemplateMapper cvTemplateMapper;
-
-	@Autowired
-	private LocationService locationService;
-	@Autowired
-	private StreamService streamService;
-
-	/**
-	 * Constructs a new CVTemplateController with the specified cvTemplateServices
-	 * and mapper.
-	 *
-	 * @param cvTemplateService The CVTemplateService for handling business logic.
-	 * @param cvTemplateMapper  The CVTemplateMapper for converting DTOs to
-	 *                          entities.
-	 */
-	public CVTemplateController(CVTemplateService cvTemplateService, CVTemplateMapper cvTemplateMapper) {
-		super();
-		this.cvTemplateService = cvTemplateService;
-		this.cvTemplateMapper = cvTemplateMapper;
-	}
 
 	/**
 	 * Retrieves a list of all CVTemplate instances.
@@ -150,8 +127,6 @@ public class CVTemplateController {
 			byte[] documentContent = cvTemplateToGenerate.generateDocument(format);
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-
-			cvTemplateService.addCVTemplate(cvTemplate);
 
 			return ResponseEntity.ok().headers(headers).body(documentContent);
 		} catch (IOException | IllegalArgumentException e) {

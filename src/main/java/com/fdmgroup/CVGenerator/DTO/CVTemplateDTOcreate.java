@@ -23,11 +23,9 @@ import lombok.Setter;
 @NoArgsConstructor
 public class CVTemplateDTOcreate {
 
-	@Enumerated(EnumType.STRING)
-	private Location location;
+	private String location;
 	
-	@Enumerated(EnumType.STRING)
-	private Stream stream;
+	private String stream;
 	
 	private List<Experience> experiences;
 	private List<Education> educations;
