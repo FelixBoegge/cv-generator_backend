@@ -145,6 +145,14 @@ public class WebSecurityConfig {
 //				.requestMatchers(AntPathRequestMatcher
 //						.antMatcher("/h2-console/**")).permitAll()
 				
+				//location is accessible for all
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/location")).permitAll()
+				
+				//stream is accessible for all
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/stream")).permitAll()
+				
 				//anything else requires authentication (any role)
 				.anyRequest().authenticated()	
 			);

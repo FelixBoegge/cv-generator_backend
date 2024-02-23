@@ -22,8 +22,8 @@ import org.apache.poi.xwpf.usermodel.XWPFTableRow;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
-import com.fdmgroup.CVGenerator.model.enums.Location;
-import com.fdmgroup.CVGenerator.model.enums.Stream;
+//import com.fdmgroup.CVGenerator.model.enums.Location;
+//import com.fdmgroup.CVGenerator.model.enums.Stream;
 
 import fr.opensagres.poi.xwpf.converter.pdf.PdfConverter;
 import fr.opensagres.poi.xwpf.converter.pdf.PdfOptions;
@@ -46,11 +46,14 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * CVTemplate is the class with the most logic and where most other objects in the backend come together.
+ * CVTemplate is the class with the most logic and where most other objects in
+ * the backend come together.
  * In CVTemplate the data of the object a CV is represented.
  * 
- * The methods are mostly getters an setters, except for the methods creating CV files.
- * For the creation of the CV files Apache POI was used and for PDF fr.opensagres.xdocreport was used,
+ * The methods are mostly getters an setters, except for the methods creating CV
+ * files.
+ * For the creation of the CV files Apache POI was used and for PDF
+ * fr.opensagres.xdocreport was used,
  * which is able to convert a Apache POI XWPFDocument object to a PDF file.
  * 
  */
@@ -67,20 +70,28 @@ public class CVTemplate {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "CVTemplate_id_gen")
 	@Column(name = "cv_id")
 	private int id;
-	
+
 	@ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "user_id", nullable = false)
-//	@JsonBackReference
+	@JoinColumn(name = "user_id", nullable = false)
+	// @JsonBackReference
 	private User user;
 
-	@NotNull(message = "provide location")
-	@Column(name = "location", nullable = false)
-	@Enumerated(EnumType.STRING)
+	// @NotNull(message = "provide location")
+	// @Column(name = "location", nullable = false)
+	// @Enumerated(EnumType.STRING)
+	// private Location location;
+
+	@ManyToOne()
+	@JoinColumn(name = "location_id")
 	private Location location;
 
-	@NotNull(message = "provide stream")
-	@Column(name = "stream", nullable = false)
-	@Enumerated(EnumType.STRING)
+	// @NotNull(message = "provide stream")
+	// @Column(name = "stream", nullable = false)
+	// @Enumerated(EnumType.STRING)
+	// private Stream stream;
+
+	@ManyToOne()
+	@JoinColumn(name = "stream_id")
 	private Stream stream;
 
 	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
@@ -106,9 +117,8 @@ public class CVTemplate {
 	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
 	@JoinColumn(name = "cv_id")
 	private List<Interest> interests;
-	
 
-	public CVTemplate(User user, String firstName, String lastName, Location location, Stream stream, 
+	public CVTemplate(User user, String firstName, String lastName, Location location, Stream stream,
 			ProfilePicture profilePicture, List<Experience> experience, List<Education> education,
 			List<Competence> competence, List<Certificate> certificate, List<Language> language,
 			List<Interest> interest) {
@@ -124,12 +134,17 @@ public class CVTemplate {
 	}
 
 	/**
-	 * Method to be called by a Controller. It chooses depending on the given string if the generated file should be a PDF or word file.
-	 * It calls respectively the method generateWord() or generatePDF(). These methods then return a byte array which contains file as bytes.
-	 *  
-	 * @param format The format string decides whether a PDF or word file is generated. Can only be "Word" or "PDF". Everything else results in an error being thrown. 
-	 * @return returns an byte array containing the file converted to bytes. 
-	 * @throws IOException Throws an exception, if @param format receives an illegal string. Format can only "Word" or "PDF".
+	 * Method to be called by a Controller. It chooses depending on the given string
+	 * if the generated file should be a PDF or word file.
+	 * It calls respectively the method generateWord() or generatePDF(). These
+	 * methods then return a byte array which contains file as bytes.
+	 * 
+	 * @param format The format string decides whether a PDF or word file is
+	 *               generated. Can only be "Word" or "PDF". Everything else results
+	 *               in an error being thrown.
+	 * @return returns an byte array containing the file converted to bytes.
+	 * @throws IOException Throws an exception, if @param format receives an illegal
+	 *                     string. Format can only "Word" or "PDF".
 	 */
 	public byte[] generateDocument(String format) throws IOException {
 		if ("Word".equals(format)) {
@@ -137,104 +152,132 @@ public class CVTemplate {
 		} else if ("PDF".equals(format)) {
 			return generatePDF();
 		}
-	
+
 		// Handle unsupported format or other cases
 		throw new IllegalArgumentException("Unsupported document format: " + format);
 	}
+
 	/**
-	 * This methods loads from src/main/resources/files the template file corresponding to the stream and location (choosing stream and location not yet properly implemented).
-	 * The logic behind this method is to first choose which template word file to use and load it. After that a XWPFDocument (Apache POI) is created. This loaded file uses a table for formatting because of that we have to first iterate through the whole table.
-	 * After the table we iterate through the paragraph inside of the single cells inside of the table. On every paragraph that is found the method checkParagraphForAction() is called.
-	 * This method will change the id in the template file to the actual value that is in the CVTemplate object.
-	 * Also if the CVTemplate object has more than 3 experiences or educations these will be ignored. The template file decides how many things will be possible to place.
+	 * This methods loads from src/main/resources/files the template file
+	 * corresponding to the stream and location (choosing stream and location not
+	 * yet properly implemented).
+	 * The logic behind this method is to first choose which template word file to
+	 * use and load it. After that a XWPFDocument (Apache POI) is created. This
+	 * loaded file uses a table for formatting because of that we have to first
+	 * iterate through the whole table.
+	 * After the table we iterate through the paragraph inside of the single cells
+	 * inside of the table. On every paragraph that is found the method
+	 * checkParagraphForAction() is called.
+	 * This method will change the id in the template file to the actual value that
+	 * is in the CVTemplate object.
+	 * Also if the CVTemplate object has more than 3 experiences or educations these
+	 * will be ignored. The template file decides how many things will be possible
+	 * to place.
 	 * 
 	 * @return Returns a byte array of the generated file.
 	 * @throws IOException Throws an IOException if the template file is not found.
 	 */
 	public byte[] generateWord() throws IOException {
-        String streamAndLocation = String.format("%s_%s", this.stream, this.location);
-        // Create a ByteArrayOutputStream to store the document as bytes
-        try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
-            // FOR NOW GENERATES ONLY INTERNATIONAL
-            try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
-                XWPFDocument doc = new XWPFDocument(inputStream);
+		String streamAndLocation = String.format("%s_%s", this.stream, this.location);
+		// Create a ByteArrayOutputStream to store the document as bytes
+		try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
+			// FOR NOW GENERATES ONLY INTERNATIONAL
+			try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
+				XWPFDocument doc = new XWPFDocument(inputStream);
 
-                boolean rowShouldbreak = false;
-                
-                //The loop to iterate over the template word file. It needs to check every paragraph to check for a possible action.
-                //The loop iterating over the rows has to be skipped if something has to be removed from the template file. For example if there are only 2 experiences in the CVTemplate object there has to be one experience removed from the CV.
-                for (XWPFTable tbl : doc.getTables()) {
-                    rowLoop: for (int i = 0; i < tbl.getRows().size(); i++) {
-                        XWPFTableRow row = tbl.getRows().get(i);
+				boolean rowShouldbreak = false;
 
-                        for (XWPFTableCell cell : row.getTableCells()) {
-                            for (int j = 0; j < cell.getParagraphs().size(); j++) {
-                                XWPFParagraph paragraph = cell.getParagraphs().get(j);
+				// The loop to iterate over the template word file. It needs to check every
+				// paragraph to check for a possible action.
+				// The loop iterating over the rows has to be skipped if something has to be
+				// removed from the template file. For example if there are only 2 experiences
+				// in the CVTemplate object there has to be one experience removed from the CV.
+				for (XWPFTable tbl : doc.getTables()) {
+					rowLoop: for (int i = 0; i < tbl.getRows().size(); i++) {
+						XWPFTableRow row = tbl.getRows().get(i);
 
-                                rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak);
+						for (XWPFTableCell cell : row.getTableCells()) {
+							for (int j = 0; j < cell.getParagraphs().size(); j++) {
+								XWPFParagraph paragraph = cell.getParagraphs().get(j);
 
-                                if (rowShouldbreak) {
-                                    rowShouldbreak = false;
-                                    i--;
-                                    continue rowLoop;
-                                }
-                            }
-                        }
-                    }
-                }
-                doc.write(byteArrayOutputStream); //save the document to the ByteArrayOutputStream
-                doc.close();
-            }
-            return byteArrayOutputStream.toByteArray();
-        }
-    }
+								rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak);
+
+								if (rowShouldbreak) {
+									rowShouldbreak = false;
+									i--;
+									continue rowLoop;
+								}
+							}
+						}
+					}
+				}
+				doc.write(byteArrayOutputStream); // save the document to the ByteArrayOutputStream
+				doc.close();
+			}
+			return byteArrayOutputStream.toByteArray();
+		}
+	}
 
 	/**
-	 * Method to help choose the correct template to be loaded in generateWord() and generatePDF(). May become obsolete in future Iterations.
+	 * Method to help choose the correct template to be loaded in generateWord() and
+	 * generatePDF(). May become obsolete in future Iterations.
 	 * 
-	 * @param streamAndLocation The given string through which is decided what template has to be used Currently only International is supported.
-	 * @return Returns a string containing the file path to the actual location of the template file.
+	 * @param streamAndLocation The given string through which is decided what
+	 *                          template has to be used Currently only International
+	 *                          is supported.
+	 * @return Returns a string containing the file path to the actual location of
+	 *         the template file.
 	 */
-	private InputStream chooseTemplate (String streamAndLocation) {
+	private InputStream chooseTemplate(String streamAndLocation) {
 		InputStream filePathInput = null;
 
 		switch (streamAndLocation) {
-		case "TECHNICAL_INTERNATIONAL":
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx");
-			break;
-		case "BUSINESS_INTERNATIONAL":
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_business.docx");
-			break;
-		case "TECHNICAL_GERMANY":
-			// for now it generates international
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx");
-			break;
-		case "BUSINESS_GERMANY":
-			// for now it generates international
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_business.docx");
-			break;
-		case "TECHNICAL_POLAND":
-			// for now it generates international
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx");
-			break;
-		case "BUSINESS_POLAND":
-			// for now it generates international
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_business.docx");
-			break;
-		default:
-			filePathInput = getClass().getClassLoader().getResourceAsStream("files/templates/template_technical.docx");
+			case "TECHNICAL_INTERNATIONAL":
+				filePathInput = getClass().getClassLoader()
+						.getResourceAsStream("files/templates/template_technical.docx");
+				break;
+			case "BUSINESS_INTERNATIONAL":
+				filePathInput = getClass().getClassLoader()
+						.getResourceAsStream("files/templates/template_business.docx");
+				break;
+			case "TECHNICAL_GERMANY":
+				// for now it generates international
+				filePathInput = getClass().getClassLoader()
+						.getResourceAsStream("files/templates/template_technical.docx");
+				break;
+			case "BUSINESS_GERMANY":
+				// for now it generates international
+				filePathInput = getClass().getClassLoader()
+						.getResourceAsStream("files/templates/template_business.docx");
+				break;
+			case "TECHNICAL_POLAND":
+				// for now it generates international
+				filePathInput = getClass().getClassLoader()
+						.getResourceAsStream("files/templates/template_technical.docx");
+				break;
+			case "BUSINESS_POLAND":
+				// for now it generates international
+				filePathInput = getClass().getClassLoader()
+						.getResourceAsStream("files/templates/template_business.docx");
+				break;
+			default:
+				filePathInput = getClass().getClassLoader()
+						.getResourceAsStream("files/templates/template_technical.docx");
 		}
 
 		return filePathInput;
 	}
 
 	/**
-	 * This is a helper method to save and document to a specified path. Is currently not used anymore because of the byte array solution.
+	 * This is a helper method to save and document to a specified path. Is
+	 * currently not used anymore because of the byte array solution.
 	 * However, it can stay for testing purposes.
 	 * 
-	 * @param filePath The string in which the path is stored where the generated file is stored.
-	 * @param doc The XWPFDocument which should be saved as a file.
-	 * @throws IOException Throws an IOException if the path is not correct or accessible.
+	 * @param filePath The string in which the path is stored where the generated
+	 *                 file is stored.
+	 * @param doc      The XWPFDocument which should be saved as a file.
+	 * @throws IOException Throws an IOException if the path is not correct or
+	 *                     accessible.
 	 */
 	private void saveFile(File filePath, XWPFDocument doc) throws IOException {
 		try (FileOutputStream out = new FileOutputStream(filePath)) {
@@ -243,16 +286,22 @@ public class CVTemplate {
 	}
 
 	/**
-	 * Method to check what action should be used for each id in a paragraph. Uses regex to find multiple instances of a id.
-	 * Gives all parameters of where a paragraph is to be able to remove it properly. The boolean rowShouldbreak is used to state if in a previous iteration something was deleted. 
+	 * Method to check what action should be used for each id in a paragraph. Uses
+	 * regex to find multiple instances of a id.
+	 * Gives all parameters of where a paragraph is to be able to remove it
+	 * properly. The boolean rowShouldbreak is used to state if in a previous
+	 * iteration something was deleted.
 	 * Calls the method
 	 * 
-	 * @param paragraph The paragraph inside of a cell containing ids.
-	 * @param cell The cell which can contain multiple paragraphs.
-	 * @param row The row which can contain multiple cells. 
-	 * @param tbl The table which can contain multiple rows.
-	 * @param rowShouldbreak A boolean to show if in previous iteration something was deleted to avoid accessing wrong objects after deletion.
-	 * @return Returns the boolean rowShouldBreak to show the calling instances if something needs to change in loop.
+	 * @param paragraph      The paragraph inside of a cell containing ids.
+	 * @param cell           The cell which can contain multiple paragraphs.
+	 * @param row            The row which can contain multiple cells.
+	 * @param tbl            The table which can contain multiple rows.
+	 * @param rowShouldbreak A boolean to show if in previous iteration something
+	 *                       was deleted to avoid accessing wrong objects after
+	 *                       deletion.
+	 * @return Returns the boolean rowShouldBreak to show the calling instances if
+	 *         something needs to change in loop.
 	 */
 	private boolean checkParagraphForAction(XWPFParagraph paragraph, XWPFTableCell cell, XWPFTableRow row,
 			XWPFTable tbl, boolean rowShouldbreak) {
@@ -273,24 +322,26 @@ public class CVTemplate {
 		// picture:
 		if (paragraphText.contains("Picture_1")) {
 			replaceTextInParagraph("Picture_1", "", paragraph);
-						
+
 			try {
 				XWPFRun run = paragraph.createRun();
-				
-				InputStream inputStreamFromDatabase = new ByteArrayInputStream(this.user.getProfilePicture().getBase64());
-				
+
+				InputStream inputStreamFromDatabase = new ByteArrayInputStream(
+						this.user.getProfilePicture().getBase64());
+
 				int imageType = XWPFDocument.PICTURE_TYPE_JPEG;
 
 				int width = 127;
 				int height = 118;
 
-				run.addPicture(inputStreamFromDatabase, imageType, "Profile Picture", Units.toEMU(width), Units.toEMU(height));
+				run.addPicture(inputStreamFromDatabase, imageType, "Profile Picture", Units.toEMU(width),
+						Units.toEMU(height));
 				paragraph.setAlignment(ParagraphAlignment.CENTER);
 			} catch (Exception e) {
 				System.out.println("ERROR IN PICTURE ADDING");
 			}
 		}
-		
+
 		// name
 		if (paragraphText.contains("Firstname")) {
 			replaceTextInParagraph("Firstname", this.user.getFirstName(), paragraph);
@@ -348,8 +399,10 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int expirienceKey = Integer.parseInt(matcher.group(1));
 			if (experiencesSize >= expirienceKey) {
-				replaceTextInParagraph(matcher.group(), this.getExperiences().get(expirienceKey - 1).getStartDate() + "-"
-						+ this.getExperiences().get(expirienceKey - 1).getEndDate(), paragraph);
+				replaceTextInParagraph(matcher.group(),
+						this.getExperiences().get(expirienceKey - 1).getStartDate() + "-"
+								+ this.getExperiences().get(expirienceKey - 1).getEndDate(),
+						paragraph);
 			} else {
 				replaceTextInParagraph(matcher.group(), "", paragraph);
 			}
@@ -414,7 +467,8 @@ public class CVTemplate {
 		if (matcher.lookingAt()) {
 			int educationKey = Integer.parseInt(matcher.group(2));
 			if (educationSize >= educationKey) {
-				replaceTextInParagraph(matcher.group(1), this.getEducations().get(educationKey - 1).getUniversityPlace(),
+				replaceTextInParagraph(matcher.group(1),
+						this.getEducations().get(educationKey - 1).getUniversityPlace(),
 						paragraph);
 			} else {
 				replaceTextInParagraph(matcher.group(), "", paragraph);
@@ -520,14 +574,17 @@ public class CVTemplate {
 
 		return false;
 	}
-	
+
 	/**
-	 * Method that replaces the given key (id) with the actual data from the object (content).
-	 * All paragraphs poses runs, which save formatting data. These need to be removed and new one needs to be created.
-	 * To add to this all text formatting like for example setting something bold is done here.
-	 *   
-	 * @param key The key in the template file.
-	 * @param content The content that should replace the key in the file.
+	 * Method that replaces the given key (id) with the actual data from the object
+	 * (content).
+	 * All paragraphs poses runs, which save formatting data. These need to be
+	 * removed and new one needs to be created.
+	 * To add to this all text formatting like for example setting something bold is
+	 * done here.
+	 * 
+	 * @param key       The key in the template file.
+	 * @param content   The content that should replace the key in the file.
 	 * @param paragraph The paragraph object containing the Apache POI data.
 	 */
 	private void replaceTextInParagraph(String key, String content, XWPFParagraph paragraph) {
@@ -547,57 +604,70 @@ public class CVTemplate {
 
 		}
 	}
-	
+
 	/**
-	 * This methods loads from src/main/resources/files the template file corresponding to the stream and location (choosing stream and location not yet properly implemented).
-	 * The logic behind this method is to first choose which template word file to use and load it. After that a XWPFDocument (Apache POI) is created. This loaded file uses a table for formatting because of that we have to first iterate through the whole table.
-	 * After the table we iterate through the paragraph inside of the single cells inside of the table. On every paragraph that is found the method checkParagraphForAction() is called.
-	 * This method will change the id in the template file to the actual value that is in the CVTemplate object.
-	 * Also if the CVTemplate object has more than 3 experiences or educations these will be ignored. The template file decides how many things will be possible to place.
-	 * The only difference to generateWord() is that this method converts the generated word file in the end to a PDF file with fr.opensagres.xdocreport (This method should be changed in the future).
+	 * This methods loads from src/main/resources/files the template file
+	 * corresponding to the stream and location (choosing stream and location not
+	 * yet properly implemented).
+	 * The logic behind this method is to first choose which template word file to
+	 * use and load it. After that a XWPFDocument (Apache POI) is created. This
+	 * loaded file uses a table for formatting because of that we have to first
+	 * iterate through the whole table.
+	 * After the table we iterate through the paragraph inside of the single cells
+	 * inside of the table. On every paragraph that is found the method
+	 * checkParagraphForAction() is called.
+	 * This method will change the id in the template file to the actual value that
+	 * is in the CVTemplate object.
+	 * Also if the CVTemplate object has more than 3 experiences or educations these
+	 * will be ignored. The template file decides how many things will be possible
+	 * to place.
+	 * The only difference to generateWord() is that this method converts the
+	 * generated word file in the end to a PDF file with fr.opensagres.xdocreport
+	 * (This method should be changed in the future).
 	 * 
 	 * @return Returns a byte array of the generated file.
 	 * @throws IOException Throws an IOException if the template file is not found.
 	 */
 	public byte[] generatePDF() throws IOException {
 		String streamAndLocation = String.format("%s_%s", this.stream, this.location);
-        // Create a ByteArrayOutputStream to store the document as bytes
-        try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
-            // FOR NOW GENERATES ONLY INTERNATIONAL
-            try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
-                XWPFDocument doc = new XWPFDocument(inputStream);
+		// Create a ByteArrayOutputStream to store the document as bytes
+		try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
+			// FOR NOW GENERATES ONLY INTERNATIONAL
+			try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
+				XWPFDocument doc = new XWPFDocument(inputStream);
 
-                boolean rowShouldbreak = false;
+				boolean rowShouldbreak = false;
 
-                for (XWPFTable tbl : doc.getTables()) {
-                    rowLoop: for (int i = 0; i < tbl.getRows().size(); i++) {
-                        XWPFTableRow row = tbl.getRows().get(i);
+				for (XWPFTable tbl : doc.getTables()) {
+					rowLoop: for (int i = 0; i < tbl.getRows().size(); i++) {
+						XWPFTableRow row = tbl.getRows().get(i);
 
-                        for (XWPFTableCell cell : row.getTableCells()) {
-                            for (int j = 0; j < cell.getParagraphs().size(); j++) {
-                                XWPFParagraph paragraph = cell.getParagraphs().get(j);
+						for (XWPFTableCell cell : row.getTableCells()) {
+							for (int j = 0; j < cell.getParagraphs().size(); j++) {
+								XWPFParagraph paragraph = cell.getParagraphs().get(j);
 
-                                rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak);
+								rowShouldbreak = checkParagraphForAction(paragraph, cell, row, tbl, rowShouldbreak);
 
-                                if (rowShouldbreak) {
-                                    rowShouldbreak = false;
-                                    i--;
-                                    continue rowLoop;
-                                }
-                            }
-                        }
-                    }
-                }
-                //the generated word document is converted to a pdf file and written to the ByteArrayOutputStream
-                PdfOptions pdfOptions = PdfOptions.create(); 
-                PdfConverter.getInstance().convert(doc, byteArrayOutputStream, pdfOptions); //save the document to the ByteArrayOutputStream
-                doc.close();
-            }
-            return byteArrayOutputStream.toByteArray();
-        }
-		
+								if (rowShouldbreak) {
+									rowShouldbreak = false;
+									i--;
+									continue rowLoop;
+								}
+							}
+						}
+					}
+				}
+				// the generated word document is converted to a pdf file and written to the
+				// ByteArrayOutputStream
+				PdfOptions pdfOptions = PdfOptions.create();
+				PdfConverter.getInstance().convert(doc, byteArrayOutputStream, pdfOptions); // save the document to the
+																							// ByteArrayOutputStream
+				doc.close();
+			}
+			return byteArrayOutputStream.toByteArray();
+		}
+
 	}
-
 
 	@Override
 	public String toString() {
