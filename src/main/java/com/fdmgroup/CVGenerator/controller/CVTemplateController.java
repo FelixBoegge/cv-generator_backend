@@ -20,12 +20,19 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fdmgroup.CVGenerator.DTO.CVTemplateDTONew;
 import com.fdmgroup.CVGenerator.mapper.CVTemplateMapper;
 import com.fdmgroup.CVGenerator.model.CVTemplate;
+import com.fdmgroup.CVGenerator.model.Location;
+import com.fdmgroup.CVGenerator.model.Stream;
+import com.fdmgroup.CVGenerator.repository.LocationRepository;
 import com.fdmgroup.CVGenerator.service.CVTemplateService;
+import com.fdmgroup.CVGenerator.service.LocationService;
+import com.fdmgroup.CVGenerator.service.StreamService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 
 /**
@@ -44,6 +51,9 @@ public class CVTemplateController {
 	
 	@Autowired private CVTemplateService cvTemplateService;
 	@Autowired private CVTemplateMapper cvTemplateMapper;
+	
+	@Autowired private LocationService locationService;
+	@Autowired private StreamService streamService;
 	
 	/**
      * Constructs a new CVTemplateController with the specified cvTemplateServices and mapper.
@@ -109,8 +119,26 @@ public class CVTemplateController {
      */
 	@PostMapping
 	public ResponseEntity<byte[]> addCVTemplate(
-			@Valid @RequestBody CVTemplate cvTemplate,
+			@Valid @RequestBody CVTemplateDTONew cvTemplateDTO,
 			@RequestParam(name = "format", defaultValue = "Word") String format) {
+			
+		Location location = locationService.findByLocation(cvTemplateDTO.getLocation());
+		Stream stream = streamService.findByStream(cvTemplateDTO.getStream());
+		
+		CVTemplate cvTemplate = new CVTemplate();
+		cvTemplate.setUser(cvTemplateDTO.getUser());
+		cvTemplate.setFirstName(cvTemplateDTO.getFirstName());
+		cvTemplate.setLastName(cvTemplateDTO.getLastName());
+		cvTemplate.setLocation(location);
+		cvTemplate.setStream(stream);
+		cvTemplate.setProfilePicture(cvTemplateDTO.getProfilePicture());
+		cvTemplate.setExperience(cvTemplateDTO.getExperience());
+		cvTemplate.setEducation(cvTemplateDTO.getEducation());
+		cvTemplate.setCompetence(cvTemplateDTO.getCompetence());
+		cvTemplate.setCertificate(cvTemplateDTO.getCertificate());
+		cvTemplate.setLanguage(cvTemplateDTO.getLanguage());
+		cvTemplate.setInterest(cvTemplateDTO.getInterest());
+		
 		try {
 			byte[] documentContent = cvTemplate.generateDocument(format);
 

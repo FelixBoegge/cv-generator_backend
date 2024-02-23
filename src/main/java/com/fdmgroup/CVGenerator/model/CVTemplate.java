@@ -21,8 +21,8 @@ import org.apache.poi.xwpf.usermodel.XWPFTableRow;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
-import com.fdmgroup.CVGenerator.model.enums.Location;
-import com.fdmgroup.CVGenerator.model.enums.Stream;
+//import com.fdmgroup.CVGenerator.model.enums.Location;
+//import com.fdmgroup.CVGenerator.model.enums.Stream;
 
 import fr.opensagres.poi.xwpf.converter.pdf.PdfConverter;
 import fr.opensagres.poi.xwpf.converter.pdf.PdfOptions;
@@ -78,14 +78,22 @@ public class CVTemplate {
 	@Column(name = "last_name", nullable = false)
 	private String lastName;
 
-	@NotNull(message = "provide location")
-	@Column(name = "location", nullable = false)
-	@Enumerated(EnumType.STRING)
+//	@NotNull(message = "provide location")
+//	@Column(name = "location", nullable = false)
+//	@Enumerated(EnumType.STRING)
+//	private Location location;
+	
+	@ManyToOne()
+	@JoinColumn(name = "location_id")
 	private Location location;
 
-	@NotNull(message = "provide stream")
-	@Column(name = "stream", nullable = false)
-	@Enumerated(EnumType.STRING)
+//	@NotNull(message = "provide stream")
+//	@Column(name = "stream", nullable = false)
+//	@Enumerated(EnumType.STRING)
+//	private Stream stream;
+	
+	@ManyToOne()
+	@JoinColumn(name = "stream_id")
 	private Stream stream;
 	
 	@OneToOne(cascade = CascadeType.ALL)

@@ -18,17 +18,17 @@ public class CvGeneratorBackendNewApplication {
 
 	public static void main(String[] args) {
 		SpringApplication application = new SpringApplication(CvGeneratorBackendNewApplication.class);
-//		DatabaseCredentials credentials = new DatabaseCredentials();
-//		TokenGenerator tokengen = new TokenGenerator();
-//		
-//		String token = tokengen.getToken(credentials.getTokenScriptPath());
-//		Properties properties = new Properties();
-//        properties.setProperty("spring.datasource.url", credentials.getDatabaseUrl());
-//        properties.setProperty("spring.datasource.username", credentials.getUsername());
-//        properties.setProperty("spring.datasource.password", token);
-//        properties.setProperty("spring.datasource.driver-class-name", "com.mysql.cj.jdbc.Driver");
-//
-//        application.setDefaultProperties(properties);
+		DatabaseCredentials credentials = new DatabaseCredentials();
+		TokenGenerator tokengen = new TokenGenerator();
+		
+		String token = tokengen.getToken(credentials.getTokenScriptPath());
+		Properties properties = new Properties();
+        properties.setProperty("spring.datasource.url", credentials.getDatabaseUrl());
+        properties.setProperty("spring.datasource.username", credentials.getUsername());
+        properties.setProperty("spring.datasource.password", token);
+        properties.setProperty("spring.datasource.driver-class-name", "com.mysql.cj.jdbc.Driver");
+
+        application.setDefaultProperties(properties);
 		application.run(args);		
 	}
 	

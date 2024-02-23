@@ -27,5 +27,10 @@ public class Location {
 	@NotNull(message = "Location cannot be null.")
 	private String location;
 	
-	public Location() {}	
+	public Location() {}
+	
+	public Location(String location) {
+		super();
+		this.location=location;
+	}
 }
