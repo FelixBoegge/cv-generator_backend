@@ -81,13 +81,13 @@ public class WebSecurityConfig {
 				//min-max-number-input GET endpoint in MinMaxNumberInputController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher(HttpMethod.GET, "/api/v1/min-max-number-input")).permitAll()
-				//min-max-number-input all but GET endpoint in MinMaxNumberInputController are accessible only for admins
-				.requestMatchers(AntPathRequestMatcher
-						.antMatcher(HttpMethod.POST, "/api/v1/min-max-number-input")).hasRole("ADMIN")
-				.requestMatchers(AntPathRequestMatcher
-						.antMatcher(HttpMethod.PUT, "/api/v1/min-max-number-input")).hasRole("ADMIN")
-				.requestMatchers(AntPathRequestMatcher
-						.antMatcher(HttpMethod.DELETE, "/api/v1/min-max-number-input")).hasRole("ADMIN")
+//				//min-max-number-input all but GET endpoint in MinMaxNumberInputController are accessible only for admins
+//				.requestMatchers(AntPathRequestMatcher
+//						.antMatcher(HttpMethod.POST, "/api/v1/min-max-number-input")).hasRole("ADMIN")
+//				.requestMatchers(AntPathRequestMatcher
+//						.antMatcher(HttpMethod.PUT, "/api/v1/min-max-number-input")).hasRole("ADMIN")
+//				.requestMatchers(AntPathRequestMatcher
+//						.antMatcher(HttpMethod.DELETE, "/api/v1/min-max-number-input")).hasRole("ADMIN")
 				
 				//Stream-specifics endpoints___________________________________________________________________________
 				//stream-specifics GET endpoint in StreamSpecificsController is accessible for all
