@@ -7,8 +7,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class DatabaseCredentials {
 	
-	private final String tokenScriptPath = "C:\\Users\\felix\\Documents\\FDM\\CV_Generator\\cv-generator-backend-new\\MySQL-Course-Login.ps1";
-	private final String databaseUrl = "jdbc:mysql://fdmt-mysql-uks-mysqlcourse-001.mysql.database.azure.com:3306/cvgeneratorpod";
-	private final String username = "Felix.Boegge@fdmgroup.com";
+	private final String tokenScriptPath = "";	//(PUT PATH TO MySQL-Course-Login.ps1)
+	private final String databaseUrl = "";		//(PUT DATABASE URL)
+	private final String username = "";			//(PUT FDM EMAIL ADDRES)
 
 }
