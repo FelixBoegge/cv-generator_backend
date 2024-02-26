@@ -1,6 +1,7 @@
 package com.fdmgroup.CVGenerator.controller;
 
 import java.io.IOException;
+import java.security.Principal;
 import java.util.List;
 
 import org.springframework.http.HttpHeaders;
@@ -19,22 +20,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.fdmgroup.CVGenerator.DTO.CVTemplateDTONew;
 import com.fdmgroup.CVGenerator.DTO.CVTemplateDTOcreate;
 import com.fdmgroup.CVGenerator.mapper.CVTemplateMapper;
 import com.fdmgroup.CVGenerator.model.CVTemplate;
-import com.fdmgroup.CVGenerator.model.Location;
-import com.fdmgroup.CVGenerator.model.Stream;
-import com.fdmgroup.CVGenerator.repository.LocationRepository;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.security.UserPrincipal;
 import com.fdmgroup.CVGenerator.service.CVTemplateService;
-import com.fdmgroup.CVGenerator.service.LocationService;
-import com.fdmgroup.CVGenerator.service.StreamService;
 import com.fdmgroup.CVGenerator.service.UserService;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -154,7 +149,7 @@ public class CVTemplateController {
 					.status(HttpStatus.UNAUTHORIZED)
 					.build();
 		}
-		cvTemplateService.updateCVTemplate(newCVTemplate, id);
+		cvTemplateService.updateCVTemplate(updatedCVTemplate, id);
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.build();
