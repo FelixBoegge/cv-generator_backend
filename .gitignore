@@ -34,3 +34,4 @@ build/
 
 ### MySQL database credentials ###
 DatabaseCredentials.java
+/bin/
