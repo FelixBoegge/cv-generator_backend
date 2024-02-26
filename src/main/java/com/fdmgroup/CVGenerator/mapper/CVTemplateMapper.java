@@ -4,9 +4,14 @@ import org.springframework.stereotype.Component;
 
 import com.fdmgroup.CVGenerator.DTO.CVTemplateDTOcreate;
 import com.fdmgroup.CVGenerator.model.CVTemplate;
+import com.fdmgroup.CVGenerator.model.Location;
+import com.fdmgroup.CVGenerator.model.Stream;
 import com.fdmgroup.CVGenerator.model.User;
+import com.fdmgroup.CVGenerator.service.LocationService;
+import com.fdmgroup.CVGenerator.service.StreamService;
 
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Mapper class for converting CVTemplateDTOcreate objects to CVTemplate entities.
@@ -14,8 +19,11 @@ import lombok.NoArgsConstructor;
  *
  */
 @Component
-@NoArgsConstructor
+@RequiredArgsConstructor
 public class CVTemplateMapper {
+	private final LocationService locationService;
+	private final StreamService streamService;
+	
 	/**
      * Converts a CVTemplateDTOcreate object to a CVTemplate entity.
      *
@@ -30,8 +38,10 @@ public class CVTemplateMapper {
 		user.getCvs().add(newCVTemplate);
 		
 		// Map individual fields from user to corresponding fields in the entity
-		newCVTemplate.setLocation(dto.getLocation());
-		newCVTemplate.setStream(dto.getStream());
+		Location location = locationService.findByLocation(dto.getLocation());
+		Stream stream = streamService.findByStream(dto.getStream());
+		newCVTemplate.setLocation(location);
+		newCVTemplate.setStream(stream);
 		
 		newCVTemplate.setExperiences(dto.getExperiences());
 		newCVTemplate.setEducations(dto.getEducations());
