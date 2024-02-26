@@ -177,6 +177,17 @@ public class CVTemplateController {
 				.status(HttpStatus.OK)
 				.build();
 	}
+	
+	@PostMapping("/save")
+	public ResponseEntity<Void> saveCVTemplate(
+			@AuthenticationPrincipal UserPrincipal principal,
+			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO) {
+		User user = userService.getUserByEmail(principal.getUserEmail());
+		cvTemplateService.addCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user));
+		return ResponseEntity
+				.status(HttpStatus.CREATED)
+				.build();
+	}
 
 	/**
 	 * Generates a Word document for a specific CVTemplate instance by ID.
