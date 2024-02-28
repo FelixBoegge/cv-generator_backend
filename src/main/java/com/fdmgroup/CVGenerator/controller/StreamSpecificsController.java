@@ -16,8 +16,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.fdmgroup.CVGenerator.model.StreamSpecifics;
-import com.fdmgroup.CVGenerator.service.StreamSpecificsService;
+import com.fdmgroup.CVGenerator.model.StreamDependentProperties;
+import com.fdmgroup.CVGenerator.service.StreamDependentPropertiesService;
 
 import jakarta.validation.Valid;
 
@@ -31,9 +31,9 @@ import jakarta.validation.Valid;
 @CrossOrigin(origins="http://localhost:3000")
 public class StreamSpecificsController {
 	
-	private final StreamSpecificsService streamSpecificsService;
+	private final StreamDependentPropertiesService streamSpecificsService;
 	
-    public StreamSpecificsController(StreamSpecificsService streamSpecificsService) {
+    public StreamSpecificsController(StreamDependentPropertiesService streamSpecificsService) {
         this.streamSpecificsService = streamSpecificsService;
     }
     
@@ -43,7 +43,7 @@ public class StreamSpecificsController {
      * @return A ResponseEntity containing a list of StreamSpecifics entities with HTTP status OK.
      */
     @GetMapping
-	public ResponseEntity<List<StreamSpecifics>> getStreamSpecifics() {
+	public ResponseEntity<List<StreamDependentProperties>> getStreamSpecifics() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(streamSpecificsService.getAllStreamSpecifics());
@@ -63,7 +63,7 @@ public class StreamSpecificsController {
      * @return A ResponseEntity containing the StreamSpecifics entity with HTTP status OK.
      */
     @GetMapping("/{stream}")
-    public ResponseEntity<StreamSpecifics> getStreamSpecificsByStream(@PathVariable String stream) {
+    public ResponseEntity<StreamDependentProperties> getStreamSpecificsByStream(@PathVariable String stream) {
     	return ResponseEntity
     			.status(HttpStatus.OK)
     			.body(streamSpecificsService.getStreamSpecificByStream(stream));
@@ -76,7 +76,7 @@ public class StreamSpecificsController {
      * @return A ResponseEntity containing the added StreamSpecifics entity with HTTP status Created.
      */
     @PostMapping
-    public ResponseEntity<StreamSpecifics> addStreamSpecific(@Valid @RequestBody StreamSpecifics streamSpecific) {
+    public ResponseEntity<StreamDependentProperties> addStreamSpecific(@Valid @RequestBody StreamDependentProperties streamSpecific) {
         streamSpecificsService.addStreamSpecific(streamSpecific);
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
@@ -96,7 +96,7 @@ public class StreamSpecificsController {
      * @return A ResponseEntity containing the updated StreamSpecifics entity with HTTP status OK.
      */
     @PutMapping("/{stream}")
-    public ResponseEntity<StreamSpecifics> updateStreamSpecific(@Valid @RequestBody StreamSpecifics streamSpecific, @PathVariable String stream) {
+    public ResponseEntity<StreamDependentProperties> updateStreamSpecific(@Valid @RequestBody StreamDependentProperties streamSpecific, @PathVariable String stream) {
         return ResponseEntity.ok(streamSpecificsService.updateStreamSpecificByStream(streamSpecific, stream));
     }
     
