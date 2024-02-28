@@ -1,16 +1,21 @@
 package com.fdmgroup.CVGenerator.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.fdmgroup.CVGenerator.model.MinMaxNumberInput;
-import com.fdmgroup.CVGenerator.service.MinMaxNumberInputService;
+import com.fdmgroup.CVGenerator.model.Location; 
+import com.fdmgroup.CVGenerator.model.LocationDependentProperties;
+import com.fdmgroup.CVGenerator.service.LocationService;
+import com.fdmgroup.CVGenerator.service.LocationDependentPropertiesService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,17 +24,25 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping(value = "/api/v1/min-max-number-input")
 @CrossOrigin(origins="http://localhost:3000")
 @RequiredArgsConstructor
-public class MinMaxNumberInputController {
+public class LocationDependentPropertiesController {
 	
-	private final MinMaxNumberInputService minMaxNumberInputService;
+	private final LocationDependentPropertiesService minMaxNumberInputService;
+	private final LocationService locationService;
 	
-	// temp
 	// GET mapping to retrieve minimum and maximum number input settings
 	@GetMapping
-	public ResponseEntity<MinMaxNumberInput> getMinMaxNumberInput() {
+	public ResponseEntity<List<LocationDependentProperties>> getMinMaxNumberInput() {
 		return ResponseEntity
 				.status(HttpStatus.OK)// Respond with 200 OK status
-				.body(minMaxNumberInputService.get1MinMaxNumberInput());// Return MinMaxNumberInput retrieved from the service
+				.body(minMaxNumberInputService.getAllMinMaxNumberInput());// Return MinMaxNumberInput retrieved from the service
+	}
+	
+	@GetMapping("/{locationName}")
+	public ResponseEntity<LocationDependentProperties> findMinMaxNumberInputByLocation(@PathVariable String locationName) {
+		Location location = locationService.findByLocation(locationName);
+		return ResponseEntity
+				.status(HttpStatus.OK)// Respond with 200 OK status
+				.body(minMaxNumberInputService.getMinMaxNumberInputByLocation(location));// Return MinMaxNumberInput retrieved from the service
 	}
 	
 //	// PUT mapping to update minimum and maximum number input settings
@@ -45,7 +58,7 @@ public class MinMaxNumberInputController {
 	
 	
 	@PostMapping
-	public ResponseEntity<Void> addMinMaxNumberInput(@Valid @RequestBody MinMaxNumberInput minMaxNumberInput) {
+	public ResponseEntity<Void> addMinMaxNumberInput(@Valid @RequestBody LocationDependentProperties minMaxNumberInput) {
 		minMaxNumberInputService.addMinMaxNumberInput(minMaxNumberInput);
 		return ResponseEntity
 				.status(HttpStatus.CREATED)

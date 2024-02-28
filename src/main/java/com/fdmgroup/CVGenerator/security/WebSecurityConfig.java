@@ -23,27 +23,29 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import lombok.RequiredArgsConstructor;
 
 /**
- * Configuration of Spring Security. 
- * In WebSecurityConfig you can define:
+ * Configuration of Spring Security. In WebSecurityConfig you can define:
  * <ul>
- * <li> which endpoints (methods in controllers) are permitted to which users (e.g. only ADMIN user can access /api/v1/user endpoint), </li>
- * <li> form of authentication (e.g. default Spring Security login form), </li>
- * <li> sending headers, accepting redirections, using data from different domains and other. </li>
+ * <li>which endpoints (methods in controllers) are permitted to which users
+ * (e.g. only ADMIN user can access /api/v1/user endpoint),</li>
+ * <li>form of authentication (e.g. default Spring Security login form),</li>
+ * <li>sending headers, accepting redirections, using data from different
+ * domains and other.</li>
  * </ul>
  * 
- * If you add Spring Security in pom file it is enabled by default. Every pages or endpoints are restricted. Pages redirect to Pring Security Login Page by default.
- * To change default rules you need to add method 
- * 		@Bean
- * 		public SecurityFilterChain applicationSecurity(HttpSecurity http){}
+ * If you add Spring Security in pom file it is enabled by default. Every pages
+ * or endpoints are restricted. Pages redirect to Pring Security Login Page by
+ * default. To change default rules you need to add method
  * 
- *  @param object of class JwtAuthenticationFilter
- *  @param object of class CustomUserDetailsService
+ * @Bean public SecurityFilterChain applicationSecurity(HttpSecurity http){}
+ * 
+ * @param object of class JwtAuthenticationFilter
+ * @param object of class CustomUserDetailsService
  */
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
 public class WebSecurityConfig {
-	
+
 	private final JwtAuthenticationFilter jwtAuthenticationFilter;
 	private final CustomUserDetailsService customUserDetailsService;
 
@@ -84,9 +86,12 @@ public class WebSecurityConfig {
 				
 				//Min-max-number-input endpoints_______________________________________________________________________
 				//min-max-number-input GET endpoint in MinMaxNumberInputController is accessible for all
+//				.requestMatchers(AntPathRequestMatcher
+//						.antMatcher(HttpMethod.GET, "/api/v1/min-max-number-input")).permitAll()
+				//min-max-number-input endpoint in MinMaxNumberInputController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher(HttpMethod.GET, "/api/v1/min-max-number-input")).permitAll()
-//				//min-max-number-input all but GET endpoint in MinMaxNumberInputController are accessible only for admins
+						.antMatcher("/api/v1/min-max-number-input/**")).permitAll()
+				//				//min-max-number-input all but GET endpoint in MinMaxNumberInputController are accessible only for admins
 //				.requestMatchers(AntPathRequestMatcher
 //						.antMatcher(HttpMethod.POST, "/api/v1/min-max-number-input")).hasRole("ADMIN")
 //				.requestMatchers(AntPathRequestMatcher
@@ -164,19 +169,22 @@ public class WebSecurityConfig {
 		
 		return http.build();
 	}
-	
+
 	/**
-	 * Method creates password encoder.
-	 * Passwords stored in database are hashed (encrypted), so to login we have to hash passed password with the same algorithm to compare it with the one in database
+	 * Method creates password encoder. Passwords stored in database are hashed
+	 * (encrypted), so to login we have to hash passed password with the same
+	 * algorithm to compare it with the one in database
+	 * 
 	 * @return object of class BCryptPasswordEncoder()
 	 */
 	@Bean
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();
 	}
-	
+
 	/**
 	 * Method authenticates user when login
+	 * 
 	 * @param object of class HttpSecurity
 	 * @return object of class AuthenticationManagerBuilder
 	 * @throws Exception
@@ -184,13 +192,11 @@ public class WebSecurityConfig {
 	@Bean
 	public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
 		var builder = http.getSharedObject(AuthenticationManagerBuilder.class);
-		builder
-			.userDetailsService(customUserDetailsService)
-			.passwordEncoder(passwordEncoder());
-		
+		builder.userDetailsService(customUserDetailsService).passwordEncoder(passwordEncoder());
+
 		return builder.build();
 	}
-	
+
 	@Bean
 	CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration configuration = new CorsConfiguration();
@@ -204,8 +210,3 @@ public class WebSecurityConfig {
 	}
 
 }
-
-
-
-
-

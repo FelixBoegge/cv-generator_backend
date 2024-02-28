@@ -1,20 +1,29 @@
 package com.fdmgroup.CVGenerator.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Table(name="Locations")
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Location {
 	
 	@Id
@@ -27,10 +36,8 @@ public class Location {
 	@NotNull(message = "Location cannot be null.")
 	private String location;
 	
-	public Location() {}
-	
-	public Location(String location) {
-		super();
-		this.location=location;
-	}
+	@OneToOne(cascade = CascadeType.ALL)
+	@JsonManagedReference
+	@JoinColumn(name="properties_id", referencedColumnName = "min_max_number_inputs_id")
+	private LocationDependentProperties dependentProperties;
 }

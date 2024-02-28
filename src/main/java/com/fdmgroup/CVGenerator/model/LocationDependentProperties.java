@@ -1,29 +1,39 @@
 package com.fdmgroup.CVGenerator.model;
 
+import org.hibernate.annotations.ColumnDefault;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
+@Entity
+@Table(name = "min_max_number_inputs")
 @Getter
 @Setter
 @NoArgsConstructor
-@Entity
-@Table(name = "min_max_number_inputs")
-public class MinMaxNumberInput {
+@AllArgsConstructor
+public class LocationDependentProperties {
 
 	@Id
 	@SequenceGenerator(name = "min_max_number_inputs_id_gen", sequenceName = "min_max_number_inputs_id_seq", allocationSize = 1)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "min_max_number_inputs_id_gen")
 	@Column(name = "min_max_number_inputs_id")
 	private int id;
+	
+	@OneToOne(mappedBy = "dependentProperties")
+	@JsonBackReference
+	private Location location;
 
 	@Column(name = "min_experiences", nullable = false)
 	private int minExperience;
@@ -72,28 +82,8 @@ public class MinMaxNumberInput {
 	
 	@Column(name = "max_interests", nullable = false)
 	private int maxInterest;
-
-
-	public MinMaxNumberInput(int minExperience, int maxExperience, int minEducation, int maxEducation,
-			int minPositionFeature, int maxPositionFeature, int minKeyModule, int maxKeyModule, int minCompetence,
-			int maxCompetence, int minCertificate, int maxCertificate, int minLanguage, int maxLanguage, int minInterest,
-			int maxInterest) {
-		this.minExperience = minExperience;
-		this.maxExperience = maxExperience;
-		this.minEducation = minEducation;
-		this.maxEducation = maxEducation;
-		this.minPositionFeature = minPositionFeature;
-		this.maxPositionFeature = maxPositionFeature;
-		this.minKeyModule = minKeyModule;
-		this.maxKeyModule = maxKeyModule;
-		this.minCompetence = minCompetence;
-		this.maxCompetence = maxCompetence;
-		this.minCertificate = minCertificate;
-		this.maxCertificate = maxCertificate;
-		this.minLanguage = minLanguage;
-		this.maxLanguage = maxLanguage;
-		this.minInterest = minInterest;
-		this.maxInterest = maxInterest;
-	}
 	
+	@Column(name = "picture_mandatoriness", nullable = false)
+	@ColumnDefault("true")
+	private boolean isPictureMandatory;
 }

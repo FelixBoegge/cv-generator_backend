@@ -1,14 +1,12 @@
 package com.fdmgroup.CVGenerator.service;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
-import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
-import com.fdmgroup.CVGenerator.model.MinMaxNumberInput;
-import com.fdmgroup.CVGenerator.model.User;
-import com.fdmgroup.CVGenerator.repository.MinMaxNumberInputRepository;
+import com.fdmgroup.CVGenerator.model.Location;
+import com.fdmgroup.CVGenerator.model.LocationDependentProperties;
+import com.fdmgroup.CVGenerator.repository.LocationDependentPropertiesRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,18 +17,18 @@ import lombok.RequiredArgsConstructor;
  */
 @RequiredArgsConstructor
 @Service
-public class MinMaxNumberInputService {
+public class LocationDependentPropertiesService {
 	
-	private final MinMaxNumberInputRepository minMaxNumberInputRepo;
+	private final LocationDependentPropertiesRepository minMaxNumberInputRepo;
 
 
 	// get all
-	public List<MinMaxNumberInput> getAllMinMaxNumberInput() {
+	public List<LocationDependentProperties> getAllMinMaxNumberInput() {
 		return minMaxNumberInputRepo.findAll();
 	};
 	
 	// temp
-	public MinMaxNumberInput get1MinMaxNumberInput() {
+	public LocationDependentProperties get1MinMaxNumberInput() {
 		return minMaxNumberInputRepo.findAll().get(0);
 	};
 	
@@ -44,9 +42,13 @@ public class MinMaxNumberInputService {
 //	};
 	
 	// add 
-	public void addMinMaxNumberInput(MinMaxNumberInput newSet) {
+	public void addMinMaxNumberInput(LocationDependentProperties newSet) {
         minMaxNumberInputRepo.save(newSet);
-    };
+    }
+
+	public LocationDependentProperties getMinMaxNumberInputByLocation(Location location) {
+		return minMaxNumberInputRepo.findByLocation(location);
+	};
 	
 //	// update by location
 //	public void updateMinMaxNumberInputByLocation(MinMaxNumberInput newSet, String location) {
