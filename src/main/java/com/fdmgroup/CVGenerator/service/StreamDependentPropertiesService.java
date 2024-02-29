@@ -6,8 +6,8 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
-import com.fdmgroup.CVGenerator.model.StreamSpecifics;
-import com.fdmgroup.CVGenerator.repository.StreamSpecificsRepository;
+import com.fdmgroup.CVGenerator.model.StreamDependentProperties;
+import com.fdmgroup.CVGenerator.repository.StreamDependentPropertiesRepository;
 
 /**
  * Service class for managing operations related to StreamSpecifics entities.
@@ -15,15 +15,15 @@ import com.fdmgroup.CVGenerator.repository.StreamSpecificsRepository;
  *
  */
 @Service
-public class StreamSpecificsService {
+public class StreamDependentPropertiesService {
 	
-	private final StreamSpecificsRepository streamSpecificsRepo;
+	private final StreamDependentPropertiesRepository streamSpecificsRepo;
 	
-    public StreamSpecificsService(StreamSpecificsRepository streamSpecificsRepo) {
+    public StreamDependentPropertiesService(StreamDependentPropertiesRepository streamSpecificsRepo) {
         this.streamSpecificsRepo = streamSpecificsRepo;
     }
     
-    public List<StreamSpecifics> getAllStreamSpecifics() {
+    public List<StreamDependentProperties> getAllStreamSpecifics() {
         return streamSpecificsRepo.findAll();
     }   
     
@@ -34,8 +34,8 @@ public class StreamSpecificsService {
      * @return The corresponding StreamSpecifics entity.
      * @throws ResourceNotFoundException if the entity is not found.
      */
-    public StreamSpecifics getStreamSpecificsById(int id) {
-        Optional<StreamSpecifics> streamSpecificsOptional = streamSpecificsRepo.findById(id);
+    public StreamDependentProperties getStreamSpecificsById(int id) {
+        Optional<StreamDependentProperties> streamSpecificsOptional = streamSpecificsRepo.findById(id);
         if (streamSpecificsOptional.isEmpty()) {
         	throw new ResourceNotFoundException("Stream Specific with id: " + id + " not found.");
         }
@@ -49,8 +49,8 @@ public class StreamSpecificsService {
      * @return The corresponding StreamSpecifics entity.
      * @throws ResourceNotFoundException if the entity is not found.
      */
-    public StreamSpecifics getStreamSpecificByStream(String stream) {
-    	Optional<StreamSpecifics> streamSpecificsOptional = streamSpecificsRepo.findByStream(stream);
+    public StreamDependentProperties getStreamSpecificByStream(String stream) {
+    	Optional<StreamDependentProperties> streamSpecificsOptional = streamSpecificsRepo.findByStream(stream);
     	if (streamSpecificsOptional.isEmpty()) {
     		throw new ResourceNotFoundException("Stream Specific with stream: " + stream + " not found.");
     	}
@@ -63,7 +63,7 @@ public class StreamSpecificsService {
      * @param streamSpecific The StreamSpecifics entity to add.
      * @return The added StreamSpecifics entity.
      */
-    public StreamSpecifics addStreamSpecific(StreamSpecifics streamSpecific) {
+    public StreamDependentProperties addStreamSpecific(StreamDependentProperties streamSpecific) {
         return streamSpecificsRepo.save(streamSpecific);
     }
     
@@ -75,8 +75,8 @@ public class StreamSpecificsService {
      * @return The updated StreamSpecifics entity.
      * @throws ResourceNotFoundException if the entity is not found.
      */
-    public StreamSpecifics updateStreamSpecificByStream (StreamSpecifics streamSpecific, String stream) {
-        Optional<StreamSpecifics> streamSpecificsOptional = streamSpecificsRepo.findByStream(stream);
+    public StreamDependentProperties updateStreamSpecificByStream (StreamDependentProperties streamSpecific, String stream) {
+        Optional<StreamDependentProperties> streamSpecificsOptional = streamSpecificsRepo.findByStream(stream);
         if (streamSpecificsOptional.isEmpty()) {
         	throw new ResourceNotFoundException("Stream Specific with stream: " + stream + " not found.");
         }
@@ -91,7 +91,7 @@ public class StreamSpecificsService {
      * @throws ResourceNotFoundException if the entity is not found.
      */
 	public void deleteStreamSpecificByStream(String stream) {
-		Optional<StreamSpecifics> streamSpecificsOptional = streamSpecificsRepo.findByStream(stream);
+		Optional<StreamDependentProperties> streamSpecificsOptional = streamSpecificsRepo.findByStream(stream);
 		if (streamSpecificsOptional.isEmpty()) {
 			throw new ResourceNotFoundException("Stream Specific with stream: " + stream + " not found.");
 		}

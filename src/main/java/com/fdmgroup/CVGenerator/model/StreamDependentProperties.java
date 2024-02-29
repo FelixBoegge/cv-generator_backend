@@ -23,7 +23,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Entity
 @Table(name = "stream_specifics")
-public class StreamSpecifics {
+public class StreamDependentProperties {
 	
 	@Id
 	@SequenceGenerator(name = "stream_specifics_id_gen", sequenceName = "stream_specifics_id_seq", allocationSize = 1)
@@ -46,7 +46,7 @@ public class StreamSpecifics {
 	private List<String> presetCompetences;
 	
 
-	public StreamSpecifics(String stream, List<String> trainingFeatures, List<String> presetCompetences) {
+	public StreamDependentProperties(String stream, List<String> trainingFeatures, List<String> presetCompetences) {
 		this.stream = stream;
 		this.trainingFeatures = trainingFeatures;
 		this.presetCompetences = presetCompetences;
