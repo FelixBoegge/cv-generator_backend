@@ -58,7 +58,7 @@ public class UserController {
 				.status(HttpStatus.NOT_FOUND)
 				.build();
 	}
-	
+	@CrossOrigin(origins="http://localhost:3000/login")
 	@GetMapping("/you")
 	public ResponseEntity<User> getYourUser(HttpServletRequest request) {
 		Principal principal = request.getUserPrincipal();

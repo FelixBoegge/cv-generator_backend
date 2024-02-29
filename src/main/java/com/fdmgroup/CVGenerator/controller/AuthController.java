@@ -12,10 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.fdmgroup.CVGenerator.model.LoginRequest;
 import com.fdmgroup.CVGenerator.model.LoginResponse;
-import com.fdmgroup.CVGenerator.model.User;
-import com.fdmgroup.CVGenerator.security.WebSecurityConfig;
 import com.fdmgroup.CVGenerator.service.AuthService;
-import com.fdmgroup.CVGenerator.service.UserService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -43,7 +40,7 @@ public class AuthController {
 	public ResponseEntity<LoginResponse> login(@RequestBody @Validated LoginRequest request) {
 		LoginResponse loginResponse = authService.attemptLogin(request.getEmail(), request.getPassword());
 //		HttpHeaders headers = new HttpHeaders();
-//		headers.add("Access-Control-Allow-Origin", "http://localhost:3000");
+//		headers.add("Access-Control-Allow-Origin", "http://localhost:3000/login");
 		return ResponseEntity
 				.status(HttpStatus.OK)
 //				.headers(headers)

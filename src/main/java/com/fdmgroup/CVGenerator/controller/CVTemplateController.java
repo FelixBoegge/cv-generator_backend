@@ -98,6 +98,18 @@ public class CVTemplateController {
 				.status(HttpStatus.OK)
 				.body(cvTemplatesByUser);
 	}
+	
+	
+	@PostMapping("/save")
+	public ResponseEntity<Void> saveCVTemplate(
+			@AuthenticationPrincipal UserPrincipal principal,
+			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO) {
+		User user = userService.getUserByEmail(principal.getUserEmail());
+		cvTemplateService.addCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user));
+		return ResponseEntity
+				.status(HttpStatus.CREATED)
+				.build();
+	}
 
 	/**
 	 * Adds a new CVTemplate instance and returns its generated document based on
@@ -178,63 +190,4 @@ public class CVTemplateController {
 				.build();
 	}
 	
-	@PostMapping("/save")
-	public ResponseEntity<Void> saveCVTemplate(
-			@AuthenticationPrincipal UserPrincipal principal,
-			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO) {
-		User user = userService.getUserByEmail(principal.getUserEmail());
-		cvTemplateService.addCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user));
-		return ResponseEntity
-				.status(HttpStatus.CREATED)
-				.build();
-	}
-
-	/**
-	 * Generates a Word document for a specific CVTemplate instance by ID.
-	 *
-	 * @param id The ID of the CVTemplate to generate the Word document for.
-	 * @return ResponseEntity with the generated Word document and HTTP status OK,
-	 *         or HTTP status NOT_FOUND if the CVTemplate is not found.
-	 * @throws IOException if an I/O exception occurs during document generation.
-	 */
-	@GetMapping("/CreateFile/{id}")
-	public ResponseEntity<CVTemplate> createWordFile(@PathVariable int id) throws IOException {
-		CVTemplate CVTemplate = cvTemplateService.getCVTemplateById(id);
-		if (CVTemplate != null) {
-
-			CVTemplate.generateWord();
-
-			return ResponseEntity
-					.status(HttpStatus.OK)
-					.body(CVTemplate);
-		}
-		return ResponseEntity
-				.status(HttpStatus.NOT_FOUND)
-				.build();
-	}
-
-	/**
-	 * Generates a PDF document for a specific CVTemplate instance by ID.
-	 *
-	 * @param id The ID of the CVTemplate to generate the PDF document for.
-	 * @return ResponseEntity with the generated PDF document and HTTP status OK,
-	 *         or HTTP status NOT_FOUND if the CVTemplate is not found.
-	 * @throws IOException if an I/O exception occurs during document generation.
-	 */
-	@GetMapping("/CreatePDF/{id}")
-	public ResponseEntity<CVTemplate> createPDFFile(@PathVariable int id) throws IOException {
-		CVTemplate CVTemplate = cvTemplateService.getCVTemplateById(id);
-		if (CVTemplate != null) {
-
-			CVTemplate.generatePDF();
-
-			return ResponseEntity
-					.status(HttpStatus.OK)
-					.body(CVTemplate);
-		}
-		return ResponseEntity
-				.status(HttpStatus.NOT_FOUND)
-				.build();
-	}
-
 }

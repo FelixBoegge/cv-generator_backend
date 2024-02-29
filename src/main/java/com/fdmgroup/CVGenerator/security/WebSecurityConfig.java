@@ -61,14 +61,14 @@ public class WebSecurityConfig {
 	 * @throws Exception
 	 */
 	@Bean
-	public SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
+	SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
 		
 		// before anything happen jwtAuthenticationFilter retrieves token from HTTP request header andauthenticates UserPrincipal
 		http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);	
 		
 		// user is already authenticated by jwtAuthenticationFilter, and application knows it's role
 		http
-			.headers(AbstractHttpConfigurer::disable)						//without this browser won't show h2 database
+//			.headers(AbstractHttpConfigurer::disable)						//without this browser won't show h2 database
 //			.cors(httpSecurityCorsConfigurer -> httpSecurityCorsConfigurer.configurationSource(corsConfigurationSource()))
 			.csrf(AbstractHttpConfigurer::disable)							//only for tutorial
 			.sessionManagement(s -> s.sessionCreationPolicy(
@@ -171,7 +171,7 @@ public class WebSecurityConfig {
 	 * @return object of class BCryptPasswordEncoder()
 	 */
 	@Bean
-	public PasswordEncoder passwordEncoder() {
+	PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();
 	}
 	
@@ -182,7 +182,7 @@ public class WebSecurityConfig {
 	 * @throws Exception
 	 */
 	@Bean
-	public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
+	AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
 		var builder = http.getSharedObject(AuthenticationManagerBuilder.class);
 		builder
 			.userDetailsService(customUserDetailsService)
@@ -195,8 +195,16 @@ public class WebSecurityConfig {
 	CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration configuration = new CorsConfiguration();
 		configuration.setAllowedOrigins(Arrays.asList("http://localhost:3000"));
-		configuration.setAllowedMethods(Arrays.asList("GET", "Post", "PUT", "DELETE"));
-		configuration.setAllowedHeaders(Arrays.asList("Authorization"));
+		configuration.setAllowedMethods(Arrays.asList("GET", "Post", "PUT", "PATCH", "DELETE"));
+		configuration.setAllowedHeaders(Arrays.asList(
+				"Access-Control-Allow-Headers",
+				"Access-Control-Allow-Origin",
+				"Access-Control-Request-Method",
+				"Access-Control-Request-Headers",
+				"Origin",
+				"Cache-Control",
+				"Content-Type",
+				"Authorization"));
 		configuration.setAllowCredentials(true);
 		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 		source.registerCorsConfiguration("/**", configuration);
