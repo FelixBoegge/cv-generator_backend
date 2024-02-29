@@ -22,6 +22,8 @@ import com.fdmgroup.CVGenerator.service.StreamDependentPropertiesService;
 import jakarta.validation.Valid;
 
 /**
+ * @deprecated use StreamController
+ * 
  * Controller class for handling HTTP requests related to StreamSpecifics entities.
  * Provides endpoints for retrieving, adding, updating, and deleting StreamSpecifics.
  *

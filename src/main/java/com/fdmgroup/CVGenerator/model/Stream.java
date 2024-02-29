@@ -1,20 +1,29 @@
 package com.fdmgroup.CVGenerator.model;
 
+import java.util.List;
+
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name="Streams")
+@Table(name="streams")
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Stream {
 	
 	@Id
@@ -27,10 +36,13 @@ public class Stream {
 	@NotNull(message = "Stream cannot be null.")
 	private String stream;
 	
-	public Stream() {}
+	@ElementCollection(targetClass = String.class)
+	@CollectionTable(name = "stream_preset_training", joinColumns = @JoinColumn(name = "stream_id"))
+	@Column(name = "stream_preset_training")
+	private List<String> presetTraining;
 	
-	public Stream(String stream) {
-		super();
-		this.stream=stream;
-	}
+	@ElementCollection(targetClass = String.class)
+	@CollectionTable(name = "stream_preset_competences", joinColumns = @JoinColumn(name = "stream_id"))
+	@Column(name = "stream_preset_competences")
+	private List<String> presetCompetences;
 }

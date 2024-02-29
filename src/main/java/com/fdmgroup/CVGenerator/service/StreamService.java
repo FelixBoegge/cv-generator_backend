@@ -11,6 +11,10 @@ import com.fdmgroup.CVGenerator.repository.StreamRepository;
 
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Service class for managing operations related to Stream entities.
+ * Provides methods for retrieving and adding Streams.
+ */
 @Service
 @RequiredArgsConstructor
 public class StreamService {
@@ -28,8 +32,6 @@ public class StreamService {
 	public Stream findByStream(String stream) {
 		Optional<Stream> optStream = streamRepository.findByStream(stream);
 		return optStream.orElseThrow(()->new ResourceNotFoundException("Stream '" + stream + "' not found"));
-	}
-	
-	
+	}	
 	
 }
