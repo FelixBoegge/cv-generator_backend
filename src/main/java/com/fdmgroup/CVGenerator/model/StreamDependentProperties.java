@@ -17,7 +17,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
+/**
+ * @deprecated use Stream
+ */
 @Getter
 @Setter
 @NoArgsConstructor

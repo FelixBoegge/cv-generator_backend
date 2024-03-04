@@ -12,6 +12,8 @@ import com.fdmgroup.CVGenerator.repository.StreamDependentPropertiesRepository;
 /**
  * Service class for managing operations related to StreamSpecifics entities.
  * Provides methods for retrieving, adding, updating, and deleting StreamSpecifics.
+ * 
+ * @deprecated use StreamService
  *
  */
 @Service

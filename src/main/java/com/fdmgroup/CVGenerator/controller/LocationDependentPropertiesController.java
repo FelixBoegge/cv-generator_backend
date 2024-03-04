@@ -20,6 +20,10 @@ import com.fdmgroup.CVGenerator.service.LocationDependentPropertiesService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Controller class for handling HTTP requests related to LocationDependentProperties entities.
+ * Provides endpoints for retrieving and adding LocationDependentProperties.
+ */
 @RestController
 @RequestMapping(value = "/api/v1/min-max-number-input")
 @CrossOrigin(origins="http://localhost:3000")

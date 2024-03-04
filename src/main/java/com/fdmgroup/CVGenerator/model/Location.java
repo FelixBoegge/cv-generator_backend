@@ -19,7 +19,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name="Locations")
+@Table(name="locations")
 @Getter
 @Setter
 @NoArgsConstructor

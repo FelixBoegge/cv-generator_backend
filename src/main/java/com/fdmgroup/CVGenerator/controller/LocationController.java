@@ -17,6 +17,10 @@ import com.fdmgroup.CVGenerator.service.LocationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Controller class for handling HTTP requests related to Location entities.
+ * Provides endpoints for retrieving and adding Location.
+ */
 @RestController
 @RequestMapping(value="/api/v1/location")
 @CrossOrigin(origins="http://localhost:3000")
@@ -25,6 +29,11 @@ public class LocationController {
 
 	private final LocationService locationService;
 	
+	/**
+     * Retrieves a list of all Location entities (names and dependent properties).
+     *
+     * @return A ResponseEntity containing a list of Location entities with HTTP status OK.
+     */
 	@GetMapping
 	public ResponseEntity<List<Location>> getLocations() {
 		return ResponseEntity
@@ -32,6 +41,12 @@ public class LocationController {
 				.body(locationService.getAllLocations());
 	}
 	
+	/**
+     * Adds a new Location entity.
+     *
+     * @param location The Location entity to add.
+     * @return A ResponseEntity containing HTTP status Created.
+     */
 	@PostMapping
 	public ResponseEntity<Void> addLocation(@Valid @RequestBody Location location){
 		Location addedLocation = locationService.addLocation(location);
