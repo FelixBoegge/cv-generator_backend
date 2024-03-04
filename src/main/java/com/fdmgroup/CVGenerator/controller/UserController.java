@@ -5,7 +5,6 @@ import java.security.Principal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -58,16 +57,13 @@ public class UserController {
 				.status(HttpStatus.NOT_FOUND)
 				.build();
 	}
-	@CrossOrigin(origins="http://localhost:3000/login")
+	
 	@GetMapping("/you")
 	public ResponseEntity<User> getYourUser(HttpServletRequest request) {
 		Principal principal = request.getUserPrincipal();
 		User user = userService.getUserByEmail(principal.getName());
-//		HttpHeaders headers = new HttpHeaders();
-//		headers.add("Access-Control-Allow-Origin", "http://localhost:3000");
 		return ResponseEntity
 				.status(HttpStatus.OK)
-//				.headers(headers)
 				.body(user);
 	}
 	

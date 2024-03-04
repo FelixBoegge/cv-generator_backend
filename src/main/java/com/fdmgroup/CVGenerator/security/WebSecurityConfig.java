@@ -4,12 +4,14 @@ import java.util.Arrays;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,6 +21,7 @@ import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.servlet.handler.HandlerMappingIntrospector;
 
 import lombok.RequiredArgsConstructor;
 
@@ -62,6 +65,18 @@ public class WebSecurityConfig {
 	 * @return	object of class HttpSecurity.builder
 	 * @throws Exception
 	 */
+//	@Bean
+//	@Order(1)
+//	public SecurityFilterChain filterChain(HttpSecurity http, CustomAuthenticationFilter customAuthenticationFilter,
+//			CustomAuthorizationFilter customAuthorizationFilter, HandlerMappingIntrospector introspector,
+//			CorsConfigurationSource corsConfigurationSource) throws Exception {
+//		// zusammenspiel mit h2 console
+//		// https://stackoverflow.com/questions/77024398/spring-h2db-web-console-this-method-cannot-decide-whether-these-patterns-are
+//		 MvcRequestMatcher.Builder mvcMatcherBuilder = new MvcRequestMatcher.Builder(introspector);
+//		 http.csrf(csrfConfigurer -> csrfConfigurer.ignoringRequestMatchers(mvcMatcherBuilder.pattern(API_URL_PATTERN)
+//				 /*,PathRequest.toH2Console()*/));
+	
+	
 	@Bean
 	SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
 		
@@ -70,8 +85,10 @@ public class WebSecurityConfig {
 		
 		// user is already authenticated by jwtAuthenticationFilter, and application knows it's role
 		http
+			.headers(headersConfigurer -> headersConfigurer.frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin))
 //			.headers(AbstractHttpConfigurer::disable)						//without this browser won't show h2 database
-//			.cors(httpSecurityCorsConfigurer -> httpSecurityCorsConfigurer.configurationSource(corsConfigurationSource()))
+//			.cors(AbstractHttpConfigurer::disable)
+			.cors(httpSecurityCorsConfigurer -> httpSecurityCorsConfigurer.configurationSource(corsConfigurationSource()))
 			.csrf(AbstractHttpConfigurer::disable)							//only for tutorial
 			.sessionManagement(s -> s.sessionCreationPolicy(
 					SessionCreationPolicy.STATELESS))
@@ -200,8 +217,9 @@ public class WebSecurityConfig {
 	@Bean
 	CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration configuration = new CorsConfiguration();
+		configuration.setAllowCredentials(true);
 		configuration.setAllowedOrigins(Arrays.asList("http://localhost:3000"));
-		configuration.setAllowedMethods(Arrays.asList("GET", "Post", "PUT", "PATCH", "DELETE"));
+		configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 		configuration.setAllowedHeaders(Arrays.asList(
 				"Access-Control-Allow-Headers",
 				"Access-Control-Allow-Origin",
@@ -210,8 +228,16 @@ public class WebSecurityConfig {
 				"Origin",
 				"Cache-Control",
 				"Content-Type",
-				"Authorization"));
-		configuration.setAllowCredentials(true);
+				"Authorization",
+				"Accept",
+				"X-Requested-With"));
+		configuration.setExposedHeaders(Arrays.asList(
+				"Origin",
+				"Content-Type",
+				"Accept",
+				"Access-Control-Allow-Origin",
+				"Access-Control-Allow-Headers",
+				"Access-Control-Allow-Credentials"));
 		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 		source.registerCorsConfiguration("/**", configuration);
 		return source;

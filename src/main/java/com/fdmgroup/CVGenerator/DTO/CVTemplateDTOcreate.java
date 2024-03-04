@@ -24,9 +24,7 @@ import lombok.Setter;
 public class CVTemplateDTOcreate {
 
 	private String location;
-	
 	private String stream;
-	
 	private List<Experience> experiences;
 	private List<Education> educations;
 	private List<Competence> competences;

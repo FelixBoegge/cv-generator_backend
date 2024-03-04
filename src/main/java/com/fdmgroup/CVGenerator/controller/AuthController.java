@@ -1,6 +1,5 @@
 package com.fdmgroup.CVGenerator.controller;
 
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -25,7 +24,7 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping(value = "/api/v1/auth")
 @RequiredArgsConstructor	//(Lombok) creates constructors for us (initializes final properties)
-@CrossOrigin(origins="http://localhost:3000")
+@CrossOrigin(origins="http://localhost:3000", allowedHeaders="Access-Control-Allow-Origin")
 public class AuthController {
 	private final AuthService authService;
 //	private final UserService userService;
@@ -39,11 +38,8 @@ public class AuthController {
 	@PostMapping("/login")
 	public ResponseEntity<LoginResponse> login(@RequestBody @Validated LoginRequest request) {
 		LoginResponse loginResponse = authService.attemptLogin(request.getEmail(), request.getPassword());
-//		HttpHeaders headers = new HttpHeaders();
-//		headers.add("Access-Control-Allow-Origin", "http://localhost:3000/login");
 		return ResponseEntity
 				.status(HttpStatus.OK)
-//				.headers(headers)
 				.body(loginResponse);
 				
 	}
