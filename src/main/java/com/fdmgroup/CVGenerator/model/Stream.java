@@ -32,9 +32,9 @@ public class Stream {
 	@Column(name="stream_id")
 	private int id;
 	
-	@Column(name="stream", unique = true)
+	@Column(name="stream_name", unique = true)
 	@NotNull(message = "Stream cannot be null.")
-	private String stream;
+	private String streamName;
 	
 	@ElementCollection(targetClass = String.class)
 	@CollectionTable(name = "stream_preset_training", joinColumns = @JoinColumn(name = "stream_id"))

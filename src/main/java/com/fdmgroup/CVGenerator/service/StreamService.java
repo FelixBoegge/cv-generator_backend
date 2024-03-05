@@ -19,19 +19,42 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class StreamService {
 
-	private final StreamRepository streamRepository;
+	private final StreamRepository streamRepo;
 
-	public List<Stream> getAllStreams() {
-		return streamRepository.findAll();
-	}
-
-	public Stream addStream(Stream stream) {
-		return streamRepository.save(stream);
-	}
-
-	public Stream findByStream(String stream) {
-		Optional<Stream> optStream = streamRepository.findByStream(stream);
-		return optStream.orElseThrow(()->new ResourceNotFoundException("Stream '" + stream + "' not found"));
-	}	
 	
+	// get all streams
+	public List<Stream> getAllStreams() {
+		return streamRepo.findAll();
+	}
+	
+	// get by streamName
+	public Stream getByStreamName(String streamName) {
+		Optional<Stream> optStream = streamRepo.findByStreamName(streamName);
+		return optStream.orElseThrow(()->new ResourceNotFoundException("Stream '" + streamName + "' not found"));
+	}	
+
+	// add new stream
+	public void addStream(Stream stream) {
+		streamRepo.save(stream);
+	}
+	
+	// update by streamName
+	public void updateByStreamName(String streamName, Stream newStream) {
+		Optional<Stream> optStreamUpdate = streamRepo.findByStreamName(streamName);
+		if (optStreamUpdate.isEmpty()) {
+			throw new ResourceNotFoundException("Stream '" + streamName + "' not found");
+		}
+		newStream.setId(optStreamUpdate.get().getId());
+		streamRepo.save(newStream);
+	}
+	
+	// delete by streamName
+	public void deleteByStreamName(String streamName) {
+		Optional<Stream> optStreamDelete = streamRepo.findByStreamName(streamName);
+		if (optStreamDelete.isEmpty()) {
+			throw new ResourceNotFoundException("Stream '" + streamName + "' not found");
+		}
+		streamRepo.deleteByStreamName(streamName);
+	}
+
 }

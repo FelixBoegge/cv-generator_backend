@@ -96,10 +96,15 @@ public class WebSecurityConfig {
 			.securityMatcher("/**")											//it makes this configuration work on whole application
 			.authorizeHttpRequests(registry -> registry
 				
-				//Login enpoint________________________________________________________________________________________
+				//Login/ Registration enpoints_________________________________________________________________________
 				//auth/login endpoint in AuthController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/auth/login")).permitAll()
+				//register endpoint in UserController is accessible for all
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher(HttpMethod.POST, "/api/v1/user")).permitAll()
+				
+				
 				
 				//Min-max-number-input endpoints_______________________________________________________________________
 				//min-max-number-input GET endpoint in MinMaxNumberInputController is accessible for all
@@ -168,15 +173,16 @@ public class WebSecurityConfig {
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/test/admin")).hasRole("ADMIN")
 				
-//				//H2 database (/h2-console/**) is accessible for all
-//				.requestMatchers(AntPathRequestMatcher
-//						.antMatcher("/h2-console/**")).permitAll()
 				
 				//location is accessible for all
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/location")).permitAll()
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/location/**")).permitAll()
 				
 				//stream is accessible for all
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher("/api/v1/stream")).permitAll()
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/stream/**")).permitAll()
 				

@@ -1,2 +1,0 @@
--- Min/ Max Number of Input Values
-INSERT INTO Min_Max_Number_Inputs(min_max_number_inputs_id, minExperience, maxExperience, minEducation,	maxEducation, minPositionFeature, maxPositionFeature, minKeyModule, maxKeyModule, minCompetence, maxCompetence, minCertificate, maxCertificate, minLanguage, maxLanguage, minInterest, maxInterest) VALUES (nextval('min_max_number_inputs_id_seq'), 1, 3, 1, 3, 1, 3, 1, 3, 3, 8, 1, 8, 1, 5, 2, 4);

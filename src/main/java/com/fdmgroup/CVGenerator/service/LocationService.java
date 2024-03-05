@@ -15,21 +15,42 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class LocationService {
 
-	private final LocationRepository locationRepository;
+	private final LocationRepository locationRepo;
 
+	
+	// get all locations
 	public List<Location> getAllLocations() {
-		return locationRepository.findAll();
-	}
-
-	public Location addLocation(Location location) {
-		return locationRepository.save(location);
-	}
-
-	public Location findByLocation(String location) {
-		Optional<Location> optLocation = locationRepository.findByLocation(location);
-		return optLocation.orElseThrow(()->new ResourceNotFoundException("Location '" + location + "' not found"));
+		return locationRepo.findAll();
 	}
 	
+	// get by locationName
+	public Location getByLocationName(String locationName) {
+		Optional<Location> optLocation = locationRepo.findByLocationName(locationName);
+		return optLocation.orElseThrow(()->new ResourceNotFoundException("Location '" + locationName + "' not found"));
+	}
 	
+	// add new location
+	public void addLocation(Location location) {
+		locationRepo.save(location);
+	}
+	
+	// update by locationName
+	public void updateByLocationName(String locationName, Location newLocation) {
+		Optional<Location> optLocationUpdate = locationRepo.findByLocationName(locationName);
+		if (optLocationUpdate.isEmpty()) {
+			throw new ResourceNotFoundException("Location '" + locationName + "' not found");
+		}
+		newLocation.setId(optLocationUpdate.get().getId());
+		locationRepo.save(newLocation);
+	}
+	
+	// delete by locationName
+	public void deleteByLocationName(String locationName) {
+		Optional<Location> optLocationDelete = locationRepo.findByLocationName(locationName);
+		if (optLocationDelete.isEmpty()) {
+			throw new ResourceNotFoundException("Location '" + locationName + "' not found");
+		}
+		locationRepo.deleteByLocationName(locationName);
+	}
 	
 }

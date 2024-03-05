@@ -4,7 +4,6 @@ import java.net.URI;
 import java.security.Principal;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -18,22 +17,24 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fdmgroup.CVGenerator.DTO.UserInfoDTO;
+import com.fdmgroup.CVGenerator.mapper.UserMapper;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.service.UserService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("api/v1/user")
 @CrossOrigin(origins="http://localhost:3000")
+@RequiredArgsConstructor
 public class UserController {
 	
-	@Autowired private UserService userService;
+	private final UserService userService;
+	private final UserMapper userMapper;
 
-	public UserController(UserService userService) {
-		this.userService = userService;
-	}
 	
 	//_____________________________________________________________________________________________
 	@GetMapping
@@ -59,12 +60,12 @@ public class UserController {
 	}
 	
 	@GetMapping("/you")
-	public ResponseEntity<User> getYourUser(HttpServletRequest request) {
+	public ResponseEntity<UserInfoDTO> getYourUser(HttpServletRequest request) {
 		Principal principal = request.getUserPrincipal();
-		User user = userService.getUserByEmail(principal.getName());
+		UserInfoDTO userDto = userMapper.toDto(userService.getUserByEmail(principal.getName()));
 		return ResponseEntity
 				.status(HttpStatus.OK)
-				.body(user);
+				.body(userDto);
 	}
 	
 	// firstName/ lastName

@@ -5,9 +5,11 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -48,11 +50,11 @@ public class StreamController {
      * @param stream The name of the stream.
      * @return A ResponseEntity containing the StreamSpecifics entity with HTTP status OK.
      */
-    @GetMapping("/{stream}")
-    public ResponseEntity<Stream> getStreamSpecificsByStream(@PathVariable String stream) {
+    @GetMapping("/{streamName}")
+    public ResponseEntity<Stream> getStreamByStreamName(@PathVariable String streamName) {
     	return ResponseEntity
     			.status(HttpStatus.OK)
-    			.body(streamService.findByStream(stream));
+    			.body(streamService.getByStreamName(streamName));
     }
 	
     /**
@@ -62,11 +64,27 @@ public class StreamController {
      * @return A ResponseEntity containing the added Stream entity with HTTP status Created.
      */
 	@PostMapping
-	public ResponseEntity<Stream> addStream(@Valid @RequestBody Stream stream){
-		Stream addedStream = streamService.addStream(stream);
+	public ResponseEntity<Void> addStream(@Valid @RequestBody Stream stream){
+		streamService.addStream(stream);
 		return ResponseEntity
 				.status(HttpStatus.CREATED)
-				.body(addedStream);
+				.build();
+	}
+	
+	@PutMapping("/{streamName}")
+	public ResponseEntity<Void> updateByStreamName(@Valid @RequestBody Stream stream, @PathVariable String streamName ) {
+		streamService.updateByStreamName(streamName, stream);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.build();
+	}
+	
+	@DeleteMapping("/{streamName}")
+	public ResponseEntity<Void> deleteByStreamName(@PathVariable String streamName) {
+		streamService.deleteByStreamName(streamName);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.build();
 	}
 	
 }

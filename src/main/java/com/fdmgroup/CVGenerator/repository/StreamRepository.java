@@ -9,6 +9,8 @@ import com.fdmgroup.CVGenerator.model.Stream;
 
 public interface StreamRepository extends JpaRepository<Stream, Integer>{
 	
-	Optional<Stream> findByStream (String stream);
+	Optional<Stream> findByStreamName(String streamName);
+	
+	void deleteByStreamName(String streamName);
 	
 }

@@ -8,11 +8,7 @@ import com.fdmgroup.CVGenerator.model.Education;
 import com.fdmgroup.CVGenerator.model.Experience;
 import com.fdmgroup.CVGenerator.model.Interest;
 import com.fdmgroup.CVGenerator.model.Language;
-import com.fdmgroup.CVGenerator.model.enums.Location;
-import com.fdmgroup.CVGenerator.model.enums.Stream;
 
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

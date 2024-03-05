@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fdmgroup.CVGenerator.DTO.CVTemplateDTOcreate;
+import com.fdmgroup.CVGenerator.DTO.CVTemplateDTOget;
 import com.fdmgroup.CVGenerator.mapper.CVTemplateMapper;
 import com.fdmgroup.CVGenerator.model.CVTemplate;
 import com.fdmgroup.CVGenerator.model.User;
@@ -91,12 +92,12 @@ public class CVTemplateController {
 	}
 
 	@GetMapping("/your-cvs")
-	public ResponseEntity<List<CVTemplate>> getCVTemplateByUser(HttpServletRequest request) {
+	public ResponseEntity<List<CVTemplateDTOget>> getCVTemplateByUser(HttpServletRequest request) {
 		Principal principal = request.getUserPrincipal();
-		List<CVTemplate> cvTemplatesByUser = cvTemplateService.getCVTemplateByUser(principal.getName());
+		List<CVTemplateDTOget> cvTemplatesDtoByUser = cvTemplateService.getCVTemplateByUser(principal.getName()).stream().map((cv) -> cvTemplateMapper.toDto(cv)).toList();
 		return ResponseEntity
 				.status(HttpStatus.OK)
-				.body(cvTemplatesByUser);
+				.body(cvTemplatesDtoByUser);
 	}
 	
 	
