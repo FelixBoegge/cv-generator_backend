@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.fdmgroup.CVGenerator.DTO.UserInfoDTO;
 import com.fdmgroup.CVGenerator.mapper.UserMapper;
@@ -34,6 +35,7 @@ public class UserController {
 	
 	private final UserService userService;
 	private final UserMapper userMapper;
+	private final PasswordEncoder passwordEncoder; 
 
 	
 	//_____________________________________________________________________________________________
@@ -104,6 +106,9 @@ public class UserController {
 	//_____________________________________________________________________________________________
 	@PostMapping
 	public ResponseEntity<User> addUser(@Valid @RequestBody User user) {
+        user.setRole("ROLE_CONSULTANT");
+        String hashedPassword = passwordEncoder.encode(user.getPassword());
+        user.setPassword(hashedPassword);
 		User createdUser = userService.addUser(user);
 		URI location = ServletUriComponentsBuilder
 				.fromCurrentRequest()
