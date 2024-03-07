@@ -29,7 +29,7 @@ public class Location {
 	@Column(name="location_id")
 	private int id;
 	
-	@Column(name="location", unique = true)
+	@Column(name="location_name", unique = true)
 	@NotNull(message = "Location cannot be null.")
 	private String locationName;
 	
@@ -81,7 +81,7 @@ public class Location {
 	@Column(name = "max_interests", nullable = false)
 	private int maxInterest;
 	
-	@Column(name = "picture_mandatoriness", nullable = false)
-	@ColumnDefault("true")
+	@Column(name = "is_picture_mandatory", nullable = false)
+	@ColumnDefault("false")
 	private boolean isPictureMandatory;
 }

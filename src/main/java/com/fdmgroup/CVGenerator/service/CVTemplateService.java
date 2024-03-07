@@ -7,8 +7,12 @@ import org.springframework.stereotype.Service;
 
 import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.CVTemplate;
+import com.fdmgroup.CVGenerator.model.Location;
+import com.fdmgroup.CVGenerator.model.Stream;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.repository.CVTemplateRepository;
+import com.fdmgroup.CVGenerator.repository.LocationRepository;
+import com.fdmgroup.CVGenerator.repository.StreamRepository;
 import com.fdmgroup.CVGenerator.repository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -24,6 +28,8 @@ public class CVTemplateService {
 	
 	private final CVTemplateRepository cvTemplateRepo;
 	private final UserRepository userRepo;
+	private final LocationRepository locationRepo;
+	private final StreamRepository streamRepo;
 
 
 	public List<CVTemplate> getAllCVTemplate() {
@@ -55,6 +61,18 @@ public class CVTemplateService {
 //		}
 //		return optCVTemplate.get();
 //	}
+	
+	public Optional<CVTemplate> getCVTemplateByLocationAndStream(String locationName, String streamName) {
+		Optional<Location> optLocation = locationRepo.findByLocationName(locationName);
+		Optional<Stream> optStream = streamRepo.findByStreamName(streamName);
+		if (optLocation.isEmpty()) {
+			throw new ResourceNotFoundException("Location with name '" + locationName + "' not found");
+		};
+		if (optStream.isEmpty()) {
+			throw new ResourceNotFoundException("Stream with name '" + streamName + "' not found");
+		};
+		return cvTemplateRepo.findByLocationAndStream(optLocation.get(), optStream.get());
+	}
 
 	public CVTemplate addCVTemplate(CVTemplate CVTemplate) {
 		return cvTemplateRepo.save(CVTemplate);

@@ -65,7 +65,7 @@ public class User {
 	@Column(name = "user_role", nullable = false)
 	private String role;
 	
-	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
 //	@JsonManagedReference
 	private List<CVTemplate> cvs;
 

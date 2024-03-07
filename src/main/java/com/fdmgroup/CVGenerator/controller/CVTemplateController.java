@@ -3,6 +3,7 @@ package com.fdmgroup.CVGenerator.controller;
 import java.io.IOException;
 import java.security.Principal;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -100,17 +101,24 @@ public class CVTemplateController {
 				.body(cvTemplatesDtoByUser);
 	}
 	
-	
+	// under construction #########################################################################
 	@PostMapping("/save")
 	public ResponseEntity<Void> saveCVTemplate(
 			@AuthenticationPrincipal UserPrincipal principal,
 			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO) {
 		User user = userService.getUserByEmail(principal.getUserEmail());
-		cvTemplateService.addCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user));
+		Optional<CVTemplate> optCvTemplate = cvTemplateService.getCVTemplateByLocationAndStream(cvTemplateDTO.getLocation(), cvTemplateDTO.getStream());
+		if (optCvTemplate.isEmpty()) {
+			cvTemplateService.addCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user));
+		} else {
+			int idOfCvtemplateToUpdate = optCvTemplate.get().getId();
+			cvTemplateService.updateCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user), idOfCvtemplateToUpdate);
+		};
 		return ResponseEntity
 				.status(HttpStatus.CREATED)
 				.build();
 	}
+	// ############################################################################################
 
 	/**
 	 * Adds a new CVTemplate instance and returns its generated document based on
@@ -131,6 +139,7 @@ public class CVTemplateController {
 			@RequestParam(name = "format", defaultValue = "Word") String format) {
 		try {
 			User user = userService.getUserByEmail(principal.getUserEmail());
+			System.out.println(cvTemplateDTO.getExperiences());
 			CVTemplate cvTemplateToGenerate = cvTemplateMapper.toEntity(cvTemplateDTO, user);
 			byte[] documentContent = cvTemplateToGenerate.generateDocument(format);
 			HttpHeaders headers = new HttpHeaders();
