@@ -104,7 +104,7 @@ public class UserController {
 	}
 	
 	//_____________________________________________________________________________________________
-	@PostMapping
+	@PostMapping("/register")
 	public ResponseEntity<User> addUser(@Valid @RequestBody User user) {
         user.setRole("ROLE_CONSULTANT");
         String hashedPassword = passwordEncoder.encode(user.getPassword());
