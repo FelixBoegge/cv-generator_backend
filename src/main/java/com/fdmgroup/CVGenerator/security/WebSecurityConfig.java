@@ -102,7 +102,7 @@ public class WebSecurityConfig {
 						.antMatcher("/api/v1/auth/login")).permitAll()
 				//register endpoint in UserController is accessible for all
 				.requestMatchers(AntPathRequestMatcher
-						.antMatcher(HttpMethod.POST, "/api/v1/user")).permitAll()
+						.antMatcher(HttpMethod.POST, "/api/v1/user/register")).permitAll()
 				
 				
 				
