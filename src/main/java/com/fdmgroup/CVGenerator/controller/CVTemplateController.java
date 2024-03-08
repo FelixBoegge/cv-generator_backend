@@ -101,24 +101,22 @@ public class CVTemplateController {
 				.body(cvTemplatesDtoByUser);
 	}
 	
-	// under construction #########################################################################
+
 	@PostMapping("/save")
 	public ResponseEntity<Void> saveCVTemplate(
 			@AuthenticationPrincipal UserPrincipal principal,
 			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO) {
 		User user = userService.getUserByEmail(principal.getUserEmail());
 		Optional<CVTemplate> optCvTemplate = cvTemplateService.getCVTemplateByLocationAndStream(cvTemplateDTO.getLocation(), cvTemplateDTO.getStream());
-		if (optCvTemplate.isEmpty()) {
-			cvTemplateService.addCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user));
-		} else {
+		if (!optCvTemplate.isEmpty()) {
 			int idOfCvtemplateToUpdate = optCvTemplate.get().getId();
-			cvTemplateService.updateCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user), idOfCvtemplateToUpdate);
+			cvTemplateService.deleteCVTemplate(idOfCvtemplateToUpdate);
 		};
+		cvTemplateService.addCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user));
 		return ResponseEntity
 				.status(HttpStatus.CREATED)
 				.build();
 	}
-	// ############################################################################################
 
 	/**
 	 * Adds a new CVTemplate instance and returns its generated document based on
@@ -162,10 +160,15 @@ public class CVTemplateController {
 	 *         OK,
 	 *         or HTTP status NOT_FOUND if the CVTemplate is not found.
 	 */
+	
+	// not working
 	@PutMapping("/{id}")
-	public ResponseEntity<CVTemplate> updateCVTemplate(@Valid @RequestBody CVTemplate CVTemplate,
+	public ResponseEntity<Void> updateCVTemplate(
+			@AuthenticationPrincipal UserPrincipal principal,
+			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO,
 			@PathVariable int id) {
-		CVTemplate updatedCVTemplate = cvTemplateService.updateCVTemplate(CVTemplate, id);
+		User user = userService.getUserByEmail(principal.getUserEmail());
+		CVTemplate updatedCVTemplate = cvTemplateService.updateCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user), id);
 		if (updatedCVTemplate != null) {
 			return ResponseEntity
 					.status(HttpStatus.UNAUTHORIZED)
