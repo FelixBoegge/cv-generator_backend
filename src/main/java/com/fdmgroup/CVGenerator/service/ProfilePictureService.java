@@ -1,9 +1,6 @@
 package com.fdmgroup.CVGenerator.service;
 
-import java.io.IOException;
-
 import org.springframework.stereotype.Service;
-import java.util.Optional;
 
 import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.ProfilePicture;
