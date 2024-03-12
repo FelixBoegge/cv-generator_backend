@@ -9,7 +9,7 @@ public class UsersPage extends BasePage {
 
 	public UsersPage(WebDriver driver) {
 		super(driver);
-		visit("http://localhost:3000/users");
+//		visit("http://localhost:3000/users");
 	}
 
 	@FindBy(xpath = "//input[@id='formFirstName']")

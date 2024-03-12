@@ -9,7 +9,7 @@ public class HomePage extends BasePage {
 
 	public HomePage(WebDriver driver) {
 		super(driver);
-		visit("http://localhost:3000");
+//		visit("http://localhost:3000");
 	}
     @FindBy(id = "newCVButton")
     private WebElement CreateCV;

@@ -11,7 +11,7 @@ public class PersonalInformationPage extends BasePage {
 
 	public PersonalInformationPage(WebDriver driver) {
 		super(driver);
-		visit("http://localhost:3000/personal-info");
+//		visit("http://localhost:3000/personal-info");
 	}
 		 // Personal Information Elements
 	    @FindBy(id = "location")

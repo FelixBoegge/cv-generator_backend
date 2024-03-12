@@ -10,7 +10,7 @@ public class ExperiencePage extends BasePage{
 
 	public ExperiencePage(WebDriver driver) {
 		super(driver);
-		visit("http://localhost:3000/experience");
+//		visit("http://localhost:3000/experience");
 	}
 	
 	PersonalInformationPage personalInformationPage;

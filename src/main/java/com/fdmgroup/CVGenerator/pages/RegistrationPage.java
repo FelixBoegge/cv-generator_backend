@@ -9,7 +9,7 @@ public class RegistrationPage extends BasePage {
 
 	public RegistrationPage(WebDriver driver) {
 		super(driver);
-		visit("http://localhost:3000");
+//		visit("http://localhost:3000");
 	}
 	 @FindBy(xpath = "//input[@id='formBasicEmail']")
 	    private WebElement emailRegisterInput;

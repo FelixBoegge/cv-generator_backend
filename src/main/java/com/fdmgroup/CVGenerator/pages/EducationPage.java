@@ -11,7 +11,7 @@ public class EducationPage extends BasePage  {
 
 		public EducationPage(WebDriver driver) {
 		super(driver);
-		visit("http://localhost:3000/education");
+//		visit("http://localhost:3000/education");
 		}
 		
 		ExperiencePage experiencePage;

@@ -27,7 +27,7 @@ public class BaseTest {
     	WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
 //        loginPage = new LoginPage(driver);
-//        driver.get("http://localhost:3000");
+        driver.get("http://localhost:3000");
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.manage().window().maximize();
 //		new LoginPage(driver).login("test.testowy@wp.pl", "Admin123");
@@ -38,7 +38,7 @@ public class BaseTest {
     @AfterEach
     public void baseAfterMethod() {
         driver.manage().deleteAllCookies();
-        driver.quit();
+//        driver.quit();
         }
     }
 

@@ -9,7 +9,7 @@ public class LoginPage extends BasePage{
 
 	public LoginPage(WebDriver driver) {
 		super(driver);
-		visit("http://localhost:3000");
+//		visit("http://localhost:3000");
 
 	}
 

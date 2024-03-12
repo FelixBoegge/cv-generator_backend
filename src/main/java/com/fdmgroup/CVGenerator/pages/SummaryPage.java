@@ -9,7 +9,7 @@ public class SummaryPage extends BasePage {
 
 	public SummaryPage(WebDriver driver) {
 		super(driver);
-		visit("http://localhost:3000/summary");
+//		visit("http://localhost:3000/summary");
 	}
 	
 	PersonalInformationPage personalInfomationPage;

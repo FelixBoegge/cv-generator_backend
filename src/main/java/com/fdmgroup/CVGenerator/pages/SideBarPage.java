@@ -13,10 +13,12 @@ public class SideBarPage extends BasePage {
 	EducationPage educationPage;
 	SkillsPage skillsPage;
 	SummaryPage summaryPage;
+	LoginPage loginPage;
+	HomePage homePage;
 	
 	public SideBarPage(WebDriver driver) {
 		super(driver);
-		visit("http://localhost:3000");
+//		visit("http://localhost:3000");
 	}
 	
     @FindBy(id = "navsidebarHomepage")
@@ -69,7 +71,14 @@ public class SideBarPage extends BasePage {
         return summaryPage;
     }
     
-    
+    public HomePage sideBarCheck(WebElement sidebarpart) {
+    		LoginPage loginPage = new LoginPage(driver);
+    		loginPage.logintwo("marcin@wp.pl", "Admin123");
+    		sidebarpart.click();
+			return homePage;
+    		
+    	
+	   	}
 }
 
 
