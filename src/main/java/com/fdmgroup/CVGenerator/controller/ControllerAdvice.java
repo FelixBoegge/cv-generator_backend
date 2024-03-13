@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import com.fdmgroup.CVGenerator.exception.ResourceAlreadyExistsException;
 import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 
-@RestControllerAdvice
+//@RestControllerAdvice
 public class ControllerAdvice {
 
 	@ExceptionHandler(value = ResourceNotFoundException.class)
