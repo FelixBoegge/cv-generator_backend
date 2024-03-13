@@ -65,7 +65,7 @@ public class CVTemplateController {
 	 *         OK.
 	 */
 	@GetMapping
-	public ResponseEntity<List<CVTemplate>> getCVTemplates() {
+	public ResponseEntity<List<CVTemplate>> getAllCVTemplates() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(cvTemplateService.getAllCVTemplate());
@@ -93,7 +93,7 @@ public class CVTemplateController {
 	}
 
 	@GetMapping("/your-cvs")
-	public ResponseEntity<List<CVTemplateDTOget>> getCVTemplateByUser(HttpServletRequest request) {
+	public ResponseEntity<List<CVTemplateDTOget>> getCVTemplatesByUser(HttpServletRequest request) {
 		Principal principal = request.getUserPrincipal();
 		List<CVTemplateDTOget> cvTemplatesDtoByUser = cvTemplateService.getCVTemplateByUser(principal.getName()).stream().map((cv) -> cvTemplateMapper.toDto(cv)).toList();
 		return ResponseEntity
@@ -163,7 +163,7 @@ public class CVTemplateController {
 	
 	// not working
 	@PutMapping("/{id}")
-	public ResponseEntity<Void> updateCVTemplate(
+	public ResponseEntity<Void> updateCVTemplateById(
 			@AuthenticationPrincipal UserPrincipal principal,
 			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO,
 			@PathVariable int id) {
@@ -187,7 +187,7 @@ public class CVTemplateController {
 	 * @return ResponseEntity with HTTP status OK.
 	 */
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteCVTemplate(
+	public ResponseEntity<Void> deleteCVTemplateById(
 			@PathVariable int id,
 			@AuthenticationPrincipal UserPrincipal principal) {
 		CVTemplate cvTemplateToDelete = cvTemplateService.getCVTemplateById(id);

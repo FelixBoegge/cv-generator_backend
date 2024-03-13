@@ -26,8 +26,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor	//(Lombok) creates constructors for us (initializes final properties)
 @CrossOrigin(origins="http://localhost:3000", allowedHeaders="Access-Control-Allow-Origin")
 public class AuthController {
+	
 	private final AuthService authService;
-//	private final UserService userService;
 
 	/**
 	 * Method authenticates user (email address and password) and returns hashed security token.

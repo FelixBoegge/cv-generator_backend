@@ -1,11 +1,12 @@
 package com.fdmgroup.CVGenerator.controller;
 
 import java.net.URI;
-import java.security.Principal;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,14 +17,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.fdmgroup.CVGenerator.DTO.UserInfoDTO;
 import com.fdmgroup.CVGenerator.mapper.UserMapper;
 import com.fdmgroup.CVGenerator.model.User;
+import com.fdmgroup.CVGenerator.security.UserPrincipal;
 import com.fdmgroup.CVGenerator.service.UserService;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -62,9 +62,9 @@ public class UserController {
 	}
 	
 	@GetMapping("/you")
-	public ResponseEntity<UserInfoDTO> getYourUser(HttpServletRequest request) {
-		Principal principal = request.getUserPrincipal();
-		UserInfoDTO userDto = userMapper.toDto(userService.getUserByEmail(principal.getName()));
+	public ResponseEntity<UserInfoDTO> getYourUser(@AuthenticationPrincipal UserPrincipal principal) {
+		User user = userService.getUserByEmail(principal.getUserEmail());
+		UserInfoDTO userDto = userMapper.toDto(user);
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(userDto);

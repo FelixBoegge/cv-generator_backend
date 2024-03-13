@@ -38,7 +38,7 @@ public class StreamController {
      * @return A ResponseEntity containing a list of Stream entities with HTTP status OK.
      */
 	@GetMapping
-	public ResponseEntity<List<Stream>> getStreams() {
+	public ResponseEntity<List<Stream>> getAllStreams() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(streamService.getAllStreams());
@@ -72,7 +72,7 @@ public class StreamController {
 	}
 	
 	@PutMapping("/{streamName}")
-	public ResponseEntity<Void> updateByStreamName(@Valid @RequestBody Stream stream, @PathVariable String streamName ) {
+	public ResponseEntity<Void> updateStreamByStreamName(@Valid @RequestBody Stream stream, @PathVariable String streamName ) {
 		streamService.updateByStreamName(streamName, stream);
 		return ResponseEntity
 				.status(HttpStatus.OK)
@@ -80,7 +80,7 @@ public class StreamController {
 	}
 	
 	@DeleteMapping("/{streamName}")
-	public ResponseEntity<Void> deleteByStreamName(@PathVariable String streamName) {
+	public ResponseEntity<Void> deleteStreamByStreamName(@PathVariable String streamName) {
 		streamService.deleteByStreamName(streamName);
 		return ResponseEntity
 				.status(HttpStatus.OK)

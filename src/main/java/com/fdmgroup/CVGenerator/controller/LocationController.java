@@ -38,7 +38,7 @@ public class LocationController {
      * @return A ResponseEntity containing a list of Location entities with HTTP status OK.
      */
 	@GetMapping
-	public ResponseEntity<List<Location>> getLocations() {
+	public ResponseEntity<List<Location>> getAllLocations() {
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(locationService.getAllLocations());
@@ -46,7 +46,7 @@ public class LocationController {
 	
 	
 	@GetMapping("/{locationName}")
-	public ResponseEntity<Location> getByLocationName(@PathVariable String locationName) {
+	public ResponseEntity<Location> getLocationByLocationName(@PathVariable String locationName) {
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(locationService.getByLocationName(locationName));
@@ -67,7 +67,7 @@ public class LocationController {
 	}
 	
 	@PutMapping("/{locationName}")
-	public ResponseEntity<Void> updateByLocationName(@Valid @RequestBody Location location, @PathVariable String locationName ) {
+	public ResponseEntity<Void> updateLocationByLocationName(@Valid @RequestBody Location location, @PathVariable String locationName ) {
 		locationService.updateByLocationName(locationName, location);
 		return ResponseEntity
 				.status(HttpStatus.OK)
@@ -75,7 +75,7 @@ public class LocationController {
 	}
 	
 	@DeleteMapping("/{locationName}")
-	public ResponseEntity<Void> deleteByStreamName(@PathVariable String locationName) {
+	public ResponseEntity<Void> deleteLocationByLocationName(@PathVariable String locationName) {
 		locationService.deleteByLocationName(locationName);
 		return ResponseEntity
 				.status(HttpStatus.OK)
