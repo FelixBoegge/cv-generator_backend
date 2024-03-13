@@ -153,8 +153,8 @@ public class WebSecurityConfig {
 			
 				//User endpoints_______________________________________________________________________________________
 				//GET all users is only accessible by admins
-				.requestMatchers(AntPathRequestMatcher
-						.antMatcher("/api/v1/user")).hasRole("ADMIN")
+//				.requestMatchers(AntPathRequestMatcher
+//						.antMatcher("/api/v1/user")).hasRole("ADMIN")
 				//GET user by name is only accessible by admins
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/user/name/**")).hasRole("ADMIN")

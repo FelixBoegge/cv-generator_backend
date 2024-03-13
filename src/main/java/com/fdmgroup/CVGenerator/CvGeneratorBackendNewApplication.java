@@ -56,7 +56,7 @@ public class CvGeneratorBackendNewApplication {
 //	            listenerExecuted = true;
 //        	}
         	
-        	ArrayList<User> users = (ArrayList<User>) userService.getAllUser();
+        	ArrayList<User> users = (ArrayList<User>) userService.getAllUsers();
             for (User user : users) {
                 System.out.println(user);
             }

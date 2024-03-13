@@ -21,7 +21,7 @@ public class UserService {
 	private final UserRepository userRepo;
 
 	// Get all Users_______________________________________________________________________________
-	public List<User> getAllUser() {
+	public List<User> getAllUsers() {
 		return userRepo.findAll();
 	}
 	

@@ -40,10 +40,11 @@ public class UserController {
 	
 	//_____________________________________________________________________________________________
 	@GetMapping
-	public ResponseEntity<List<User>> getAllUsers() {
+	public ResponseEntity<List<UserInfoDTO>> getAllUsers() {
+		List<UserInfoDTO> users = userService.getAllUsers().stream().map((user) -> userMapper.toDto(user)).toList();
 		return ResponseEntity
 				.status(HttpStatus.OK)
-				.body(userService.getAllUser());
+				.body(users);
 	}
 	
 	// GET mappings by specifier (id, firstName/lastName, role, email)_____________________________
@@ -137,20 +138,11 @@ public class UserController {
 				.ok(userService.updateUserByEmail(user, email));
 	}
 	
-	// DELETE mappings by specifier (id, email)____________________________________________________
-	// id
-	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteUserById(@PathVariable int id) {
-		userService.deleteUserById(id);
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.build();
-	}
-	
-	// email
-	@DeleteMapping("/email/{email}")
-	public ResponseEntity<Void> deleteUserByEmail(@PathVariable String email) {
-		userService.deleteUserByEmail(email);
+	// DELETE user by token________________________________________________________________________
+	@DeleteMapping()
+	public ResponseEntity<Void> deleteUserByToken(
+			@AuthenticationPrincipal UserPrincipal principal) {
+		userService.deleteUserByEmail(principal.getUserEmail());
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.build();
