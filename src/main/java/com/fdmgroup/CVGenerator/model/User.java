@@ -16,13 +16,14 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
+@NoArgsConstructor
 @Entity
 @Table(name = "users")
 @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
@@ -34,41 +35,33 @@ public class User {
 	@Column(name="user_id")
 	private int id;
 	
-	@NotBlank(message = "provide first name")
-	@Size(min = 2, max = 64, message = "First name must have 2-64 characters")
 	@Column(name = "first_name", nullable = false)
+	@NotNull(message = "Please provide a first name.")
 	private String firstName;
 
-	@NotBlank(message = "provide last name")
-	@Size(min = 2, max = 64, message = "Last name must have 2-64 characters")
 	@Column(name = "last_name", nullable = false)
+	@NotNull(message = "Please provide a last name.")
 	private String lastName;
 	
-	@NotBlank(message = "provide email address")
-	@Size(min = 2, max = 64, message = "Email address must have 2-64 characters")
 	@Column(name = "email", nullable = false, unique = true)
+	@NotNull(message = "Please provide an email.")
 	private String email;
 	
-	@NotBlank(message = "provide password")
-	@Size(min = 6, max = 64, message = "Password must have 6-64 characters")
 	@Column(name = "password", nullable = false)
-//	@JsonIgnore
+	@NotNull(message = "Please provide a password.")
 	private String password;
 	
 	@OneToOne(cascade = CascadeType.ALL, orphanRemoval= true)
 	@JoinColumn(name = "user_id")
 	private ProfilePicture profilePicture;
 	
-	@NotBlank(message = "provide user role")
-	@Size(min = 2, max = 32, message = "User role must have 2-32 characters")
 	@Column(name = "user_role", nullable = false)
+	@NotNull(message = "Please provide a role.")
 	private String role;
 	
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-//	@JsonManagedReference
 	private List<CVTemplate> cvs;
 
-	public User() {}
 
 	public User(String firstName, String lastName, String email,  String password, String role) {
 		this.firstName = firstName;

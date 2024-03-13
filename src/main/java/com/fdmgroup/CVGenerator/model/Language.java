@@ -11,9 +11,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -32,13 +30,12 @@ public class Language {
 	@Column(name = "language_id")
 	private int id;
 	
-	@NotBlank(message = "Please provide a language type.")
-	@Size(min = 1, max = 20, message = "Language type must have 1-20 characters.")
 	@Column(name = "language_type", nullable = false)
+	@NotNull(message = "Please provide a language type.")
 	private String languageType;
 	
-	@NotNull(message = "provide language level")
 	@Column(name = "language_level")
+	@NotNull(message = "Please provide a language level.")
 	@Enumerated(EnumType.STRING)
 	private LanguageLevel languageLevel;
 	

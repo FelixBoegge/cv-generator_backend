@@ -32,8 +32,8 @@ public class Stream {
 	@Column(name="stream_id")
 	private int id;
 	
-	@Column(name="stream_name", unique = true)
-	@NotNull(message = "Stream cannot be null.")
+	@Column(name="stream_name", nullable = false, unique = true)
+	@NotNull(message = "Please provide a stream name.")
 	private String streamName;
 	
 	@ElementCollection(targetClass = String.class)

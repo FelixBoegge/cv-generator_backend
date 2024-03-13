@@ -12,9 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -33,37 +31,32 @@ public class Education {
 	@Column(name = "education_id")
 	private int id;
 
-	@NotBlank(message = "Please provide a degree.")
-	@Size(min = 2, max = 8, message = "Degree must have 2-8 characters.")
 	@Column(name = "degree", nullable = false)
+	@NotNull(message = "Please provide a degree.")
 	private String degree;
 
-	@NotBlank(message = "Please provide title of your studies")
-	@Size(min = 2, max = 64, message = "Title of your studies must have 2-64 characters.")
 	@Column(name = "study_title", nullable = false)
+	@NotNull(message = "Please provide a study title.")
 	private String studyTitle;
 
-	@NotBlank(message = "Please provide a university name.")
-	@Size(min = 2, max = 20, message = "University name must have 2-20 characters.")
 	@Column(name = "university_name", nullable = false)
+	@NotNull(message = "Please provide a university name.")
 	private String universityName;
 
-	@NotBlank(message = "Please provide the place where you studied.")
-	@Size(min = 2, max = 64, message = "Place of study must have 2-64 characters.")
 	@Column(name = "university_place")
+	@NotNull(message = "Please provide a university place.")
 	private String universityPlace;
 
 	@Column(name = "start_date", nullable = false)
-	@NotNull(message = "Start date cannot be null.")
+	@NotNull(message = "Please proivde a start date.")
 	private String startDate;
 
 	@Column(name = "end_date", nullable = false)
-	@NotNull(message = "Start date cannot be null.")
+	@NotNull(message = "Please provide an end date.")
 	private String endDate;
 
-	@NotBlank(message = "Please provide thesis title.")
-	@Size(min = 2, max = 200, message = "Degree thesis must have 2-200 characters.")
 	@Column(name = "thesis_title", nullable = false)
+	@NotNull(message = "Please provide a thesis title.")
 	private String thesisTitle;
 
 	@ElementCollection(targetClass = String.class)

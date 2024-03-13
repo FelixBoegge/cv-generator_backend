@@ -8,8 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -28,9 +27,8 @@ public class Interest {
 	@Column(name = "interest_id")
 	private int id;
 
-	@NotBlank(message = "Please provide a interest name.")
-	@Size(min = 1, max = 64, message = "Interest must have 1-64 characters.")
 	@Column(name = "interest_name", nullable = false)
+	@NotNull(message = "Please provide an interest name.")
 	private String interestName;
 
 	

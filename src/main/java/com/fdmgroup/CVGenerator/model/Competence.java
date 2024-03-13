@@ -7,8 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -27,9 +26,8 @@ public class Competence {
 	@Column(name = "competence_id")
 	private int id;
 	
-	@NotBlank(message = "Please provide a competence name.")
-	@Size(min = 1, max = 40, message = "Competence name must have 1-40 characters.")
 	@Column(name = "competence_name", nullable = false)
+	@NotNull(message = "Please provide a competence name.")
 	private String competenceName;
 	
 	

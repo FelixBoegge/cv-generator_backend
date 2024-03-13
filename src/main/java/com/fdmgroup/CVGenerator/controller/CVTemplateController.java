@@ -79,23 +79,22 @@ public class CVTemplateController {
 	 *         OK,
 	 *         or HTTP status NOT_FOUND if the CVTemplate is not found.
 	 */
-	@GetMapping("/{id}")
-	public ResponseEntity<CVTemplate> getCVTemplateById(@PathVariable int id) {
-		CVTemplate CVTemplate = cvTemplateService.getCVTemplateById(id);
-		if (CVTemplate != null) {
-			return ResponseEntity
-					.status(HttpStatus.OK)
-					.body(CVTemplate);
-		}
-		return ResponseEntity
-				.status(HttpStatus.NOT_FOUND)
-				.build();
-	}
+//	@GetMapping("/{id}")
+//	public ResponseEntity<CVTemplate> getCVTemplateById(@PathVariable int id) {
+//		CVTemplate CVTemplate = cvTemplateService.getCVTemplateById(id);
+//		if (CVTemplate != null) {
+//			return ResponseEntity
+//					.status(HttpStatus.OK)
+//					.body(CVTemplate);
+//		}
+//		return ResponseEntity
+//				.status(HttpStatus.NOT_FOUND)
+//				.build();
+//	}
 
 	@GetMapping("/your-cvs")
-	public ResponseEntity<List<CVTemplateDTOget>> getCVTemplatesByUser(HttpServletRequest request) {
-		Principal principal = request.getUserPrincipal();
-		List<CVTemplateDTOget> cvTemplatesDtoByUser = cvTemplateService.getCVTemplateByUser(principal.getName()).stream().map((cv) -> cvTemplateMapper.toDto(cv)).toList();
+	public ResponseEntity<List<CVTemplateDTOget>> getCVTemplatesByToken(@AuthenticationPrincipal UserPrincipal principal) {
+		List<CVTemplateDTOget> cvTemplatesDtoByUser = cvTemplateService.getCVTemplateByUser(principal.getUserEmail()).stream().map((cv) -> cvTemplateMapper.toDto(cv)).toList();
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(cvTemplatesDtoByUser);
@@ -161,24 +160,24 @@ public class CVTemplateController {
 	 *         or HTTP status NOT_FOUND if the CVTemplate is not found.
 	 */
 	
-	// not working
-	@PutMapping("/{id}")
-	public ResponseEntity<Void> updateCVTemplateById(
-			@AuthenticationPrincipal UserPrincipal principal,
-			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO,
-			@PathVariable int id) {
-		User user = userService.getUserByEmail(principal.getUserEmail());
-		CVTemplate updatedCVTemplate = cvTemplateService.updateCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user), id);
-		if (updatedCVTemplate != null) {
-			return ResponseEntity
-					.status(HttpStatus.UNAUTHORIZED)
-					.build();
-		}
-		cvTemplateService.updateCVTemplate(updatedCVTemplate, id);
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.build();
-	}
+//	// not working
+//	@PutMapping("/{id}")
+//	public ResponseEntity<Void> updateCVTemplateById(
+//			@AuthenticationPrincipal UserPrincipal principal,
+//			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO,
+//			@PathVariable int id) {
+//		User user = userService.getUserByEmail(principal.getUserEmail());
+//		CVTemplate updatedCVTemplate = cvTemplateService.updateCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user), id);
+//		if (updatedCVTemplate != null) {
+//			return ResponseEntity
+//					.status(HttpStatus.UNAUTHORIZED)
+//					.build();
+//		}
+//		cvTemplateService.updateCVTemplate(updatedCVTemplate, id);
+//		return ResponseEntity
+//				.status(HttpStatus.OK)
+//				.build();
+//	}
 
 	/**
 	 * Deletes a specific CVTemplate instance by ID.

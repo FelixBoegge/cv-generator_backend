@@ -12,9 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -33,17 +31,16 @@ public class Experience {
 	@Column(name = "experience_id")
 	private int id;
 	
-	@NotBlank(message = "Please provide a job title.")
-	@Size(min = 2, max = 80, message = "Position must have 2-80 characters.")
-	@Column(name = "job_title")
+	@Column(name = "job_title", nullable = false)
+	@NotNull(message = "Please provide a job title.")
 	private String jobTitle;
 	
 	@Column(name = "start_date", nullable = false)
-	@NotNull(message = "Start date cannot be null.")
+	@NotNull(message = "Please provide a start date.")
 	private String startDate;
 	
 	@Column(name = "end_date", nullable = false)
-	@NotNull(message = "Start date cannot be null.")
+	@NotNull(message = "Please provide an end date.")
 	private String endDate;
 	
 	@ElementCollection(targetClass = String.class)
@@ -51,14 +48,12 @@ public class Experience {
 	@Column(name = "experience_position_features")
 	private List<String> positionFeatures;
 	
-	@NotBlank(message = "Please provide a company name.")
-	@Size(min = 2, max = 40, message = "Company name must have 2-40 characters.")
 	@Column(name = "company_name", nullable = false)
+	@NotNull(message = "Please provide a company name.")
 	private String companyName;
 	
-	@NotBlank(message = "Please provide the place of the company.")
-	@Size(min = 2, max = 64, message = "Company place must have 2-64 characters.")
 	@Column(name = "company_place", nullable = false)
+	@NotNull(message = "Please provide a company place.")
 	private String companyPlace;
 	
 	

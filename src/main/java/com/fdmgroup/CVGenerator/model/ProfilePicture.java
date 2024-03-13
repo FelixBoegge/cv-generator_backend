@@ -26,7 +26,7 @@ public class ProfilePicture {
 	private int id;
 
 	@Lob
-	@Column(name = "picture_data", length = 2000000, columnDefinition = "BLOB")
+	@Column(name = "picture_data", length = 2000000, columnDefinition = "BLOB", nullable = false)
 	private byte[] base64;
 
 	public ProfilePicture(byte[] base64) {
