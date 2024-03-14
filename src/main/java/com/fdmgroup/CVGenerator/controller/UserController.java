@@ -10,6 +10,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.fdmgroup.CVGenerator.DTO.UserInfoDTO;
+import com.fdmgroup.CVGenerator.DTO.UserUpdateDataDTO;
 import com.fdmgroup.CVGenerator.mapper.UserMapper;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.security.UserPrincipal;
@@ -70,6 +72,17 @@ public class UserController {
 				.status(HttpStatus.OK)
 				.body(userDto);
 	}
+	
+	@PatchMapping("/you")
+	public ResponseEntity<UserInfoDTO> updateYourUser(@AuthenticationPrincipal UserPrincipal principal, 
+			@RequestBody UserUpdateDataDTO userUpdateDataDTO) {
+		User user = userService.updateUserByEmail(principal.getUserEmail(), userUpdateDataDTO);
+		UserInfoDTO userDto = userMapper.toDto(user);
+		return ResponseEntity.
+				ok(userDto);
+	}
+	
+	
 	
 	// firstName/ lastName
 	@GetMapping("/name/{firstName}{lastName}")

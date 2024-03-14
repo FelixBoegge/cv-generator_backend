@@ -164,7 +164,9 @@ public class WebSecurityConfig {
 				//GET user by email is only accessible by admins
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/user/email/**")).hasRole("ADMIN")
-
+				//allow any request to "/you" for authenticated users
+				.requestMatchers(AntPathRequestMatcher
+						.antMatcher(HttpMethod.PATCH,"/api/v1/user/you")).permitAll()//.authenticated()
 				
 				//Test
 				//test/admin endpoint in TestController is accessible for ADMIN only

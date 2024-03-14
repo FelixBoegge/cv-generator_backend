@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.fdmgroup.CVGenerator.DTO.UserUpdateDataDTO;
 import com.fdmgroup.CVGenerator.exception.ResourceNotFoundException;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.repository.UserRepository;
@@ -80,6 +81,28 @@ public class UserService {
 		}
 		user.setId(optUserEmailUpdate.get().getId());
 		return userRepo.save(user);
+	}
+	public User updateUserByEmail(String userEmail, UserUpdateDataDTO userUpdateDataDTO) {
+	    // Retrieve the user from the database based on the provided email
+	    User user = getUserByEmail(userEmail);
+
+	    // Update the user's data with the provided fields
+	    if (userUpdateDataDTO.getFirstName() != null) {
+	        user.setFirstName(userUpdateDataDTO.getFirstName());
+	    }
+	    if (userUpdateDataDTO.getLastName() != null) {
+	        user.setLastName(userUpdateDataDTO.getLastName());
+	    }
+	    //ckeck new email:
+	    String newEmail = userUpdateDataDTO.getEmail();
+	    if (newEmail != null && newEmail.contains("@")) {
+	        user.setEmail(newEmail);
+	    } else {
+	        throw new IllegalArgumentException("Invalid email format");
+	    }
+
+	    // Save the updated user entity
+	    return userRepo.save(user);
 	}
 	
 	// Delete User by specifier____________________________________________________________________
