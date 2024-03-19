@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,7 +21,8 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * Controller class for handling HTTP requests related to Stream entities.
- * Provides endpoints for retrieving and adding Streams.
+ * Provides endpoints for retrieving, adding and deleting Streams.
+ * @param object of class StreamService.
  */
 @RestController
 @RequestMapping(value="/api/v1/stream")
@@ -32,10 +32,11 @@ public class StreamController {
 
 	private final StreamService streamService;
 	
+	
 	/**
-     * Retrieves a list of all Stream entities (names and dependent properties).
-     *
-     * @return A ResponseEntity containing a list of Stream entities with HTTP status OK.
+     * Retrieves a list of all Stream entities.
+     * 
+     * @return A ResponseEntity of type List<Stream> containing a list of Stream entities with HTTP status code 200.
      */
 	@GetMapping
 	public ResponseEntity<List<Stream>> getAllStreams() {
@@ -47,8 +48,8 @@ public class StreamController {
 	/**
      * Retrieves a Stream entity by its stream name.
      *
-     * @param stream The name of the stream.
-     * @return A ResponseEntity containing the StreamSpecifics entity with HTTP status OK.
+     * @param streamName	The name of the Stream.
+     * @return				A ResponseEntity of type Stream containing the Stream entity with HTTP status 200.
      */
     @GetMapping("/{streamName}")
     public ResponseEntity<Stream> getStreamByStreamName(@PathVariable String streamName) {
@@ -57,11 +58,14 @@ public class StreamController {
     			.body(streamService.getByStreamName(streamName));
     }
 	
+
+    // currently only for postman__________________________________________________________________
+    
     /**
      * Adds a new Stream entity.
      *
-     * @param stream The Stream entity to add.
-     * @return A ResponseEntity containing the added Stream entity with HTTP status Created.
+     * @param stream	The Stream entity to add.
+     * @return			A ResponseEntity of type Void and HTTP status code 201.
      */
 	@PostMapping
 	public ResponseEntity<Void> addStream(@Valid @RequestBody Stream stream){
@@ -71,14 +75,12 @@ public class StreamController {
 				.build();
 	}
 	
-	@PutMapping("/{streamName}")
-	public ResponseEntity<Void> updateStreamByStreamName(@Valid @RequestBody Stream stream, @PathVariable String streamName ) {
-		streamService.updateByStreamName(streamName, stream);
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.build();
-	}
-	
+	/**
+	 * Deletes a Stream entity by its stream name.
+	 * 
+	 * @param streamName	The name of the Stream.
+	 * @return				A ResponseEntity of type Void and HTTP status code 200.
+	 */
 	@DeleteMapping("/{streamName}")
 	public ResponseEntity<Void> deleteStreamByStreamName(@PathVariable String streamName) {
 		streamService.deleteByStreamName(streamName);

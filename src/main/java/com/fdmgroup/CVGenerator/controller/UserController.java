@@ -1,6 +1,5 @@
 package com.fdmgroup.CVGenerator.controller;
 
-import java.net.URI;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -13,11 +12,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.fdmgroup.CVGenerator.DTO.UserInfoDTO;
 import com.fdmgroup.CVGenerator.DTO.UserUpdateDataDTO;
@@ -41,6 +38,7 @@ public class UserController {
 
 	
 	//_____________________________________________________________________________________________
+	// Get all Users
 	@GetMapping
 	public ResponseEntity<List<UserInfoDTO>> getAllUsers() {
 		List<UserInfoDTO> users = userService.getAllUsers().stream().map((user) -> userMapper.toDto(user)).toList();
@@ -49,21 +47,7 @@ public class UserController {
 				.body(users);
 	}
 	
-	// GET mappings by specifier (id, firstName/lastName, role, email)_____________________________
-	// id
-	@GetMapping("/{id}")
-	public ResponseEntity<User> getUserById(@PathVariable int id) {
-		User userById = userService.getUserById(id);
-		if (userById != null) {
-			return ResponseEntity
-					.status(HttpStatus.OK)
-					.body(userById);
-		}
-		return ResponseEntity
-				.status(HttpStatus.NOT_FOUND)
-				.build();
-	}
-	
+	// Get user by token
 	@GetMapping("/you")
 	public ResponseEntity<UserInfoDTO> getYourUser(@AuthenticationPrincipal UserPrincipal principal) {
 		User user = userService.getUserByEmail(principal.getUserEmail());
@@ -73,89 +57,45 @@ public class UserController {
 				.body(userDto);
 	}
 	
-	@PatchMapping("/you")
-	public ResponseEntity<UserInfoDTO> updateYourUser(@AuthenticationPrincipal UserPrincipal principal, 
-			@RequestBody UserUpdateDataDTO userUpdateDataDTO) {
-		User user = userService.updateUserByEmail(principal.getUserEmail(), userUpdateDataDTO);
-		UserInfoDTO userDto = userMapper.toDto(user);
-		return ResponseEntity.
-				ok(userDto);
-	}
-	
-	
 	
 	// firstName/ lastName
 	@GetMapping("/name/{firstName}{lastName}")
-	public ResponseEntity<List<User>> getUserByFirstNameAndLastName(
+	public ResponseEntity<List<UserInfoDTO>> getUserByFirstNameAndLastName(
 			@PathVariable String firstName, @PathVariable String lastName) {
-		List<User> userByFullName = userService.getUserByFistNameAndLastName(firstName, lastName);
+		List<UserInfoDTO> userByFullName = userService.getUserByFistNameAndLastName(firstName, lastName).stream().map((user) -> userMapper.toDto(user)).toList();
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.body(userByFullName);	
 	}
 	
-	// role
-	@GetMapping("/role/{role}")
-	public ResponseEntity<List<User>> getUserByRole(@PathVariable String role) {
-		List<User> userByRole = userService.getUserByRole(role);
+	//_____________________________________________________________________________________________
+	@PostMapping("/register")
+	public ResponseEntity<Void> addUser(@Valid @RequestBody User user) {
+        user.setRole("ROLE_CONSULTANT");
+        String hashedPassword = passwordEncoder.encode(user.getPassword());
+        user.setPassword(hashedPassword);
+		userService.addUser(user);
 		return ResponseEntity
-				.status(HttpStatus.OK)
-				.body(userByRole);	
-	}
-	
-	// email
-	@GetMapping("/email/{email}")
-	public ResponseEntity<User> getUserByEmail(@PathVariable String email) {
-		User userByEmail = userService.getUserByEmail(email);
-		if (userByEmail != null) {
-			return ResponseEntity
-					.status(HttpStatus.OK)
-					.body(userByEmail);
-		}
-		return ResponseEntity
-				.status(HttpStatus.NOT_FOUND)
+				.status(HttpStatus.CREATED)
 				.build();
 	}
 	
 	//_____________________________________________________________________________________________
-	@PostMapping("/register")
-	public ResponseEntity<User> addUser(@Valid @RequestBody User user) {
-        user.setRole("ROLE_CONSULTANT");
-        String hashedPassword = passwordEncoder.encode(user.getPassword());
-        user.setPassword(hashedPassword);
-		User createdUser = userService.addUser(user);
-		URI location = ServletUriComponentsBuilder
-				.fromCurrentRequest()
-				.path("/{id}")
-				.buildAndExpand(createdUser.getId())
-				.toUri();
+	// update user
+	@PatchMapping("/you")
+	public ResponseEntity<Void> updateYourUser(@AuthenticationPrincipal UserPrincipal principal, 
+			@RequestBody UserUpdateDataDTO userUpdateDataDTO) {
+		User user = userService.updateUserByEmail(principal.getUserEmail(), userUpdateDataDTO);
+		UserInfoDTO userDto = userMapper.toDto(user);
 		return ResponseEntity
-				.created(location)
-				.body(createdUser);
-	}
-	
-	// PUT mappings by specifier (id, email)_______________________________________________________
-	// id
-	@PutMapping("/{id}")
-	public ResponseEntity<User> updateUserById(
-			@Valid @RequestBody User user, @PathVariable int id) {
-		return ResponseEntity
-				.ok(userService.updateUserById(user, id));
-	}
-	
-	// email
-	@PutMapping("/email/{email}")
-	public ResponseEntity<User> updateUserByEmail(
-			@Valid @RequestBody User user, @PathVariable String email) {
-		return ResponseEntity
-				.ok(userService.updateUserByEmail(user, email));
+				.status(HttpStatus.OK)
+				.build();
 	}
 	
 	// DELETE user by token________________________________________________________________________
 	@DeleteMapping()
-	public ResponseEntity<Void> deleteUserByToken(
-			@AuthenticationPrincipal UserPrincipal principal) {
-		userService.deleteUserByEmail(principal.getUserEmail());
+	public ResponseEntity<Void> deleteUserById(int id) {
+		userService.deleteUserById(id);
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				.build();

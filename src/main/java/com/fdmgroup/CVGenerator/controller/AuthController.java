@@ -19,7 +19,6 @@ import lombok.RequiredArgsConstructor;
  * AuthController handles HTTP requests related to login user request.
  * It provides endpoint for log in user.
  * @param object of class AuthService
- * @param object of class UserService which retrieves User from database
  */
 @RestController
 @RequestMapping(value = "/api/v1/auth")
@@ -29,11 +28,12 @@ public class AuthController {
 	
 	private final AuthService authService;
 
+	
 	/**
 	 * Method authenticates user (email address and password) and returns hashed security token.
 	 * Security token is needed to access different endpoints (@see WebSecurityConfig) 
-	 * @param request
-	 * @return ResponseEntity
+	 * @param request	A LoginRequest containing email/ username and password
+	 * @return			A ResponseEntity of type LoginResponse
 	 */
 	@PostMapping("/login")
 	public ResponseEntity<LoginResponse> login(@RequestBody @Validated LoginRequest request) {
