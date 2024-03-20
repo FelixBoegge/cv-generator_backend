@@ -3,6 +3,7 @@ package com.fdmgroup.CVGenerator.service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.fdmgroup.CVGenerator.DTO.UserUpdateDataDTO;
@@ -44,6 +45,7 @@ public class UserService {
 	
 	// email --> optUser
 	public User getUserByEmail(String email) {
+		System.out.printf("user Email in get:", email);
 		Optional<User> optUserEmailGet = userRepo.findByEmail(email);
 		if (optUserEmailGet.isEmpty()) {
 			throw new ResourceNotFoundException("User with email '" + email + "' not found");
@@ -84,6 +86,7 @@ public class UserService {
 	}
 	public User updateUserByEmail(String userEmail, UserUpdateDataDTO userUpdateDataDTO) {
 	    // Retrieve the user from the database based on the provided email
+		System.out.printf("user Email in patch:", userEmail);
 	    User user = getUserByEmail(userEmail);
 
 	    // Update the user's data with the provided fields
@@ -93,7 +96,7 @@ public class UserService {
 	    if (userUpdateDataDTO.getLastName() != null) {
 	        user.setLastName(userUpdateDataDTO.getLastName());
 	    }
-	    //ckeck new email:
+	    //check new email:
 	    String newEmail = userUpdateDataDTO.getEmail();
 	    if (newEmail != null && newEmail.contains("@")) {
 	        user.setEmail(newEmail);
@@ -103,6 +106,15 @@ public class UserService {
 
 	    // Save the updated user entity
 	    return userRepo.save(user);
+	}
+	
+	// Update User Password:
+	public void updateHasedPassword(User user, String newHashedPassword) {
+	    // Set the new password for the user
+	    user.setPassword(newHashedPassword);
+	    
+	    // Save the updated user entity with the new password
+	    userRepo.save(user);
 	}
 	
 	// Delete User by specifier____________________________________________________________________

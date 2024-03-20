@@ -164,9 +164,9 @@ public class WebSecurityConfig {
 				//GET user by email is only accessible by admins
 				.requestMatchers(AntPathRequestMatcher
 						.antMatcher("/api/v1/user/email/**")).hasRole("ADMIN")
-				//allow any request to "/you" for authenticated users
-				.requestMatchers(AntPathRequestMatcher
-						.antMatcher(HttpMethod.PATCH,"/api/v1/user/you")).permitAll()//.authenticated()
+				//allow patch request to "/you" for authenticated users
+				//.requestMatchers(AntPathRequestMatcher
+				//		.antMatcher(HttpMethod.PATCH,"/api/v1/user/you")).permitAll()//.authenticated()
 				
 				//Test
 				//test/admin endpoint in TestController is accessible for ADMIN only
@@ -224,7 +224,7 @@ public class WebSecurityConfig {
 	CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration configuration = new CorsConfiguration();
 		configuration.setAllowCredentials(true);
-		configuration.setAllowedOrigins(Arrays.asList("http://localhost:3000"));
+		configuration.setAllowedOrigins(Arrays.asList("http://localhost:3000", "http://localhost:8088"));//8088 is used by postman. can be removed later
 		configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 		configuration.setAllowedHeaders(Arrays.asList(
 				"Access-Control-Allow-Headers",

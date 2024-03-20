@@ -21,6 +21,9 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.fdmgroup.CVGenerator.DTO.UserInfoDTO;
 import com.fdmgroup.CVGenerator.DTO.UserUpdateDataDTO;
+import com.fdmgroup.CVGenerator.DTO.UserUpdatePasswordDTO;
+import com.fdmgroup.CVGenerator.exception.InvalidOldPasswordException;
+import com.fdmgroup.CVGenerator.exception.PasswordMismatchException;
 import com.fdmgroup.CVGenerator.mapper.UserMapper;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.security.UserPrincipal;
@@ -74,15 +77,41 @@ public class UserController {
 	}
 	
 	@PatchMapping("/you")
-	public ResponseEntity<UserInfoDTO> updateYourUser(@AuthenticationPrincipal UserPrincipal principal, 
+	public void updateYourUser(@AuthenticationPrincipal UserPrincipal principal, 
 			@RequestBody UserUpdateDataDTO userUpdateDataDTO) {
 		User user = userService.updateUserByEmail(principal.getUserEmail(), userUpdateDataDTO);
-		UserInfoDTO userDto = userMapper.toDto(user);
-		return ResponseEntity.
-				ok(userDto);
+
 	}
 	
-	
+	 // This method updates the password of the currently logged-in user
+    @PatchMapping("/you/PasswordChange")
+    public void updateYourPassword(@AuthenticationPrincipal UserPrincipal principal, 
+                                   @RequestBody UserUpdatePasswordDTO userUpdatePasswordDTO) {
+        String userEmail = principal.getUserEmail();
+        User user = userService.getUserByEmail(userEmail);
+        
+        //compare stored Password in DB with given oldPassword
+        String hashedPasswordFromDatabase = user.getPassword();
+        String oldPassword = userUpdatePasswordDTO.getOldPassword();
+        if (!passwordEncoder.matches(oldPassword, hashedPasswordFromDatabase)) {
+            throw new InvalidOldPasswordException("Old password is incorrect");
+        }
+        if (!passwordEncoder.matches(oldPassword, hashedPasswordFromDatabase)) {
+            throw new InvalidOldPasswordException("Old password is incorrect");
+        }
+        
+        //Compare the newPassword to confirmNewPassword
+        String newPassword = userUpdatePasswordDTO.getNewPassword();
+        String confirmNewPassword = userUpdatePasswordDTO.getConfirmNewPassword();
+        if (!newPassword.equals(confirmNewPassword)) {
+            throw new PasswordMismatchException("New password and confirm new password do not match");
+        }
+        
+        // If all validations pass, update the password in the database
+        String newHashedPassword = passwordEncoder.encode(newPassword);
+        userService.updateHasedPassword(user, newHashedPassword);
+    }
+
 	
 	// firstName/ lastName
 	@GetMapping("/name/{firstName}{lastName}")
