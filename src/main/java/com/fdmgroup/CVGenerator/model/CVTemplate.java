@@ -586,7 +586,7 @@ public class CVTemplate {
 		try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
 			// FOR NOW GENERATES ONLY INTERNATIONAL
 			try (InputStream inputStream = getClass().getClassLoader()
-					.getResourceAsStream("files/templates/fdm_cv_template_v1.docx.docx")) {
+					.getResourceAsStream("files/templates/fdm_cv_template_v1.docx")) {
 				XWPFDocument doc = new XWPFDocument(inputStream);
 
 				boolean rowShouldbreak = false;
