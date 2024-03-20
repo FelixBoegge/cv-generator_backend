@@ -2,8 +2,6 @@ package com.fdmgroup.CVGenerator.model;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
@@ -117,6 +115,8 @@ public class CVTemplate {
 		this.languages = language;
 		this.interests = interest;
 	}
+	
+	//_____________________________________________________________________________________________
 
 	/**
 	 * Method to be called by a Controller. It chooses depending on the given string
@@ -163,11 +163,11 @@ public class CVTemplate {
 	 * @throws IOException Throws an IOException if the template file is not found.
 	 */
 	public byte[] generateWord() throws IOException {
-		String streamAndLocation = String.format("%s_%s", this.stream, this.location);
 		// Create a ByteArrayOutputStream to store the document as bytes
 		try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
 			// FOR NOW GENERATES ONLY INTERNATIONAL
-			try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
+			try (InputStream inputStream = getClass().getClassLoader()
+					.getResourceAsStream("files/templates/fdm_cv_template_v1.docx")) {
 				XWPFDocument doc = new XWPFDocument(inputStream);
 
 				boolean rowShouldbreak = false;
@@ -204,73 +204,6 @@ public class CVTemplate {
 	}
 
 	/**
-	 * Method to help choose the correct template to be loaded in generateWord() and
-	 * generatePDF(). May become obsolete in future Iterations.
-	 * 
-	 * @param streamAndLocation The given string through which is decided what
-	 *                          template has to be used Currently only International
-	 *                          is supported.
-	 * @return Returns a string containing the file path to the actual location of
-	 *         the template file.
-	 */
-	private InputStream chooseTemplate(String streamAndLocation) {
-		InputStream filePathInput = null;
-
-		switch (streamAndLocation) {
-			case "TECHNICAL_INTERNATIONAL":
-				filePathInput = getClass().getClassLoader()
-						.getResourceAsStream("files/templates/template_technical.docx");
-				break;
-			case "BUSINESS_INTERNATIONAL":
-				filePathInput = getClass().getClassLoader()
-						.getResourceAsStream("files/templates/template_business.docx");
-				break;
-			case "TECHNICAL_GERMANY":
-				// for now it generates international
-				filePathInput = getClass().getClassLoader()
-						.getResourceAsStream("files/templates/template_technical.docx");
-				break;
-			case "BUSINESS_GERMANY":
-				// for now it generates international
-				filePathInput = getClass().getClassLoader()
-						.getResourceAsStream("files/templates/template_business.docx");
-				break;
-			case "TECHNICAL_POLAND":
-				// for now it generates international
-				filePathInput = getClass().getClassLoader()
-						.getResourceAsStream("files/templates/template_technical.docx");
-				break;
-			case "BUSINESS_POLAND":
-				// for now it generates international
-				filePathInput = getClass().getClassLoader()
-						.getResourceAsStream("files/templates/template_business.docx");
-				break;
-			default:
-				filePathInput = getClass().getClassLoader()
-						.getResourceAsStream("files/templates/template_technical.docx");
-		}
-
-		return filePathInput;
-	}
-
-	/**
-	 * This is a helper method to save and document to a specified path. Is
-	 * currently not used anymore because of the byte array solution.
-	 * However, it can stay for testing purposes.
-	 * 
-	 * @param filePath The string in which the path is stored where the generated
-	 *                 file is stored.
-	 * @param doc      The XWPFDocument which should be saved as a file.
-	 * @throws IOException Throws an IOException if the path is not correct or
-	 *                     accessible.
-	 */
-	private void saveFile(File filePath, XWPFDocument doc) throws IOException {
-		try (FileOutputStream out = new FileOutputStream(filePath)) {
-			doc.write(out);
-		}
-	}
-
-	/**
 	 * Method to check what action should be used for each id in a paragraph. Uses
 	 * regex to find multiple instances of a id.
 	 * Gives all parameters of where a paragraph is to be able to remove it
@@ -293,10 +226,12 @@ public class CVTemplate {
 
 		int experiencesSize = this.getExperiences().size();
 		int educationSize = this.getEducations().size();
+		int presetCompetencesSize = this.getStream().getPresetCompetences().size();
 		int competencesSize = this.getCompetences().size();
 		int certificatesSize = this.getCertificates().size();
 		int languagesSize = this.getLanguages().size();
 		int interestSize = this.getInterests().size();
+		int trainingSize = this.getStream().getPresetTraining().size();
 
 		String paragraphText = paragraph.getText();
 
@@ -334,6 +269,11 @@ public class CVTemplate {
 
 		if (paragraphText.contains("Lastname")) {
 			replaceTextInParagraph("Lastname", this.user.getLastName(), paragraph);
+		}
+		
+		if (paragraphText.contains("Stream")) {
+			String stream = this.getStream().getStreamName();
+			replaceTextInParagraph("Stream", stream.substring(0, 1).toUpperCase() + stream.substring(1), paragraph);
 		}
 
 		// Experience
@@ -500,6 +440,34 @@ public class CVTemplate {
 				return true;
 			}
 		}
+		
+		// FDM Training
+		pattern = Pattern.compile("Training_(\\d{1,2})");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			if (trainingSize >= Integer.parseInt(matcher.group(1))) {
+				replaceTextInParagraph(matcher.group(),
+						this.getStream().getPresetTraining().get(Integer.parseInt(matcher.group(1)) - 1),
+						paragraph);
+			} else {
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				return true;
+			}
+		}
+		
+		// Preset competences
+		pattern = Pattern.compile("PresetCompetence_(\\d)");
+		matcher = pattern.matcher(paragraphText);
+		if (matcher.lookingAt()) {
+			if (presetCompetencesSize >= Integer.parseInt(matcher.group(1))) {
+				replaceTextInParagraph(matcher.group(),
+						this.getStream().getPresetCompetences().get(Integer.parseInt(matcher.group(1)) - 1),
+						paragraph);
+			} else {
+				cell.removeParagraph(cell.getParagraphs().indexOf(paragraph));
+				return true;
+			}
+		}
 
 		// Competences
 		pattern = Pattern.compile("Competence_(\\d)");
@@ -614,11 +582,11 @@ public class CVTemplate {
 	 * @throws IOException Throws an IOException if the template file is not found.
 	 */
 	public byte[] generatePDF() throws IOException {
-		String streamAndLocation = String.format("%s_%s", this.stream, this.location);
 		// Create a ByteArrayOutputStream to store the document as bytes
 		try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
 			// FOR NOW GENERATES ONLY INTERNATIONAL
-			try (InputStream inputStream = chooseTemplate(streamAndLocation)) {
+			try (InputStream inputStream = getClass().getClassLoader()
+					.getResourceAsStream("files/templates/fdm_cv_template_v1.docx.docx")) {
 				XWPFDocument doc = new XWPFDocument(inputStream);
 
 				boolean rowShouldbreak = false;

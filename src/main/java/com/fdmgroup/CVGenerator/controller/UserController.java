@@ -93,8 +93,8 @@ public class UserController {
 	}
 	
 	// DELETE user by token________________________________________________________________________
-	@DeleteMapping()
-	public ResponseEntity<Void> deleteUserById(int id) {
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteUserById(@PathVariable int id) {
 		userService.deleteUserById(id);
 		return ResponseEntity
 				.status(HttpStatus.OK)
