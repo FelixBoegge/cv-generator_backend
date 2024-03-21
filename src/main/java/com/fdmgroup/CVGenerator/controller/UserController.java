@@ -61,10 +61,13 @@ public class UserController {
 	}
 	
 	@PatchMapping("/you")
-	public ResponseEntity<User> updateYourUser(@AuthenticationPrincipal UserPrincipal principal, 
+	public ResponseEntity<UserInfoDTO> updateYourUser(@AuthenticationPrincipal UserPrincipal principal, 
 	        @RequestBody UserUpdateDataDTO userUpdateDataDTO) {
 	    User user = userService.updateUserByEmail(principal.getUserEmail(), userUpdateDataDTO);
-	    return ResponseEntity.ok(user);
+		UserInfoDTO userDto = userMapper.toDto(user);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.body(userDto);
 	}
 	
 	 // This method updates the password of the currently logged-in user

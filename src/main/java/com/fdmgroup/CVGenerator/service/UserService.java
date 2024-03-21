@@ -45,7 +45,6 @@ public class UserService {
 	
 	// email --> optUser
 	public User getUserByEmail(String email) {
-		System.out.printf("user Email in get:", email);
 		Optional<User> optUserEmailGet = userRepo.findByEmail(email);
 		if (optUserEmailGet.isEmpty()) {
 			throw new ResourceNotFoundException("User with email '" + email + "' not found");
@@ -86,7 +85,6 @@ public class UserService {
 	}
 	public User updateUserByEmail(String userEmail, UserUpdateDataDTO userUpdateDataDTO) {
 	    // Retrieve the user from the database based on the provided email
-		System.out.printf("user Email in patch:", userEmail);
 	    User user = getUserByEmail(userEmail);
 
 	    // Update the user's data with the provided fields
