@@ -1,7 +1,6 @@
 package com.fdmgroup.CVGenerator.controller;
 
 import java.io.IOException;
-import java.security.Principal;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,7 +14,6 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -30,7 +28,6 @@ import com.fdmgroup.CVGenerator.security.UserPrincipal;
 import com.fdmgroup.CVGenerator.service.CVTemplateService;
 import com.fdmgroup.CVGenerator.service.UserService;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -47,6 +44,10 @@ import lombok.RequiredArgsConstructor;
  *                 all endpoints in this controller.
  * @CrossOrigin(origins="http://localhost:3000") (Cross-Origin Resource Sharing
  *                                               (CORS).)
+ * 
+ * @param object of class CVTemplateService
+ * @param obcect of class UserService
+ * @param object of class CVTemplateMapper
  */
 @RestController
 @RequestMapping("/api/v1/cv-template")
@@ -58,40 +59,15 @@ public class CVTemplateController {
 	private final UserService userService;
 	private final CVTemplateMapper cvTemplateMapper;
 
+	
 	/**
-	 * Retrieves a list of all CVTemplate instances.
-	 *
-	 * @return ResponseEntity with the list of CVTemplate instances and HTTP status
-	 *         OK.
+	 * Retrieves a list of CVTemplateDTOget according to their related user.
+	 * User is identified by the JWT which must be delivered in the header.
+	 * 
+	 * @param principal		The UserPrincipal which is associated with the JWT
+	 * @return				A ResponseEntity of type List<CVTemplateDTOget> containing a list of all CVs which are associated to the user,
+	 * 						found by the principal with HTTP status 200.
 	 */
-	@GetMapping
-	public ResponseEntity<List<CVTemplate>> getAllCVTemplates() {
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.body(cvTemplateService.getAllCVTemplate());
-	}
-
-	/**
-	 * Retrieves a specific CVTemplate instance by ID.
-	 *
-	 * @param id The ID of the CVTemplate to retrieve.
-	 * @return ResponseEntity with the retrieved CVTemplate instance and HTTP status
-	 *         OK,
-	 *         or HTTP status NOT_FOUND if the CVTemplate is not found.
-	 */
-//	@GetMapping("/{id}")
-//	public ResponseEntity<CVTemplate> getCVTemplateById(@PathVariable int id) {
-//		CVTemplate CVTemplate = cvTemplateService.getCVTemplateById(id);
-//		if (CVTemplate != null) {
-//			return ResponseEntity
-//					.status(HttpStatus.OK)
-//					.body(CVTemplate);
-//		}
-//		return ResponseEntity
-//				.status(HttpStatus.NOT_FOUND)
-//				.build();
-//	}
-
 	@GetMapping("/your-cvs")
 	public ResponseEntity<List<CVTemplateDTOget>> getCVTemplatesByToken(@AuthenticationPrincipal UserPrincipal principal) {
 		List<CVTemplateDTOget> cvTemplatesDtoByUser = cvTemplateService.getCVTemplateByUser(principal.getUserEmail()).stream().map((cv) -> cvTemplateMapper.toDto(cv)).toList();
@@ -101,6 +77,12 @@ public class CVTemplateController {
 	}
 	
 
+	/**
+	 * 
+	 * @param principal			The UserPrincipal which is associated with the JWT
+	 * @param cvTemplateDTO 	Object of class CVTemplateDTOcreate to be added
+	 * @return					A ResponseEntity of type Void with HTTP status 201.
+	 */
 	@PostMapping("/save")
 	public ResponseEntity<Void> saveCVTemplate(
 			@AuthenticationPrincipal UserPrincipal principal,
@@ -118,16 +100,14 @@ public class CVTemplateController {
 	}
 
 	/**
-	 * Adds a new CVTemplate instance and returns its generated document based on
+	 * Provide a cvTemplateDTOcreate instance and returns its generated document based on
 	 * the specified format.
 	 *
-	 * @param cvTemplate The CVTemplate instance to add.
-	 * @param format     The desired format for the generated document (default is
-	 *                   Word).
-	 * @return ResponseEntity with the generated document content and HTTP status
-	 *         OK,
-	 *         or HTTP status INTERNAL_SERVER_ERROR if an exception occurs during
-	 *         document generation.
+	 * @param cvTemplateDTO The CVTemplateDTOcreate instance to generate a file from
+	 * @param format     	The desired format for the generated document (default is
+	 *                   	Word)
+	 * @return 				ResponseEntity of type byte[] with the generated document content and HTTP status code 200,
+	 * 						or HTTP status INTERNAL_SERVER_ERROR if an exception occurs during document generation.
 	 */
 	@PostMapping("/generate")
 	public ResponseEntity<byte[]> generateCVTemplateFile(
@@ -149,53 +129,32 @@ public class CVTemplateController {
 					.build();
 		}
 	}
-
-	/**
-	 * Updates an existing CVTemplate instance by ID.
-	 *
-	 * @param CVTemplate The updated CVTemplate instance.
-	 * @param id         The ID of the CVTemplate to update.
-	 * @return ResponseEntity with the updated CVTemplate instance and HTTP status
-	 *         OK,
-	 *         or HTTP status NOT_FOUND if the CVTemplate is not found.
-	 */
 	
-//	// not working
-//	@PutMapping("/{id}")
-//	public ResponseEntity<Void> updateCVTemplateById(
-//			@AuthenticationPrincipal UserPrincipal principal,
-//			@Valid @RequestBody CVTemplateDTOcreate cvTemplateDTO,
-//			@PathVariable int id) {
-//		User user = userService.getUserByEmail(principal.getUserEmail());
-//		CVTemplate updatedCVTemplate = cvTemplateService.updateCVTemplate(cvTemplateMapper.toEntity(cvTemplateDTO, user), id);
-//		if (updatedCVTemplate != null) {
-//			return ResponseEntity
-//					.status(HttpStatus.UNAUTHORIZED)
-//					.build();
-//		}
-//		cvTemplateService.updateCVTemplate(updatedCVTemplate, id);
-//		return ResponseEntity
-//				.status(HttpStatus.OK)
-//				.build();
-//	}
+	
+	// currently only for postman__________________________________________________________________
+	
+	/**
+	 * Retrieves a list of all CVTemplateDToget instances.
+	 *
+	 * @return ResponseEntity of type list<CVTemplateDTOget> with the list of CVTemplateDTOget instances and HTTP status code 200.
+	 */
+	@GetMapping
+	public ResponseEntity<List<CVTemplateDTOget>> getAllCVTemplates() {
+		List<CVTemplateDTOget> cvTemplatesDtoGetAll = cvTemplateService.getAllCVTemplate().stream().map((cv) -> cvTemplateMapper.toDto(cv)).toList();
+
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.body(cvTemplatesDtoGetAll);
+	}
 
 	/**
 	 * Deletes a specific CVTemplate instance by ID.
 	 *
-	 * @param id The ID of the CVTemplate to delete.
-	 * @return ResponseEntity with HTTP status OK.
+	 * @param id	The ID of the CVTemplate to delete.
+	 * @return		ResponseEntity with HTTP status OK.
 	 */
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteCVTemplateById(
-			@PathVariable int id,
-			@AuthenticationPrincipal UserPrincipal principal) {
-		CVTemplate cvTemplateToDelete = cvTemplateService.getCVTemplateById(id);
-		User user = userService.getUserByEmail(principal.getUserEmail());
-		if (cvTemplateToDelete.getUser() != user) {
-			return ResponseEntity
-					.status(HttpStatus.UNAUTHORIZED)
-					.build();
-		}
+	public ResponseEntity<Void> deleteCVTemplateById(@PathVariable int id) {
 		cvTemplateService.deleteCVTemplate(id);
 		return ResponseEntity
 				.status(HttpStatus.OK)

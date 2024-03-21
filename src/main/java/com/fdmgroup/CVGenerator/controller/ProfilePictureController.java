@@ -1,16 +1,11 @@
 package com.fdmgroup.CVGenerator.controller;
 
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -42,7 +37,7 @@ public class ProfilePictureController {
 	@PostMapping(value = "/upload/{cvTemplateId}", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<String> uploadProfilePicture(
 			 @RequestBody ProfilePicture profilePicture,
-			 @PathVariable Integer cvTemplateId) {
+			 @PathVariable int cvTemplateId) {
 		
 	 if (profilePicture == null || profilePicture.getBase64() == null || profilePicture.getBase64().length == 0) {
 		 return ResponseEntity.badRequest().body("Empty Base64 string");
@@ -56,54 +51,8 @@ public class ProfilePictureController {
 	 
 	 
 	 cvTemplate.getUser().setProfilePicture(profilePicture);
-	
 	 profilePicture = profilePictureService.save(profilePicture);
-	 
-	 	return ResponseEntity.ok("Image saved successfully");
-	}
-	
-	/**
-	 * Retrieves a profile picture by its ID.
-	 * 
-	 * @param profilePictureId ID of the profile picture to retrieve.
-	 * @param contentType Content type of the response image (default: image/png).
-	 * @return ResponseEntity with the profile picture as byte array or a not found error.
-	 */
-	@GetMapping("/{profilePictureId}")
-	public ResponseEntity<byte[]> getProfilePictureById(@PathVariable int profilePictureId,
-			@RequestHeader(value = "Content-Type", defaultValue = "image/png") String contentType) {
-	 
-	ProfilePicture profilePicture = profilePictureService.getProfilePictureById(profilePictureId);
-	 
-	if (profilePicture == null || profilePicture.getBase64() == null || profilePicture.getBase64().length == 0) {
-		return ResponseEntity.notFound().build();
-	}
-	
-	HttpHeaders headers = new HttpHeaders();
-	
-	headers.setContentType(MediaType.parseMediaType(contentType));
-	
-	return new ResponseEntity<>(profilePicture.getBase64(), headers, HttpStatus.OK);
-	}
-	
-	/**
- 	* Deletes a profile picture by its ID.
- 	* 
- 	* @param profilePictureId ID of the profile picture to delete.
- 	* @return ResponseEntity with a success message or a not found error.
- 	*/
-	@DeleteMapping("/{profilePictureId}")
-	public ResponseEntity<String> deleteProfilePictureById(@PathVariable int profilePictureId) {
-		
-	ProfilePicture profilePicture = profilePictureService.getProfilePictureById(profilePictureId);
-	
-	if (profilePicture == null) {
-		return ResponseEntity.notFound().build();
-	}
-	
-	profilePictureService.deleteProfilePictureById(profilePictureId);
-
-		return ResponseEntity.ok("Profile picture deleted successfully");
+	 return ResponseEntity.ok("Image saved successfully");
 	}
 
 }
