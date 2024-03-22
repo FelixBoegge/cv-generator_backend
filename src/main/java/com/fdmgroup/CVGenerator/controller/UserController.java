@@ -118,7 +118,9 @@ public class UserController {
 				.build();
 	}
 	
-	// DELETE user by token________________________________________________________________________
+	// currently only for postman__________________________________________________________________
+	
+	// DELETE user by token
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteUserById(@PathVariable int id) {
 		userService.deleteUserById(id);
