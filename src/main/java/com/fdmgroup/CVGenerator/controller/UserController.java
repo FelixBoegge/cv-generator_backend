@@ -1,20 +1,15 @@
 package com.fdmgroup.CVGenerator.controller;
 
+import java.util.Arrays;
 import java.util.List;
 
+import com.fdmgroup.CVGenerator.model.enums.SecretQuestions;
+import com.fdmgroup.CVGenerator.security.EnumEncoder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.fdmgroup.CVGenerator.DTO.UserInfoDTO;
 import com.fdmgroup.CVGenerator.DTO.UserUpdateDataDTO;
@@ -31,52 +26,52 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("api/v1/user")
-@CrossOrigin(origins="http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:3000")
 @RequiredArgsConstructor
 public class UserController {
-	
-	private final UserService userService;
-	private final UserMapper userMapper;
-	private final PasswordEncoder passwordEncoder; 
 
-	
-	//_____________________________________________________________________________________________
-	// Get all Users
-	@GetMapping
-	public ResponseEntity<List<UserInfoDTO>> getAllUsers() {
-		List<UserInfoDTO> users = userService.getAllUsers().stream().map((user) -> userMapper.toDto(user)).toList();
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.body(users);
-	}
-	
-	// Get user by token
-	@GetMapping("/you")
-	public ResponseEntity<UserInfoDTO> getYourUser(@AuthenticationPrincipal UserPrincipal principal) {
-		User user = userService.getUserByEmail(principal.getUserEmail());
-		UserInfoDTO userDto = userMapper.toDto(user);
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.body(userDto);
-	}
-	
-	@PatchMapping("/you")
-	public ResponseEntity<UserInfoDTO> updateYourUser(@AuthenticationPrincipal UserPrincipal principal, 
-	        @RequestBody UserUpdateDataDTO userUpdateDataDTO) {
-	    User user = userService.updateUserByEmail(principal.getUserEmail(), userUpdateDataDTO);
-		UserInfoDTO userDto = userMapper.toDto(user);
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.body(userDto);
-	}
-	
-	 // This method updates the password of the currently logged-in user
+    private final UserService userService;
+    private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
+
+
+    //_____________________________________________________________________________________________
+    // Get all Users
+    @GetMapping
+    public ResponseEntity<List<UserInfoDTO>> getAllUsers() {
+        List<UserInfoDTO> users = userService.getAllUsers().stream().map((user) -> userMapper.toDto(user)).toList();
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(users);
+    }
+
+    // Get user by token
+    @GetMapping("/you")
+    public ResponseEntity<UserInfoDTO> getYourUser(@AuthenticationPrincipal UserPrincipal principal) {
+        User user = userService.getUserByEmail(principal.getUserEmail());
+        UserInfoDTO userDto = userMapper.toDto(user);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(userDto);
+    }
+
+    @PatchMapping("/you")
+    public ResponseEntity<UserInfoDTO> updateYourUser(@AuthenticationPrincipal UserPrincipal principal,
+                                                      @RequestBody UserUpdateDataDTO userUpdateDataDTO) {
+        User user = userService.updateUserByEmail(principal.getUserEmail(), userUpdateDataDTO);
+        UserInfoDTO userDto = userMapper.toDto(user);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(userDto);
+    }
+
+    // This method updates the password of the currently logged-in user
     @PatchMapping("/you/PasswordChange")
-    public void updateYourPassword(@AuthenticationPrincipal UserPrincipal principal, 
+    public void updateYourPassword(@AuthenticationPrincipal UserPrincipal principal,
                                    @RequestBody UserUpdatePasswordDTO userUpdatePasswordDTO) {
         String userEmail = principal.getUserEmail();
         User user = userService.getUserByEmail(userEmail);
-        
+
         //compare stored Password in DB with given oldPassword
         String hashedPasswordFromDatabase = user.getPassword();
         String oldPassword = userUpdatePasswordDTO.getOldPassword();
@@ -86,48 +81,63 @@ public class UserController {
         if (!passwordEncoder.matches(oldPassword, hashedPasswordFromDatabase)) {
             throw new InvalidOldPasswordException("Old password is incorrect");
         }
-        
+
         //Compare the newPassword to confirmNewPassword
         String newPassword = userUpdatePasswordDTO.getNewPassword();
         String confirmNewPassword = userUpdatePasswordDTO.getConfirmNewPassword();
         if (!newPassword.equals(confirmNewPassword)) {
             throw new PasswordMismatchException("New password and confirm new password do not match");
         }
-        
+
         // If all validations pass, update the password in the database
         String newHashedPassword = passwordEncoder.encode(newPassword);
         userService.updateHasedPassword(user, newHashedPassword);
     }
 
-	// firstName/ lastName
-	@GetMapping("/name/{firstName}{lastName}")
-	public ResponseEntity<List<UserInfoDTO>> getUserByFirstNameAndLastName(
-			@PathVariable String firstName, @PathVariable String lastName) {
-		List<UserInfoDTO> userByFullName = userService.getUserByFistNameAndLastName(firstName, lastName).stream().map((user) -> userMapper.toDto(user)).toList();
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.body(userByFullName);	
-	}
-	
-	//_____________________________________________________________________________________________
-	@PostMapping("/register")
-	public ResponseEntity<Void> addUser(@Valid @RequestBody User user) {
+    // firstName/ lastName
+    @GetMapping("/name/{firstName}{lastName}")
+    public ResponseEntity<List<UserInfoDTO>> getUserByFirstNameAndLastName(
+            @PathVariable String firstName, @PathVariable String lastName) {
+        List<UserInfoDTO> userByFullName = userService.getUserByFistNameAndLastName(firstName, lastName).stream().map((user) -> userMapper.toDto(user)).toList();
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(userByFullName);
+    }
+
+    //_____________________________________________________________________________________________
+    @PostMapping("/register")
+    public ResponseEntity<Void> addUser(@Valid @RequestBody User user) {
         user.setRole("ROLE_CONSULTANT");
         String hashedPassword = passwordEncoder.encode(user.getPassword());
         user.setPassword(hashedPassword);
-		userService.addUser(user);
-		return ResponseEntity
-				.status(HttpStatus.CREATED)
-				.build();
-	}
-	
-	// DELETE user by token________________________________________________________________________
-	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteUserById(@PathVariable int id) {
-		userService.deleteUserById(id);
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.build();
-	}
-	
+        userService.addUser(user);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .build();
+    }
+
+    // DELETE user by token________________________________________________________________________
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUserById(@PathVariable int id) {
+        userService.deleteUserById(id);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .build();
+    }
+
+    @GetMapping("/questions")
+    public ResponseEntity<List<SecretQuestions>> getAllQuestions() {
+        List<SecretQuestions> questions = Arrays.stream(SecretQuestions.values()).toList();
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(questions);
+    }
+
+    @GetMapping("/questions/get")
+    public ResponseEntity<String> getQuestionById(@RequestParam(name = "SecretQuestion", required = false) SecretQuestions sQ) {
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(sQ.getQuestion());
+    }
+
 }
