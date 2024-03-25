@@ -19,6 +19,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "profile_pictures")
 
 public class ProfilePicture {
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "picture_id_gen")
 	@SequenceGenerator(name = "picture_id_gen", sequenceName = "picture_id_seq", allocationSize = 1)
@@ -30,7 +31,7 @@ public class ProfilePicture {
 	private byte[] base64;
 
 	public ProfilePicture(byte[] base64) {
-		this.base64 = base64;
+		this.base64 = Base64.getDecoder().decode(base64);
 	}
 
 	public void setId(int id) {

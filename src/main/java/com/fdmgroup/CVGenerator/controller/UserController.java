@@ -3,6 +3,7 @@ package com.fdmgroup.CVGenerator.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,8 +23,10 @@ import com.fdmgroup.CVGenerator.DTO.UserUpdatePasswordDTO;
 import com.fdmgroup.CVGenerator.exception.InvalidOldPasswordException;
 import com.fdmgroup.CVGenerator.exception.PasswordMismatchException;
 import com.fdmgroup.CVGenerator.mapper.UserMapper;
+import com.fdmgroup.CVGenerator.model.ProfilePicture;
 import com.fdmgroup.CVGenerator.model.User;
 import com.fdmgroup.CVGenerator.security.UserPrincipal;
+import com.fdmgroup.CVGenerator.service.ProfilePictureService;
 import com.fdmgroup.CVGenerator.service.UserService;
 
 import jakarta.validation.Valid;
@@ -36,6 +39,7 @@ import lombok.RequiredArgsConstructor;
 public class UserController {
 	
 	private final UserService userService;
+	private final ProfilePictureService profilePictureService;
 	private final UserMapper userMapper;
 	private final PasswordEncoder passwordEncoder; 
 
@@ -60,6 +64,18 @@ public class UserController {
 				.body(userDto);
 	}
 	
+	// Get user by firstName/ lastName
+	@GetMapping("/name/{firstName}{lastName}")
+	public ResponseEntity<List<UserInfoDTO>> getUserByFirstNameAndLastName(
+			@PathVariable String firstName, @PathVariable String lastName) {
+		List<UserInfoDTO> userByFullName = userService.getUserByFistNameAndLastName(firstName, lastName).stream().map((user) -> userMapper.toDto(user)).toList();
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.body(userByFullName);	
+	}
+	
+	//_____________________________________________________________________________________________
+	// Update user-data except password and profilePicture
 	@PatchMapping("/you")
 	public ResponseEntity<UserInfoDTO> updateYourUser(@AuthenticationPrincipal UserPrincipal principal, 
 	        @RequestBody UserUpdateDataDTO userUpdateDataDTO) {
@@ -98,16 +114,36 @@ public class UserController {
         String newHashedPassword = passwordEncoder.encode(newPassword);
         userService.updateHasedPassword(user, newHashedPassword);
     }
-
-	// firstName/ lastName
-	@GetMapping("/name/{firstName}{lastName}")
-	public ResponseEntity<List<UserInfoDTO>> getUserByFirstNameAndLastName(
-			@PathVariable String firstName, @PathVariable String lastName) {
-		List<UserInfoDTO> userByFullName = userService.getUserByFistNameAndLastName(firstName, lastName).stream().map((user) -> userMapper.toDto(user)).toList();
-		return ResponseEntity
-				.status(HttpStatus.OK)
-				.body(userByFullName);	
-	}
+    
+    // update user profilePicture
+    @PostMapping(value = "/you/profile-picture", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Void> uploadProfilePicture(
+    		@AuthenticationPrincipal UserPrincipal principal,
+    		@RequestBody ProfilePicture profilePicture) {
+    	
+    	if (profilePicture == null || profilePicture.getBase64() == null || profilePicture.getBase64().length == 0) {
+    		return ResponseEntity
+   				 .status(HttpStatus.NO_CONTENT)
+   				 .build();
+   	 	}
+    	
+    	User userToAddPictureTo = userService.getUserByEmail(principal.getUserEmail());
+    	
+//    	if (userToAddPictureTo.getProfilePicture() != null) {
+//    		profilePictureService.deleteProfilePictureById(userToAddPictureTo.getProfilePicture().getId());
+//    	}
+    	
+    	    	
+    	System.out.println(userToAddPictureTo);
+    	System.out.println(profilePicture);
+    	System.out.println(profilePicture.getBase64());
+    	userToAddPictureTo.setProfilePicture(profilePicture);
+    	
+    	return ResponseEntity
+    			.status(HttpStatus.OK)
+    			.build();
+    }
+    
 	
 	//_____________________________________________________________________________________________
 	@PostMapping("/register")
