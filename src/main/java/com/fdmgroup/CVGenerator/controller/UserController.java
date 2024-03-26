@@ -3,6 +3,7 @@ package com.fdmgroup.CVGenerator.controller;
 import java.util.Arrays;
 import java.util.List;
 
+import com.fdmgroup.CVGenerator.DTO.UserResetPasswordDTO;
 import com.fdmgroup.CVGenerator.model.enums.SecretQuestions;
 import com.fdmgroup.CVGenerator.security.EnumEncoder;
 import org.springframework.http.HttpStatus;
@@ -109,6 +110,7 @@ public class UserController {
     public ResponseEntity<Void> addUser(@Valid @RequestBody User user) {
         user.setRole("ROLE_CONSULTANT");
         String hashedPassword = passwordEncoder.encode(user.getPassword());
+        String hashedAnswer = passwordEncoder.encode(user.getSecurityAnswer());
         user.setPassword(hashedPassword);
         userService.addUser(user);
         return ResponseEntity
@@ -140,4 +142,35 @@ public class UserController {
                 .body(sQ.getQuestion());
     }
 
+    /**
+     * Endpoint to reset password via secret question/answer.
+     *
+     * @param principal
+     * @param userResetPasswordDTO
+     */
+    @PatchMapping("/you/resetPassword")
+    public void resetYourPassword(@AuthenticationPrincipal UserPrincipal principal,
+                                  @RequestBody UserResetPasswordDTO userResetPasswordDTO) {
+        String userEmail = principal.getUserEmail();
+        User user = userService.getUserByEmail(userEmail);
+
+        //compare stored secret answer and question in DB with given oldPassword
+        String secretAnswer = user.getSecurityAnswer();
+        String secretAnswerTransmitted = userResetPasswordDTO.getSecretAnswer();
+        if (!passwordEncoder.matches(secretAnswer, secretAnswerTransmitted)
+                || !SecretQuestions.valueOf(userResetPasswordDTO.getSecretQuestion()).getQuestion().equals(user.getSecurityQuestion().getQuestion())) {
+            throw new InvalidOldPasswordException("Secret answer does not match secret question");
+        }
+
+        //Compare the newPassword to confirmNewPassword
+        String newPassword = userResetPasswordDTO.getNewPassword();
+        String confirmNewPassword = userResetPasswordDTO.getConfirmNewPassword();
+        if (!newPassword.equals(confirmNewPassword)) {
+            throw new PasswordMismatchException("New password and confirm new password do not match");
+        }
+
+        // If all validations pass, update the password in the database
+        String newHashedPassword = passwordEncoder.encode(newPassword);
+        userService.updateHasedPassword(user, newHashedPassword);
+    }
 }
