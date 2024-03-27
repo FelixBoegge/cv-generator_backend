@@ -2,19 +2,23 @@ package com.fdmgroup.CVGenerator.security;
 
 import java.util.Arrays;
 
+import com.fdmgroup.CVGenerator.service.UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
@@ -49,6 +53,7 @@ public class WebSecurityConfig {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final CustomUserDetailsService customUserDetailsService;
     private final AlternativeUserDetailService alternativeUserDetailService;
+    private final UserService userService;
 
     /**
      * Method authenticates user and changes default rules of Spring Security.
@@ -195,7 +200,6 @@ public class WebSecurityConfig {
                                 //anything else requires authentication (any role)
                                 .anyRequest().authenticated()
                 );
-
         return http.build();
     }
 
@@ -225,8 +229,12 @@ public class WebSecurityConfig {
                 .userDetailsService(customUserDetailsService)
                 .passwordEncoder(passwordEncoder());
         builder
+                .authenticationProvider(new  CustomAuthProvider(userService))
                 .userDetailsService(alternativeUserDetailService)
                 .passwordEncoder(passwordEncoder());
+        /*builder
+                .userDetailsService(alternativeUserDetailService)
+                .passwordEncoder(passwordEncoder());*/
 
         return builder.build();
     }
