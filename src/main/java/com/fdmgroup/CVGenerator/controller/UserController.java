@@ -171,7 +171,7 @@ public class UserController {
         String secretAnswer = user.getSecurityAnswer();
         String secretAnswerTransmitted = userResetPasswordDTO.getSecretAnswer();
         System.out.println(secretAnswerTransmitted);
-        if (!passwordEncoder.matches(secretAnswer, secretAnswerTransmitted)
+        if (!passwordEncoder.matches(secretAnswerTransmitted, secretAnswer)
                 /*|| !userResetPasswordDTO.getSecretQuestion().getQuestion().equals(user.getSecurityQuestion().getQuestion())*/) {
             throw new InvalidOldPasswordException("Secret answer does not match secret question");
         }
