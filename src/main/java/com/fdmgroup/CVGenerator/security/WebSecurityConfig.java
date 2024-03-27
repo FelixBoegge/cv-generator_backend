@@ -48,6 +48,7 @@ public class WebSecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final CustomUserDetailsService customUserDetailsService;
+    private final AlternativeUserDetailService alternativeUserDetailService;
 
     /**
      * Method authenticates user and changes default rules of Spring Security.
@@ -181,10 +182,16 @@ public class WebSecurityConfig {
                                         .antMatcher("/api/v1/stream")).permitAll()
                                 .requestMatchers(AntPathRequestMatcher
                                         .antMatcher("/api/v1/stream/**")).permitAll()
+
+                                //security questions are accessible for all
                                 .requestMatchers(AntPathRequestMatcher
                                         .antMatcher("/api/v1/user/questions")).permitAll()
                                 .requestMatchers(AntPathRequestMatcher
+                                        .antMatcher("/api/v1/user/questionsId")).permitAll()
+                                .requestMatchers(AntPathRequestMatcher
                                         .antMatcher("/api/v1/user/questions/get")).permitAll()
+                                .requestMatchers(AntPathRequestMatcher
+                                        .antMatcher("/api/v1/user/securityQuestion/**")).permitAll()
                                 //anything else requires authentication (any role)
                                 .anyRequest().authenticated()
                 );
@@ -214,7 +221,12 @@ public class WebSecurityConfig {
     @Bean
     AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
         var builder = http.getSharedObject(AuthenticationManagerBuilder.class);
-        builder.userDetailsService(customUserDetailsService).passwordEncoder(passwordEncoder());
+        builder
+                .userDetailsService(customUserDetailsService)
+                .passwordEncoder(passwordEncoder());
+        builder
+                .userDetailsService(alternativeUserDetailService)
+                .passwordEncoder(passwordEncoder());
 
         return builder.build();
     }

@@ -20,7 +20,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class UserResetPasswordDTO {
-    private String secretQuestion;
+    private SecretQuestions secretQuestion;
     private String secretAnswer;
     private String newPassword;
     private String confirmNewPassword;
