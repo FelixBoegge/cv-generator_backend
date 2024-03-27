@@ -25,11 +25,10 @@ public class CustomAuthProvider implements AuthenticationProvider {
     @Override
     public Authentication authenticate(Authentication authentication) throws AuthenticationException {
         User user = userService.getUserByEmail(authentication.getName());
-        System.out.println(authentication.getCredentials());
         if (user == null) {
             throw new BadCredentialsException("Username not found.");
         }
-        if (/*!authentication.getCredentials().equals(user.getPassword()) ||*/ !authentication.getCredentials().equals(user.getSecurityAnswer())) {
+        if (!authentication.getCredentials().equals(user.getPassword()) || !authentication.getCredentials().equals(user.getSecurityAnswer())) {
             throw new BadCredentialsException("Wrong password or security answer not matching.");
         }
         Collection<GrantedAuthority> authorities = new HashSet<GrantedAuthority>();

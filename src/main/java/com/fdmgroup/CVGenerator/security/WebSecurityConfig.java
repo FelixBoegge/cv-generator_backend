@@ -229,13 +229,9 @@ public class WebSecurityConfig {
                 .userDetailsService(customUserDetailsService)
                 .passwordEncoder(passwordEncoder());
         builder
-                .authenticationProvider(new  CustomAuthProvider(userService))
+                .authenticationProvider(new CustomAuthProvider(userService))
                 .userDetailsService(alternativeUserDetailService)
                 .passwordEncoder(passwordEncoder());
-        /*builder
-                .userDetailsService(alternativeUserDetailService)
-                .passwordEncoder(passwordEncoder());*/
-
         return builder.build();
     }
 
