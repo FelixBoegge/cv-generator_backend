@@ -190,11 +190,11 @@ public class UserController {
 
     @GetMapping("/securityQuestion")
     public ResponseEntity<SecretQuestions> getSecurityQuestion(@RequestParam String email) {
+
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(userService
                         .getUserByEmail(email)
                         .getSecurityQuestion());
-
     }
 }
