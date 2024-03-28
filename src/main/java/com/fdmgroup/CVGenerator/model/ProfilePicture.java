@@ -1,7 +1,5 @@
 package com.fdmgroup.CVGenerator.model;
 
-import java.util.Base64;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,8 +10,10 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "profile_pictures")
@@ -21,25 +21,26 @@ import lombok.NoArgsConstructor;
 public class ProfilePicture {
 	
 	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "picture_id_gen")
-	@SequenceGenerator(name = "picture_id_gen", sequenceName = "picture_id_seq", allocationSize = 1)
-	@Column(name = "picture_profile_id")
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "profile_picture_id_gen")
+	@SequenceGenerator(name = "profile_picture_id_gen", sequenceName = "profile_picture_id_seq", allocationSize = 1)
+	@Column(name = "profile_picture_id")
 	private int id;
+	
+	@Column(name = "file_name", nullable = false)
+	private String fileName;
+	
+	@Column(name = "file_type", nullable = false)
+	private String fileType;
 
 	@Lob
-	@Column(name = "picture_data", length = 2000000, columnDefinition = "BLOB", nullable = false)
-	private byte[] base64;
+	@Column(name = "image_data", columnDefinition = "LONGBLOB", nullable = false)
+	private byte[] imageData;
 
-	public ProfilePicture(byte[] base64) {
-		this.base64 = Base64.getDecoder().decode(base64);
-	}
-
-	public void setId(int id) {
-		this.id = id;
-	}
-
-	public void setBase64(String base64) {
-		this.base64 = Base64.getDecoder().decode(base64);
+	
+	public ProfilePicture(String fileName, String fileType, byte[] imageData) {
+		this.fileName = fileName;
+		this.fileType = fileType;
+		this.imageData = imageData;
 	}
 
 }

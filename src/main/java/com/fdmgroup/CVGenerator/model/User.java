@@ -52,7 +52,7 @@ public class User {
 	private String password;
 	
 	@OneToOne(cascade = CascadeType.ALL, orphanRemoval= true)
-	@JoinColumn(name = "user_id")
+	@JoinColumn(name = "profile_picture_id")
 	private ProfilePicture profilePicture;
 	
 	@Column(name = "user_role", nullable = false)

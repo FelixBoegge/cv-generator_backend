@@ -18,7 +18,6 @@ public class UserMapper {
 		dto.setLastName(user.getLastName());
 		dto.setEmail(user.getEmail());
 		dto.setRole(user.getRole().split("_")[1].toLowerCase());
-		dto.setProfilePicture(user.getProfilePicture());
 		
 		return dto;
 	}

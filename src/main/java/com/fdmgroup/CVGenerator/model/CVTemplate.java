@@ -247,7 +247,7 @@ public class CVTemplate {
 				XWPFRun run = paragraph.createRun();
 
 				InputStream inputStreamFromDatabase = new ByteArrayInputStream(
-						this.user.getProfilePicture().getBase64());
+						this.user.getProfilePicture().getImageData());
 
 				int imageType = XWPFDocument.PICTURE_TYPE_JPEG;
 
